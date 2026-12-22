@@ -1,0 +1,15 @@
+{
+  "versao": "15.0.0",
+  "html": "painel_custodia_v15.html",
+  "servidor": "servidor_custodia_v15.pyw",
+  "arquivos": [
+    "painel_custodia_v15.html",
+    "index.html",
+    "servidor_custodia_v15.pyw",
+    "manifest.json",
+    "sw.js",
+    "icon-192.png",
+    "icon-512.png"
+  ],
+  "notas": "Versão 15.0.0 — Auto-atualização automática via GitHub mantendo banco SQLite e numeração sequencial local."
+}

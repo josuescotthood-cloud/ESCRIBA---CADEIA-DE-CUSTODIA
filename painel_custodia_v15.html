@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Custódia FAV">
+  <link rel="manifest" href="manifest.json?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="icon-192.png?v=3">
+  <title>Controle de Custódia Digital (FAV) — Polícia Civil RS</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --cor-primaria: #111827;
+      --cor-secundaria: #1f2937;
+      --cor-destaque: #c59b27;
+      --azul-pcrs: #0f172a;
+      --azul-btn: #2563eb;
+      --verde: #15803d;
+      --laranja: #ea580c;
+      --vermelho: #dc2626;
+      --cinza: #64748b;
+      --fundo: #f2f4f7;
+      --superficie: #ffffff;
+      --borda: #cbd5e1;
+      --texto: #1e293b;
+      --texto-suave: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Cabeçalho Fixo Universal - Preto e Dourado + Bandeira RS */
+    .aop-header {
+      background-color: #000000;
+      color: #ffffff;
+      border-bottom: 4px solid var(--cor-destaque);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      padding: 8px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .aop-header-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .aop-logo-box {
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      border-radius: 6px;
+      padding: 0;
+      flex-shrink: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .aop-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 4px;
+      display: none;
+    }
+    .aop-logo-fallback {
+      width: 92px;
+      height: 92px;
+      display: block;
+    }
+    .aop-title-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .aop-title-group h1 {
+      margin: 0;
+      width: 100%;
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      line-height: 1.15;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .aop-subtitle-app {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      margin: 4px 0 0 0;
+      font-size: clamp(0.95rem, 1.45vw, 1.24rem);
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.6px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .aop-subtitle-titulo {
+      width: 100%;
+      margin: 4px 0 0 0;
+      font-size: clamp(0.88rem, 1.3vw, 1.12rem);
+      font-weight: 800;
+      color: #fde68a;
+      letter-spacing: 0.9px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .status-conexao-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    @media (max-width: 680px) {
+      .aop-logo-box { width: 74px; height: 74px; }
+      .aop-logo-fallback { width: 60px; height: 60px; }
+      .aop-flag-box { width: 88px; height: 58px; }
+      .aop-title-group h1 { font-size: clamp(0.98rem, 3.8vw, 1.24rem); }
+      .aop-subtitle-app { font-size: clamp(0.75rem, 2.6vw, 0.92rem); }
+      .aop-subtitle-titulo { font-size: clamp(0.72rem, 2.5vw, 0.88rem); }
+    }
+    .aop-flag-box {
+      width: 136px;
+      height: 90px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+      cursor: pointer;
+    }
+    .aop-flag-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+    .aop-flag-rs {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .container { max-width: 1400px; margin: 16px auto; padding: 0 16px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--borda);
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .tab-btn.active {
+      background: #000000;
+      color: #ffffff;
+      border-color: var(--cor-destaque);
+      border-top: 3px solid var(--cor-destaque);
+    }
+
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      color: var(--azul-pcrs);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-top: 4px solid var(--azul-btn);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .kpi.alerta { border-top-color: #f59e0b; background: #fffbeb; }
+    .kpi.critico { border-top-color: var(--vermelho); background: #fef2f2; }
+    .kpi.sucesso { border-top-color: var(--verde); background: #f0fdf4; }
+    .kpi-label { font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; color: #0f172a; }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    input[type="text"], input[type="datetime-local"], select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 13px;
+      background: #fff;
+      color: #1e293b;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+
+    .btn {
+      border: none;
+      border-radius: 5px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-verde { background: var(--verde); }
+    .btn-azul { background: var(--azul-btn); }
+    .btn-laranja { background: var(--laranja); }
+    .btn-vermelho { background: var(--vermelho); }
+    .btn-cinza { background: var(--cinza); }
+    .btn-escuro { background: #1e293b; }
+    .btn-dourado { background: #926f13; color: #fff; }
+    .btn-outline-topo {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+    tr:nth-child(even) td { background: #fcfcfd; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-info { background: #dbeafe; color: #1e40af; }
+
+    .painel-detalhe {
+      background: #f8fafc;
+      border: 2px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .fav-header-box {
+      background: #fff;
+      border: 2px solid #000;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .fav-capa-titulo {
+      text-align: center;
+      border-bottom: 1px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .fav-capa-titulo strong {
+      font-size: 14px;
+      color: #000;
+      display: block;
+    }
+    .fav-capa-titulo span {
+      font-size: 11.5px;
+      color: #1e293b;
+    }
+    .fav-capa-tabela {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1e293b;
+    }
+    .fav-capa-tabela tr,
+    .fav-capa-tabela td {
+      border: none !important;
+      background: transparent !important;
+      padding: 3px 8px 3px 0;
+    }
+
+    .relatorio-eproc-box {
+      background: #fff;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      white-space: pre-wrap;
+    }
+    .relatorio-eproc-box strong.rel-titulo {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    body.dark-mode .relatorio-eproc-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+    body.dark-mode .relatorio-eproc-box strong.rel-titulo {
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+
+    .fav-titulo-historico {
+      margin: 12px 0 6px 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+
+    #area-impressao-fav .tabela-movs {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11.5px;
+      background: #fff;
+    }
+    #area-impressao-fav .tabela-movs th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      padding: 6px 7px;
+      border: 1px solid #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    #area-impressao-fav .tabela-movs td {
+      padding: 6px 7px;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      background: #fff;
+    }
+
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-box {
+      background: #fff;
+      color: #1e293b;
+      width: 95%;
+      max-width: 560px;
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-box h3 { margin: 0 0 10px 0; color: #0f172a; }
+    .modal-acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    .toast-aviso {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 10000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      display: none;
+      max-width: 440px;
+    }
+    .toast-aviso.erro { background: #dc2626; }
+    .toast-aviso.sucesso { background: #15803d; }
+
+    .anexo-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .anexo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      margin-top: 6px;
+      background: #f8fafc;
+    }
+    .hash-code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      color: #0f172a;
+      background: #e2e8f0;
+      padding: 3px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+      display: inline-block;
+      margin-top: 3px;
+    }
+    .hash-preview-box {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .hash-preview-input {
+      font-family: Consolas, "Courier New", monospace !important;
+      font-size: 11.5px !important;
+      background: #f8fafc !important;
+      color: #0f172a !important;
+    }
+
+    .page-break-anexo { margin-top: 16px; }
+    .anexo-hash-rodape {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.5px;
+      color: #334155;
+      margin: 0 0 8px 0;
+      word-break: break-all;
+    }
+
+    .aop-footer {
+      text-align: center;
+      padding: 14px 12px 22px 12px;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .aop-footer-dev {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+    }
+    body.dark-mode .aop-footer-dev {
+      color: #94a3b8;
+    }
+
+    /* Modo Noturno (Visualização Noturna) - Padrão Geral */
+    body.dark-mode {
+      --fundo: #0b1120;
+      --superficie: #111827;
+      --borda: #334155;
+      --texto: #f1f5f9;
+      --texto-suave: #cbd5e1;
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+    body.dark-mode .tab-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #475569;
+    }
+    body.dark-mode .tab-btn.active {
+      background: #000000;
+      color: #ffffff;
+      border-color: var(--cor-destaque);
+    }
+    body.dark-mode .card,
+    body.dark-mode .painel-detalhe,
+    body.dark-mode .anexo-box {
+      background-color: #111827;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark-mode .card h2 {
+      color: #f8fafc;
+      border-bottom-color: #334155;
+    }
+    body.dark-mode label { color: #cbd5e1; }
+    body.dark-mode input[type="text"],
+    body.dark-mode input[type="datetime-local"],
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+    body.dark-mode .kpi {
+      background-color: #1e293b;
+      border-color: #334155;
+    }
+    body.dark-mode .kpi-label { color: #cbd5e1; }
+    body.dark-mode .kpi-val { color: #f8fafc; }
+    body.dark-mode .kpi.alerta { background: #29200b; }
+    body.dark-mode .kpi.critico { background: #2c1014; }
+    body.dark-mode .kpi.sucesso { background: #0c2618; }
+    body.dark-mode table th { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    body.dark-mode table td { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+    body.dark-mode tr:nth-child(even) td { background: #172033; }
+    body.dark-mode .anexo-item { background: #1e293b; border-color: #334155; }
+    body.dark-mode .hash-code { background: #0f172a; color: #e2e8f0; border: 1px solid #334155; }
+    body.dark-mode .modal-box { background: #111827; color: #f1f5f9; border: 1px solid #334155; }
+    body.dark-mode .modal-box h3 { color: #f8fafc; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body, body.dark-mode {
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 11.5px;
+      }
+      .no-print, .tabs, #tab-dashboard, #tab-tramitacao, #tab-concluidas { display: none !important; }
+      .aop-header {
+        display: flex !important;
+        background: #000000 !important;
+        color: #ffffff !important;
+        border-bottom: 4px solid #c59b27 !important;
+        border-radius: 6px;
+        padding: 10px 16px;
+        margin-bottom: 12px;
+      }
+      .aop-logo-box { width: 84px; height: 84px; border: none !important; }
+      .aop-flag-box { width: 104px; height: 70px; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      #box-ficha-ativa {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .painel-detalhe { border: none; padding: 0; background: #fff; margin-top: 0; }
+      #area-impressao-fav,
+      #area-impressao-fav .tabela-movs {
+        margin-bottom: 0 !important;
+        color: #1e293b !important;
+      }
+      #area-impressao-fav .tabela-movs th {
+        background: #0f172a !important;
+        color: #fff !important;
+        border: 1px solid #0f172a !important;
+      }
+      #area-impressao-fav .tabela-movs td {
+        background: #fff !important;
+        color: #1e293b !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .page-break-anexo {
+        break-before: page;
+        page-break-before: always;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .page-break-anexo p { margin: 0 0 6px 0 !important; color: #000 !important; }
+      .page-break-anexo img,
+      .page-break-anexo canvas {
+        max-width: 100% !important;
+        max-height: 245mm !important;
+        width: auto !important;
+        height: auto !important;
+        display: block;
+        margin: 0 auto;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="aop-header">
+  <div class="aop-header-brand">
+    <div class="aop-logo-box" id="aopLogoBox" onclick="document.getElementById('input-logo').click()" title="Clique para escolher/alterar a logo">
+      <img id="logo-img" class="aop-logo-img" alt="Brasão Institucional">
+      <svg id="logoFallback" class="aop-logo-fallback" viewBox="0 0 64 64" aria-label="Brasão Institucional" role="img">
+        <path d="M32 4 L56 14 V32 C56 46 44 56 32 60 C20 56 8 46 8 32 V14 Z" fill="#000000" stroke="#c59b27" stroke-width="3"></path>
+        <path d="M32 14 L46 20 V31 C46 40 39 47 32 50 C25 47 18 40 18 31 V20 Z" fill="none" stroke="#ffffff" stroke-width="2"></path>
+        <text x="32" y="36" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold" font-family="sans-serif">PCRS</text>
+      </svg>
+    </div>
+
+    <div class="aop-title-group">
+      <h1><span class="pc-org">POLÍCIA CIVIL</span><span class="pc-sep"> - </span><span class="pc-uf">RIO GRANDE DO SUL</span></h1>
+      <p class="aop-subtitle-app" id="topo-subtitulo-unidade">Delegacia de Polícia - Configurar Unidade</p>
+      <p class="aop-subtitle-titulo" id="topo-titulo-sistema">FICHA DE ACOMPANHAMENTO DE CUSTÓDIA</p>
+    </div>
+
+    <div class="aop-flag-box" id="aopFlagBox" onclick="document.getElementById('input-bandeira').click()" title="Clique para escolher/alterar a Bandeira do RS">
+      <img id="bandeiraRsImg" class="aop-flag-img" alt="Bandeira do Rio Grande do Sul">
+      <svg id="bandeiraRsFallback" class="aop-flag-rs" viewBox="0 0 90 60" role="img" aria-label="Bandeira do Rio Grande do Sul">
+        <rect width="90" height="60" fill="#d92525"></rect>
+        <polygon points="0,0 60,0 0,40" fill="#15803d"></polygon>
+        <polygon points="90,60 30,60 90,20" fill="#facc15"></polygon>
+        <ellipse cx="45" cy="30" rx="10" ry="12" fill="#ffffff" stroke="#111827" stroke-width="1.2"></ellipse>
+        <circle cx="45" cy="30" r="5" fill="#15803d"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <input type="file" id="input-logo" accept="image/*" style="display:none;" onchange="salvarLogo(event)">
+  <input type="file" id="input-bandeira" accept="image/*" style="display:none;" onchange="salvarBandeira(event)">
+  <input type="file" id="input-importar" accept=".json" style="display:none;" onchange="importarBackup(event)">
+
+  <div class="topbar-actions no-print">
+    <button type="button" class="btn btn-outline-topo" id="btn-modo-noturno" onclick="alternarModoNoturno()">🌙 Modo Noturno</button>
+    <button type="button" class="btn btn-dourado" onclick="abrirConfigDelegacia()">⚙️ Config. Delegacia</button>
+    <button type="button" class="btn btn-escuro" id="btn-escolher-logo" onclick="document.getElementById('input-logo').click()">🖼️ Escolher Imagem (Logo)</button>
+    <button type="button" class="btn btn-vermelho hidden" id="btn-remover-logo" onclick="removerLogo()">✖ Remover Logo</button>
+    <button type="button" class="btn btn-escuro" id="btn-escolher-bandeira" onclick="document.getElementById('input-bandeira').click()">🏴 Bandeira RS</button>
+    <button type="button" class="btn btn-vermelho hidden" id="btn-remover-bandeira" onclick="removerBandeira()">✖ Remover Bandeira</button>
+    <button type="button" class="btn btn-laranja" id="btn-baixar-html" onclick="baixarHTML()">💾 Baixar HTML</button>
+    <button type="button" class="btn btn-azul hidden" id="btn-baixar-icones" onclick="baixarIconesApp()">🧩 Baixar Ícones (192/512)</button>
+    <button type="button" class="btn btn-azul" id="btn-atualizar-topo" onclick="atualizarManual()">🔄 Atualizar</button>
+    <button type="button" class="btn btn-dourado" id="btn-verificar-update" onclick="verificarAtualizacaoSistema()" title="Verifica e baixa atualizações do sistema no GitHub mantendo seus dados locais">⬆️ Atualizar Sistema</button>
+    <button type="button" class="btn btn-verde" onclick="exportarCSV()">📊 Exportar .CSV</button>
+    <button type="button" class="btn btn-azul" onclick="exportarBackup()">📦 Backup .JSON</button>
+    <button type="button" class="btn btn-cinza" onclick="document.getElementById('input-importar').click()">📥 Importar Backup</button>
+    <span id="status-conexao-pill" class="status-conexao-pill" title="Indica se os dados estão sendo gravados no Servidor Python ou no armazenamento local do navegador">⏳ Conectando...</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="btn-tab-1" onclick="mudarAba(1)">1. Dashboard e Cadastro Inicial (FAV)</button>
+    <button type="button" class="tab-btn" id="btn-tab-2" onclick="mudarAba(2)">2. Fichas em Tramitação e Custódia</button>
+    <button type="button" class="tab-btn" id="btn-tab-3" onclick="mudarAba(3)">3. Fichas Concluídas / Peticionadas</button>
+  </div>
+
+  <!-- ABA 1: DASHBOARD E CADASTRO INICIAL -->
+  <div id="tab-dashboard">
+    <div class="card">
+      <h2>Painel de Situação dos Vestígios (Tempo Real)</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Na Delegacia</div><div class="kpi-val" id="kpi-delegacia">0</div></div>
+        <div class="kpi alerta"><div class="kpi-label">Sem Autorização Judicial</div><div class="kpi-val" id="kpi-sem-auth">0</div></div>
+        <div class="kpi"><div class="kpi-label">Encaminhado ao SIPAC</div><div class="kpi-val" id="kpi-sipac">0</div></div>
+        <div class="kpi critico"><div class="kpi-label">Encaminhado ao GIE / IGP</div><div class="kpi-val" id="kpi-gie">0</div></div>
+        <div class="kpi alerta"><div class="kpi-label">Retornou / Aguard. Análise</div><div class="kpi-val" id="kpi-retorno">0</div></div>
+        <div class="kpi sucesso"><div class="kpi-label">Extraído e Analisado</div><div class="kpi-val" id="kpi-analisado">0</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cadastro Inicial de Vestígio / Abertura de FAV</h2>
+      <div class="grid-form">
+        <input type="hidden" id="v-id">
+        <div><label>Nº da FAV (Automático):</label><input type="text" id="v-fav" readonly style="background:#e2e8f0; font-weight:bold; color:#1e293b;"></div>
+        <div><label>Nº Ocorrência (BO):</label><input type="text" id="v-bo" placeholder="Ex: 1234/2026/100701"></div>
+        <div><label>Inquérito Policial (IP):</label><input type="text" id="v-ip" placeholder="Ex: IP 145/2026"></div>
+        <div><label>Processo Judicial (Eproc):</label><input type="text" id="v-proc" placeholder="Ex: 5000123-45.2026.8.21.0000"></div>
+        <div><label>Data/Hora Apreensão:</label><input type="datetime-local" id="v-data"></div>
+        <div><label>Proprietário / Detentor / Origem:</label><input type="text" id="v-prop" placeholder="Nome do detentor, investigado ou remetente"></div>
+        <div>
+          <label>Tipo / Categoria do Vestígio:</label>
+          <select id="v-tipo" onchange="aoMudarTipoVestigio()">
+            <option value="Dispositivo Móvel (Celular / Tablet)">Dispositivo Móvel (Celular / Tablet)</option>
+            <option value="Vestígio Digital — Imagem / Foto">Vestígio Digital — Imagem / Foto</option>
+            <option value="Vestígio Digital — Vídeo / Gravação">Vestígio Digital — Vídeo / Gravação</option>
+            <option value="Vestígio Digital — Print / Captura de Tela">Vestígio Digital — Print / Captura de Tela</option>
+            <option value="Vestígio Digital — Áudio / Mídia">Vestígio Digital — Áudio / Mídia</option>
+            <option value="Computador / Notebook / HD / Pendrive">Computador / Notebook / HD / Pendrive</option>
+            <option value="Documento Digital / Arquivo (PDF / Log / E-mail)">Documento Digital / Arquivo (PDF / Log / E-mail)</option>
+            <option value="Outro Vestígio Físico / Digital">Outro Vestígio Físico / Digital</option>
+          </select>
+        </div>
+        <div><label id="lbl-v-desc">Descrição do Vestígio / Arquivo / Aparelho:</label><input type="text" id="v-desc" placeholder="Ex: Celular Samsung A54 ou Print WhatsApp / Foto câmera"></div>
+        <div><label id="lbl-v-imei">IMEI / Nº de Série / Identificador do Arquivo:</label><input type="text" id="v-imei" placeholder="IMEI 1/2, Série ou nome/formato do arquivo digital"></div>
+        <div><label>Nº do Lacre / Envelope / Mídia:</label><input type="text" id="v-lacre" placeholder="Ex: Lacre PCRS 009812 ou Mídia Digital Lacrada"></div>
+        <div>
+          <label>Autorização Judicial / Necessidade de Extração:</label>
+          <select id="v-eproc">
+            <option value="Não">Não</option>
+            <option value="Sim">Sim</option>
+            <option value="Aguarda decisão">Aguarda decisão</option>
+            <option value="Deferida">Deferida</option>
+            <option value="Indeferida">Indeferida</option>
+            <option value="Não se aplica (Coleta direta / Mídia aberta)">Não se aplica (Coleta direta / Mídia aberta)</option>
+          </select>
+        </div>
+        <div>
+          <label>Localização / Status Inicial:</label>
+          <select id="v-status">
+            <option value="Na Delegacia (Aguardando Extração)">Na Delegacia (Aguardando Extração)</option>
+            <option value="Coletado / Preservado com Hash SHA-256 (Na Delegacia)">Coletado / Preservado com Hash SHA-256 (Na Delegacia)</option>
+            <option value="Encaminhado ao SIPAC">Encaminhado ao SIPAC</option>
+            <option value="Encaminhado ao GIE">Encaminhado ao GIE</option>
+            <option value="Encaminhado ao IGP">Encaminhado ao IGP</option>
+            <option value="Retornou (Extraído - Aguardando Análise)">Retornou (Extraído - Aguardando Análise)</option>
+            <option value="Analisado">Analisado</option>
+            <option value="Concluído/Peticionado">Concluído/Peticionado</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px;">
+          <label>Hash SHA-256 Inicial do Vestígio Digital (Opcional — Imagens, Vídeos, Prints, Áudios, PDFs):</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="v-hash" placeholder="Calculado automaticamente ao selecionar o arquivo digital ou cole o SHA-256..." style="flex:1; min-width:260px; font-family:monospace; font-size:12px;">
+            <input type="file" id="v-arquivo-hash" accept="image/*,video/*,audio/*,.pdf,.zip,.txt,.doc,.docx" style="display:none;" onchange="calcularHashColetaInicial(event)">
+            <button type="button" class="btn btn-escuro" onclick="document.getElementById('v-arquivo-hash').click()">Calcular Hash de Arquivo Coletado</button>
+          </div>
+          <small id="v-hash-status" style="display:block; margin-top:4px; color:#475569;"></small>
+        </div>
+        <div>
+          <label>Responsável pela Apreensão / Lacração:</label>
+          <div style="display:flex; gap:5px;">
+            <select id="v-resp-inicial"></select>
+            <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Gerenciar Policiais" onclick="abrirGerenciadorAnalistas()">+</button>
+          </div>
+        </div>
+        <div>
+          <label>Policial Analista (se já analisado):</label>
+          <div style="display:flex; gap:5px;">
+            <select id="v-analista"></select>
+            <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Cadastrar ou Excluir Analistas" onclick="abrirGerenciadorAnalistas()">+</button>
+          </div>
+        </div>
+        <div style="grid-column: 1 / -1;"><label>Observações Iniciais:</label><input type="text" id="v-obs" placeholder="Senha informada, estado da tela, chip operadora, etc."></div>
+        <div style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px;">
+          <label>Relatório Técnico-Jurídico de Integridade e Envio (eproc / Mídia Física — Opcional):</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <select id="v-eproc-just-preset" onchange="aplicarModeloJustificativaEproc()" style="flex:1; min-width:260px;">
+              <option value="">-- Selecionar justificativa pronta (ex.: vídeo acima de 70 MB ou formato incompatível) --</option>
+              <option value="EXCEDE_70MB">Arquivo excede limite do eproc (70 MB) — Mídia física original custodiada</option>
+              <option value="CODEC_INCOMPATIVEL">Formato/codec incompatível — Conversão alteraria o Hash SHA-256 original</option>
+              <option value="COPIA_DERIVADA">Cópia derivada/fracionada enviada ao eproc — Original mantido com Hash SHA-256</option>
+              <option value="ENVIADO_INTEGRAL">Arquivo enviado integralmente via eproc com Hash SHA-256 preservado</option>
+            </select>
+          </div>
+          <textarea id="v-just-eproc" rows="3" placeholder="Demonstração técnica e jurídica para o relatório/PDF da FAV (ex.: motivo do não envio direto pelo eproc caso ultrapasse 70 MB ou exija conversão que alteraria o SHA-256)."></textarea>
+        </div>
+        <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-verde" onclick="salvarVestigio()">Salvar Cadastro FAV</button>
+          <button type="button" class="btn btn-cinza" onclick="limparFormVestigio()">Limpar Campos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA 2: FICHAS EM TRAMITAÇÃO -->
+  <div id="tab-tramitacao" style="display:none;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0; border:none;">Fichas em Tramitação e Custódia</h2>
+        <input type="text" id="busca-tramitacao" placeholder="Filtrar por FAV, BO, IP, proprietário, aparelho ou lacre..." style="max-width:360px;" oninput="renderizarTabelas()">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nº FAV</th>
+            <th>BO / IP / Processo</th>
+            <th>Proprietário e Aparelho</th>
+            <th>Lacre Atual</th>
+            <th>Status / Localização</th>
+            <th>Prazo Extração</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tb-tramitacao"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ABA 3: FICHAS CONCLUÍDAS -->
+  <div id="tab-concluidas" style="display:none;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0; border:none;">Fichas Concluídas / Peticionadas</h2>
+        <input type="text" id="busca-concluidas" placeholder="Filtrar concluídas..." style="max-width:360px;" oninput="renderizarTabelas()">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Nº FAV</th>
+            <th>BO / IP / Processo</th>
+            <th>Proprietário e Aparelho</th>
+            <th>Lacre Atual</th>
+            <th>Analisado Por</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tb-concluidas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAINEL DA FICHA ATIVA -->
+  <div id="box-ficha-ativa" class="painel-detalhe" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;" class="no-print">
+      <h2 style="margin:0; border:none;" id="titulo-ficha-ativa">Ficha de Custódia</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-azul" onclick="abrirVerificadorHash()">Conferir Integridade de Imagem (SHA-256)</button>
+        <button type="button" class="btn btn-laranja" onclick="gerarPDFCompleto()">Gerar PDF Único (FAV + Anexos)</button>
+        <button type="button" class="btn btn-cinza" onclick="fecharFicha()">Fechar Ficha</button>
+      </div>
+    </div>
+
+    <div class="grid-form no-print">
+      <input type="hidden" id="m-id">
+      <div>
+        <label>Nova Movimentação da Custódia:</label>
+        <select id="m-evento" onchange="ajustarCamposMov()">
+          <option value="Petição de Extração no Eproc">Petição de Extração no Eproc</option>
+          <option value="Autorização Judicial Deferida">Autorização Judicial Deferida</option>
+          <option value="Autorização Judicial Indeferida">Autorização Judicial Indeferida</option>
+          <option value="Encaminhamento ao SIPAC">Encaminhamento ao SIPAC</option>
+          <option value="Encaminhamento ao GIE">Encaminhamento ao GIE</option>
+          <option value="Encaminhamento ao IGP">Encaminhamento ao IGP</option>
+          <option value="Retorno da Extração para a Delegacia">Retorno da Extração para a Delegacia</option>
+          <option value="Rompimento de Lacre e Nova Lacração">Rompimento de Lacre e Nova Lacração</option>
+          <option value="Análise de Dados Extraídos">Análise de Dados Extraídos</option>
+          <option value="Concluído/Peticionado">Concluído/Peticionado</option>
+        </select>
+      </div>
+      <div><label>Data e Hora da Movimentação:</label><input type="datetime-local" id="m-data"></div>
+
+      <div>
+        <label>Local / Destino:</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="m-local-preset" onchange="selecionarDestinoPreset()" style="flex:1; min-width:155px;">
+            <option value="">-- Seleção rápida --</option>
+            <option value="SIPAC - DPRI" id="opt-sipac-dpri">SIPAC - DPRI</option>
+            <option value="GIE-DCIP">GIE-DCIP</option>
+            <option value="IGP - Instituto-Geral de Perícias">IGP - Instituto-Geral de Perícias</option>
+            <option value="Delegacia de Polícia">Delegacia de Polícia</option>
+            <option value="Central de Custódia">Central de Custódia</option>
+            <option value="Poder Judiciário (Eproc)">Poder Judiciário (Eproc)</option>
+            <option value="Ministério Público">Ministério Público</option>
+          </select>
+          <input type="text" id="m-local" placeholder="Ou digite/edite manualmente o destino" style="flex:1.4; min-width:180px;">
+        </div>
+      </div>
+
+      <div>
+        <label>Responsável / Policial:</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="m-resp-preset" onchange="selecionarRespPreset()" style="flex:1; min-width:155px;">
+            <option value="">-- Seleção rápida --</option>
+          </select>
+          <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Gerenciar Policiais" onclick="abrirGerenciadorAnalistas()">+</button>
+          <input type="text" id="m-resp" placeholder="Ou digite/edite o servidor responsável" style="flex:1.4; min-width:180px;">
+        </div>
+      </div>
+
+      <div><label>Nº Lacre Rompido (se houve):</label><input type="text" id="m-lacre-ant" placeholder="Nº do lacre retirado"></div>
+      <div><label>Nº Novo Lacre Aplicado (se houve):</label><input type="text" id="m-lacre-novo" placeholder="Nº do novo lacre"></div>
+
+      <div id="div-m-analista" style="display:none;">
+        <label>Policial que Realizou a Análise:</label>
+        <div style="display:flex; gap:5px;">
+          <select id="m-analista"></select>
+          <button type="button" class="btn btn-azul" style="padding:0 10px;" onclick="abrirGerenciadorAnalistas()">+</button>
+        </div>
+      </div>
+
+      <div style="grid-column: 1 / -1;"><label>Justificativa do Rompimento / Detalhes da Movimentação:</label><input type="text" id="m-just" placeholder="Obrigatório em caso de rompimento de lacre ou alteração de custódia"></div>
+      <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-cinza" id="btn-cancelar-mov" style="display:none;" onclick="limparFormMov()">Cancelar Edição</button>
+        <button type="button" class="btn btn-azul" id="btn-salvar-mov" onclick="salvarMovimentacao()">Registrar Movimentação na FAV</button>
+      </div>
+    </div>
+
+    <div class="anexo-box no-print">
+      <strong>Anexar Imagens Arrecadadas e Documentos da Tramitação (com Registro de Hash SHA-256 — JPG/PNG/PDF):</strong>
+      <div class="grid-form" style="margin-top:8px; margin-bottom:8px;">
+        <div>
+          <label>Origem / Tipo da Evidência Digital:</label>
+          <select id="input-anexo-origem">
+            <option value="Imagem Arrecadada / Coletada pelo Policial">Imagem Arrecadada / Coletada pelo Policial</option>
+            <option value="Print / Captura Recebida">Print / Captura Recebida</option>
+            <option value="Foto do Lacre / Aparelho">Foto do Lacre / Aparelho</option>
+            <option value="Laudo / Ofício / Termo (PDF)">Laudo / Ofício / Termo (PDF)</option>
+          </select>
+        </div>
+        <div>
+          <label>Arquivo (JPG, PNG ou PDF):</label>
+          <input type="file" id="input-anexo" accept="image/*,.pdf" onchange="aoSelecionarAnexo(event)">
+        </div>
+      </div>
+      <div class="hash-preview-box">
+        <input type="text" id="input-anexo-hash" class="hash-preview-input" readonly placeholder="O código Hash SHA-256 (64 caracteres) será gerado automaticamente ao selecionar o arquivo...">
+        <button type="button" class="btn btn-escuro" id="btn-enviar-anexo" onclick="enviarAnexo()">Anexar e Gravar Hash na FAV</button>
+      </div>
+      <small id="msg-hash-status" style="color:#475569; display:block; margin-top:4px;"></small>
+      <div id="lista-anexos-ui" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="area-impressao-fav">
+      <div class="fav-header-box" id="cabecalho-fav-oficial"></div>
+      <h3 class="fav-titulo-historico">HISTÓRICO CRONOLÓGICO DA CADEIA DE CUSTÓDIA E LACRES</h3>
+      <table class="tabela-movs">
+        <thead id="th-movs-ficha"></thead>
+        <tbody id="tb-movs-ficha"></tbody>
+      </table>
+      <div id="bloco-relatorio-eproc-fav" style="display:none; margin-top:12px;">
+        <h3 class="fav-titulo-historico">RELATÓRIO TÉCNICO-JURÍDICO DE INTEGRIDADE E ENVIO (EPROC / MÍDIA FÍSICA)</h3>
+        <div class="relatorio-eproc-box" id="texto-relatorio-eproc-fav"></div>
+      </div>
+      <div id="bloco-anexos-hash-fav" style="display:none; margin-top:12px;">
+        <h3 class="fav-titulo-historico">REGISTRO DE ANEXOS DIGITAIS E INTEGRIDADE (HASH SHA-256)</h3>
+        <table class="tabela-movs">
+          <thead>
+            <tr>
+              <th>ARQUIVO</th>
+              <th>ORIGEM / TIPO</th>
+              <th>DATA REGISTRO</th>
+              <th>CÓDIGO HASH SHA-256</th>
+            </tr>
+          </thead>
+          <tbody id="tb-anexos-hash-fav"></tbody>
+        </table>
+      </div>
+      <div id="container-anexos-impressao"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="aop-footer no-print">
+  <span id="rodape-unidade-texto">Controle de Custódia Digital (FAV) — Polícia Civil RS</span>
+  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.0.0</span>
+</footer>
+
+<!-- MODAL CONFIGURAÇÃO GERAL DA DELEGACIA -->
+<div id="modal-config-delegacia" class="modal-bg no-print">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>Configuração Geral da Delegacia (Multiunidade)</h3>
+      <button type="button" class="btn btn-cinza" onclick="fecharConfigDelegacia()">Fechar</button>
+    </div>
+    <p style="font-size:12px; color:#64748b; margin-top:0;">
+      Personalize os dados da sua unidade policial. As alterações são salvas no servidor e refletidas imediatamente no cabeçalho, na emissão das FAVs e nos atalhos de encaminhamento.
+    </p>
+    <div class="grid-form" style="grid-template-columns:1fr;">
+      <div>
+        <label>Nome da Delegacia / Unidade Policial:</label>
+        <input type="text" id="cfg-delegacia" placeholder="Ex: 1ª Delegacia de Polícia de Rio Grande">
+      </div>
+      <div>
+        <label>Região Policial (DPRI / Departamento):</label>
+        <input type="text" id="cfg-dpri" placeholder="Ex: 7ª DPRI (ou Região Policial)">
+      </div>
+      <div>
+        <label>Código da Unidade na Numeração da FAV (ex: 150000):</label>
+        <input type="text" id="cfg-codigo" placeholder="Ex: 150000">
+      </div>
+    </div>
+    <div class="modal-acoes">
+      <button type="button" class="btn btn-cinza" onclick="fecharConfigDelegacia()">Cancelar</button>
+      <button type="button" class="btn btn-verde" onclick="salvarConfigDelegacia()">Salvar Configuração da Unidade</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GERENCIADOR DE ANALISTAS / POLICIAIS -->
+<div id="modal-analistas" class="modal-bg no-print">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3>Gerenciar Policiais / Analistas</h3>
+      <button type="button" class="btn btn-cinza" onclick="fecharGerenciadorAnalistas()">Fechar</button>
+    </div>
+    <div class="grid-form" style="grid-template-columns: 1fr 1.6fr auto; align-items:end;">
+      <div>
+        <label>Cargo:</label>
+        <select id="novo-analista-cargo">
+          <option value="Delegado(a)">Delegado(a)</option>
+          <option value="Comissário(a)">Comissário(a)</option>
+          <option value="Escrivão(a)">Escrivão(a)</option>
+          <option value="Inspetor(a)">Inspetor(a)</option>
+        </select>
+      </div>
+      <div>
+        <label>Nome Completo:</label>
+        <input type="text" id="novo-analista-nome" placeholder="Nome do servidor">
+      </div>
+      <button type="button" class="btn btn-verde" onclick="salvarAnalista()">Adicionar</button>
+    </div>
+    <table>
+      <thead><tr><th>Cargo</th><th>Nome</th><th style="width:70px;">Ação</th></tr></thead>
+      <tbody id="tb-analistas-modal"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL VERIFICADOR DE INTEGRIDADE SHA-256 -->
+<div id="modal-verificar-hash" class="modal-bg no-print">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3>Conferir Integridade de Imagem / Arquivo (SHA-256)</h3>
+      <button type="button" class="btn btn-cinza" onclick="fecharVerificadorHash()">Fechar</button>
+    </div>
+    <p style="font-size:12px; color:#64748b; margin-top:0;">
+      Selecione uma imagem ou arquivo do computador para calcular seu SHA-256 atual e comparar automaticamente com os hashes gravados nesta FAV.
+    </p>
+    <input type="file" id="input-verificar-hash" accept="image/*,.pdf" onchange="verificarIntegridadeArquivo(event)" style="margin-bottom:10px;">
+    <div id="resultado-verificar-hash" style="font-size:12px; padding:10px; border-radius:6px; background:#f8fafc; border:1px solid #cbd5e1; color:#1e293b; display:none;"></div>
+  </div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO (SUBSTITUI confirm() NATIVO NO ELECTRON) -->
+<div id="modal-confirmacao" class="modal-bg no-print">
+  <div class="modal-box" style="max-width:440px;">
+    <h3>Confirmação</h3>
+    <p id="modal-confirm-msg" style="margin:0 0 14px 0; font-size:13px;"></p>
+    <div class="modal-acoes">
+      <button type="button" class="btn btn-cinza" onclick="fecharConfirmacao()">Cancelar</button>
+      <button type="button" class="btn btn-verde" id="modal-confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-aviso" class="toast-aviso no-print"></div>
+
+<script>
+  window.__CUSTODIA_HTML_LIMPO__ = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  // Constantes preenchidas automaticamente ao usar "Baixar HTML" com identidade visual da unidade
+  const APP_VERSAO = "12.0.0";
+  const LOGO_FIXA = "";
+  const BANDEIRA_FIXA = "";
+  const CONFIG_PADRAO = {
+    delegacia_nome: "Delegacia de Polícia (Configurar Unidade)",
+    dpri_nome: "DPRI",
+    codigo_unidade: "000000"
+  };
+
+  const LOGO_STORAGE_KEY = "custodia_logo_custom_v1";
+  const BANDEIRA_STORAGE_KEY = "custodia_bandeira_rs_custom_v1";
+  const CONFIG_STORAGE_KEY = "custodia_config_geral_v1";
+  const DARK_STORAGE_KEY = "custodia_tema_noturno_v1";
+
+  if (typeof pdfjsLib !== 'undefined') {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  let dadosGlobais = {
+    vestigios: [],
+    movimentacoes: [],
+    anexos: [],
+    analistas: [],
+    logo: '',
+    bandeira: '',
+    config_geral: { ...CONFIG_PADRAO },
+    proxima_fav: ''
+  };
+  let vestigioAtivoId = null;
+  let _timerToast = null;
+  let _acaoConfirmacao = null;
+  let _logoAtualSrc = "";
+  let _bandeiraAtualSrc = "";
+  let _logoRemovidaManual = false;
+  let _bandeiraRemovidaManual = false;
+
+  function mostrarToast(msg, tipo) {
+    const el = document.getElementById('toast-aviso');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast-aviso no-print' + (tipo ? (' ' + tipo) : '');
+    el.style.display = 'block';
+    if (_timerToast) clearTimeout(_timerToast);
+    _timerToast = setTimeout(() => { el.style.display = 'none'; }, 4000);
+  }
+
+  function abrirConfirmacao(msg, aoConfirmar) {
+    const modal = document.getElementById('modal-confirmacao');
+    const msgEl = document.getElementById('modal-confirm-msg');
+    const btnOk = document.getElementById('modal-confirm-ok');
+    if (!modal || !msgEl || !btnOk) return;
+    msgEl.textContent = msg;
+    _acaoConfirmacao = aoConfirmar;
+    btnOk.onclick = () => {
+      const fn = _acaoConfirmacao;
+      fecharConfirmacao();
+      if (typeof fn === 'function') fn();
+    };
+    modal.style.display = 'flex';
+  }
+
+  function fecharConfirmacao() {
+    const modal = document.getElementById('modal-confirmacao');
+    if (modal) modal.style.display = 'none';
+    _acaoConfirmacao = null;
+  }
+
+  // Modo Noturno (padrão visual geral)
+  function aplicarModoNoturno(ativo) {
+    document.body.classList.toggle('dark-mode', !!ativo);
+    const btn = document.getElementById('btn-modo-noturno');
+    if (btn) btn.textContent = ativo ? '☀ Modo Claro' : '🌙 Modo Noturno';
+  }
+
+  function alternarModoNoturno() {
+    const novo = !document.body.classList.contains('dark-mode');
+    aplicarModoNoturno(novo);
+    try { localStorage.setItem(DARK_STORAGE_KEY, novo ? '1' : '0'); } catch (e) {}
+  }
+
+  (function iniciarTema() {
+    try { aplicarModoNoturno(localStorage.getItem(DARK_STORAGE_KEY) === '1'); } catch (e) {}
+  })();
+
+  function obterConfigUnidadeAtiva() {
+    const cfgSrv = dadosGlobais.config_geral || {};
+    let cfgLoc = {};
+    try {
+      const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+      if (raw) cfgLoc = JSON.parse(raw) || {};
+    } catch (e) {}
+    if (_modoServidorOnline && dadosGlobais._carregadoDoServidor) {
+      return {
+        delegacia_nome: (cfgSrv.delegacia_nome || cfgLoc.delegacia_nome || CONFIG_PADRAO.delegacia_nome).trim(),
+        dpri_nome: (cfgSrv.dpri_nome || cfgLoc.dpri_nome || CONFIG_PADRAO.dpri_nome).trim(),
+        codigo_unidade: (cfgSrv.codigo_unidade || cfgLoc.codigo_unidade || CONFIG_PADRAO.codigo_unidade).trim()
+      };
+    }
+    return {
+      delegacia_nome: (cfgLoc.delegacia_nome || cfgSrv.delegacia_nome || CONFIG_PADRAO.delegacia_nome).trim(),
+      dpri_nome: (cfgLoc.dpri_nome || cfgSrv.dpri_nome || CONFIG_PADRAO.dpri_nome).trim(),
+      codigo_unidade: (cfgLoc.codigo_unidade || cfgSrv.codigo_unidade || CONFIG_PADRAO.codigo_unidade).trim()
+    };
+  }
+
+  function aplicarIdentidadeUnidadeNaTela() {
+    const cfg = obterConfigUnidadeAtiva();
+    const sub = `${cfg.delegacia_nome} - ${cfg.dpri_nome}`;
+    const topoSub = document.getElementById('topo-subtitulo-unidade');
+    if (topoSub) topoSub.textContent = sub;
+
+    const rodape = document.getElementById('rodape-unidade-texto');
+    if (rodape) rodape.textContent = `${cfg.delegacia_nome} (${cfg.dpri_nome}) — Controle de Custódia Digital (FAV)`;
+
+    document.title = `Controle de Custódia Digital (FAV) — ${cfg.delegacia_nome}`;
+
+    const optSipac = document.getElementById('opt-sipac-dpri');
+    if (optSipac) {
+      const valSipac = `SIPAC - ${cfg.dpri_nome}`;
+      optSipac.value = valSipac;
+      optSipac.textContent = valSipac;
+    }
+
+    const temLogoFixa = typeof LOGO_FIXA === 'string' && LOGO_FIXA.startsWith('data:image/') && LOGO_FIXA.length > 50;
+    const temBandeiraFixa = typeof BANDEIRA_FIXA === 'string' && BANDEIRA_FIXA.startsWith('data:image/') && BANDEIRA_FIXA.length > 50;
+
+    let logoLocal = "";
+    let bandeiraLocal = "";
+    try {
+      logoLocal = localStorage.getItem(LOGO_STORAGE_KEY) || "";
+      bandeiraLocal = localStorage.getItem(BANDEIRA_STORAGE_KEY) || "";
+    } catch (e) {}
+
+    const logoMemoria = _logoRemovidaManual ? "" : _logoAtualSrc;
+    const bandeiraMemoria = _bandeiraRemovidaManual ? "" : _bandeiraAtualSrc;
+    const logoFinal = temLogoFixa ? LOGO_FIXA : (dadosGlobais.logo || logoLocal || logoMemoria || "");
+    const bandeiraFinal = temBandeiraFixa ? BANDEIRA_FIXA : (dadosGlobais.bandeira || bandeiraLocal || bandeiraMemoria || "");
+
+    const imgLogo = document.getElementById('logo-img');
+    const fbLogo = document.getElementById('logoFallback');
+    const btnRemLogo = document.getElementById('btn-remover-logo');
+    const btnIcones = document.getElementById('btn-baixar-icones');
+
+    if (logoFinal && logoFinal.startsWith('data:image/')) {
+      _logoAtualSrc = logoFinal;
+      imgLogo.src = logoFinal;
+      imgLogo.style.display = 'block';
+      fbLogo.style.display = 'none';
+      const btnEscLogo = document.getElementById('btn-escolher-logo');
+      const boxLogo = document.getElementById('aopLogoBox');
+      if (btnEscLogo) btnEscLogo.classList.toggle('hidden', temLogoFixa);
+      if (btnRemLogo) btnRemLogo.classList.toggle('hidden', temLogoFixa);
+      if (btnIcones) btnIcones.classList.toggle('hidden', temLogoFixa);
+      if (boxLogo && temLogoFixa) { boxLogo.style.cursor = 'default'; boxLogo.removeAttribute('title'); }
+      atualizarIconesPaginaComLogo(logoFinal);
+    } else {
+      _logoAtualSrc = "";
+      imgLogo.removeAttribute('src');
+      imgLogo.style.display = 'none';
+      fbLogo.style.display = 'block';
+      if (btnRemLogo) btnRemLogo.classList.add('hidden');
+      if (btnIcones) btnIcones.classList.add('hidden');
+    }
+
+    const imgBand = document.getElementById('bandeiraRsImg');
+    const fbBand = document.getElementById('bandeiraRsFallback');
+    const btnRemBand = document.getElementById('btn-remover-bandeira');
+    if (bandeiraFinal && bandeiraFinal.startsWith('data:image/')) {
+      _bandeiraAtualSrc = bandeiraFinal;
+      imgBand.src = bandeiraFinal;
+      imgBand.style.display = 'block';
+      fbBand.style.display = 'none';
+      const btnEscBand = document.getElementById('btn-escolher-bandeira');
+      const boxBand = document.getElementById('aopFlagBox');
+      if (btnEscBand) btnEscBand.classList.toggle('hidden', temBandeiraFixa);
+      if (btnRemBand) btnRemBand.classList.toggle('hidden', temBandeiraFixa);
+      if (boxBand && temBandeiraFixa) { boxBand.style.cursor = 'default'; boxBand.removeAttribute('title'); }
+    } else {
+      _bandeiraAtualSrc = "";
+      imgBand.style.display = 'none';
+      fbBand.style.display = 'block';
+      if (btnRemBand) btnRemBand.classList.add('hidden');
+    }
+  }
+
+  function abrirConfigDelegacia() {
+    const cfg = obterConfigUnidadeAtiva();
+    document.getElementById('cfg-delegacia').value = cfg.delegacia_nome;
+    document.getElementById('cfg-dpri').value = cfg.dpri_nome;
+    document.getElementById('cfg-codigo').value = cfg.codigo_unidade;
+    document.getElementById('modal-config-delegacia').style.display = 'flex';
+  }
+
+  function fecharConfigDelegacia() {
+    document.getElementById('modal-config-delegacia').style.display = 'none';
+  }
+
+  async function salvarConfigDelegacia() {
+    const delegacia_nome = document.getElementById('cfg-delegacia').value.trim();
+    const dpri_nome = document.getElementById('cfg-dpri').value.trim();
+    const codigo_unidade = document.getElementById('cfg-codigo').value.trim();
+
+    if (!delegacia_nome || !dpri_nome || !codigo_unidade) {
+      mostrarToast('Preencha o nome da delegacia, a DPRI e o código da unidade.', 'erro');
+      return;
+    }
+
+    const cfgObj = { delegacia_nome, dpri_nome, codigo_unidade };
+    try { localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfgObj)); } catch (e) {}
+
+    const res = await postApiOuLocal('/api/config/salvar', cfgObj, () => {
+      dadosGlobais.config_geral = cfgObj;
+      dadosGlobais.proxima_fav = calcularProximaFavLocal(dadosGlobais.vestigios || [], codigo_unidade);
+      return { status: 'ok', proxima_fav: dadosGlobais.proxima_fav };
+    });
+
+    fecharConfigDelegacia();
+    if (res.via === 'servidor') {
+      await carregarTudo();
+      if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+      mostrarToast('Configuração da delegacia salva no servidor!', 'sucesso');
+    } else {
+      dadosGlobais.config_geral = cfgObj;
+      dadosGlobais.proxima_fav = calcularProximaFavLocal(dadosGlobais.vestigios || [], codigo_unidade);
+      if (!document.getElementById('v-id').value) {
+        document.getElementById('v-fav').value = dadosGlobais.proxima_fav;
+      }
+      aplicarIdentidadeUnidadeNaTela();
+      if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+      mostrarToast('Configuração salva localmente no navegador (Modo Local)!', 'sucesso');
+    }
+  }
+
+  function agoraLocalISO() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function formatarDataHoraBR(isoStr) {
+    if (!isoStr) return '-';
+    const [data, hora] = isoStr.split('T');
+    if (!data) return isoStr;
+    const partes = data.split('-');
+    if (partes.length !== 3) return isoStr;
+    return `${partes.at(2)}/${partes.at(1)}/${partes.at(0)} ${hora ? hora.slice(0, 5) : ''}`.trim();
+  }
+
+  function diasEntre(dataInicio, dataFim) {
+    if (!dataInicio) return 0;
+    const d1 = new Date(dataInicio);
+    const d2 = dataFim ? new Date(dataFim) : new Date();
+    if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 0;
+    return Math.max(0, Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)));
+  }
+
+  function mudarAba(n) {
+    document.getElementById('tab-dashboard').style.display = (n === 1) ? 'block' : 'none';
+    document.getElementById('tab-tramitacao').style.display = (n === 2) ? 'block' : 'none';
+    document.getElementById('tab-concluidas').style.display = (n === 3) ? 'block' : 'none';
+    Array.of(1, 2, 3).forEach(i => {
+      document.getElementById(`btn-tab-${i}`).classList.toggle('active', i === n);
+    });
+  }
+
+  const LOCAL_DB_KEY = "custodia_dados_locais_v5";
+  let _modoServidorOnline = true;
+
+  function atualizarBadgeConexao(online) {
+    _modoServidorOnline = !!online;
+    const el = document.getElementById('status-conexao-pill');
+    if (!el) return;
+    if (online) {
+      el.textContent = '🟢 Servidor Conectado';
+      el.style.background = 'rgba(21, 128, 61, 0.35)';
+      el.style.borderColor = 'rgba(134, 239, 172, 0.55)';
+    } else {
+      el.textContent = '🟡 Modo Local (Navegador)';
+      el.style.background = 'rgba(180, 83, 9, 0.45)';
+      el.style.borderColor = 'rgba(253, 224, 71, 0.55)';
+    }
+  }
+
+  function lerBancoLocal() {
+    try {
+      const raw = localStorage.getItem(LOCAL_DB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (e) {}
+    return {
+      vestigios: [],
+      movimentacoes: [],
+      anexos_completos: [],
+      analistas: []
+    };
+  }
+
+  function salvarBancoLocal(db) {
+    try {
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function calcularProximaFavLocal(vestigios, codUnidade) {
+    const ano = new Date().getFullYear();
+    let maior = 0;
+    (vestigios || []).forEach(v => {
+      const nf = String(v.num_fav || '');
+      if (nf.includes(`/${ano}/`) || nf.endsWith(`/${ano}`)) {
+        const n = parseInt(nf.replace('FAV', '').trim().split('/')[0], 10);
+        if (!isNaN(n) && n > maior) maior = n;
+      }
+    });
+    return `${String(maior + 1).padStart(4, '0')}/${ano}/${codUnidade || '000000'}`;
+  }
+
+  async function postApiOuLocal(rota, payload, fnLocal) {
+    try {
+      const resp = await fetch(rota, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      atualizarBadgeConexao(true);
+      return { via: 'servidor', data };
+    } catch (e) {
+      const db = lerBancoLocal();
+      const resLocal = fnLocal(db, payload);
+      salvarBancoLocal(db);
+      atualizarBadgeConexao(false);
+      return { via: 'local', data: resLocal || { status: 'ok' } };
+    }
+  }
+
+  function aoMudarTipoVestigio() {
+    const tipo = document.getElementById('v-tipo').value;
+    const descEl = document.getElementById('v-desc');
+    const imeiEl = document.getElementById('v-imei');
+    if (!descEl || !imeiEl) return;
+    if (tipo.includes('Imagem') || tipo.includes('Print')) {
+      descEl.placeholder = 'Ex: Print de conversa WhatsApp / Foto da câmera de segurança';
+      imeiEl.placeholder = 'Nome original do arquivo, resolução ou origem da captura';
+    } else if (tipo.includes('Vídeo') || tipo.includes('Áudio')) {
+      descEl.placeholder = 'Ex: Vídeo câmera de segurança / Áudio WhatsApp';
+      imeiEl.placeholder = 'Nome do arquivo, duração ou formato (.mp4 / .ogg)';
+    } else if (tipo.includes('Documento')) {
+      descEl.placeholder = 'Ex: Extrato bancário PDF / Log de acesso / E-mail';
+      imeiEl.placeholder = 'Nome do arquivo ou identificador do documento';
+    } else {
+      descEl.placeholder = 'Ex: Celular Samsung A54 Preto / Notebook Dell';
+      imeiEl.placeholder = 'IMEI 1 / IMEI 2 / Número de Série';
+    }
+  }
+
+  const MODELOS_JUSTIFICATIVA_EPROC = {
+    EXCEDE_70MB: "Em atendimento às diretrizes técnicas do sistema eproc (limite de 70 MB por arquivo de vídeo no TJRS e vedação à alteração que comprometa a integridade da prova digital), o arquivo original excede a capacidade de envio eletrônico sem recompressão. Para preservar a mesmidade da prova (CPP, arts. 158-A a 158-F; ABNT NBR ISO/IEC 27037) e manter inalterado o código Hash SHA-256 original registrado nesta FAV, a mídia física original permanece custodiada / disponível para entrega em cartório.",
+    CODEC_INCOMPATIVEL: "O arquivo digital original apresenta codificação/formato não aceito diretamente pelo portal eproc (que exige MP4/WMV/MPG/MPEG sem alteração de bytes). Como qualquer conversão ou recodificação altera os bits do arquivo e invalida a correspondência com o Hash SHA-256 original (CPP, arts. 158-A a 158-F; ABNT NBR ISO/IEC 27037), optou-se pela preservação integral do arquivo original em mídia física custodiada nesta FAV para conferência pericial e judicial.",
+    COPIA_DERIVADA: "Por superar a capacidade de upload do sistema eproc (70 MB), foi juntada cópia derivada/fracionada nos autos eletrônicos, mantendo-se o arquivo original íntegro e lacrado sob cadeia de custódia com seu Hash SHA-256 original registrado nesta FAV para eventual conferência bit a bit (mesmidade).",
+    ENVIADO_INTEGRAL: "O arquivo digital atende aos requisitos de formato e tamanho do sistema eproc (até 70 MB), sendo transmitido sem conversão ou recompressão, preservando integralmente os bytes originais e a correspondência do código Hash SHA-256 registrado nesta FAV."
+  };
+
+  function aplicarModeloJustificativaEproc() {
+    const sel = document.getElementById('v-eproc-just-preset');
+    const txt = document.getElementById('v-just-eproc');
+    if (!sel || !txt) return;
+    const chave = sel.value;
+    if (chave && MODELOS_JUSTIFICATIVA_EPROC[chave]) {
+      txt.value = MODELOS_JUSTIFICATIVA_EPROC[chave];
+    }
+  }
+
+  async function calcularHashColetaInicial(event) {
+    const file = event.target.files.item(0);
+    const statusEl = document.getElementById('v-hash-status');
+    const hashEl = document.getElementById('v-hash');
+    const descEl = document.getElementById('v-desc');
+    const imeiEl = document.getElementById('v-imei');
+    const justEl = document.getElementById('v-just-eproc');
+    const presetEl = document.getElementById('v-eproc-just-preset');
+    if (!file) return;
+    const tamanhoMB = file.size / (1024 * 1024);
+    statusEl.textContent = 'Calculando Hash SHA-256 dos bytes originais...';
+    try {
+      const hash = await calcularHashArquivo(file);
+      hashEl.value = hash;
+      if (!descEl.value.trim()) descEl.value = file.name;
+      if (!imeiEl.value.trim()) {
+        imeiEl.value = tamanhoMB >= 1
+          ? `${file.name} (${tamanhoMB.toFixed(2)} MB)`
+          : `${file.name} (${Math.round(file.size / 1024)} KB)`;
+      }
+      if (tamanhoMB > 70) {
+        statusEl.textContent = `SHA-256 calculado! Atenção: arquivo com ${tamanhoMB.toFixed(1)} MB ultrapassa o limite de 70 MB do eproc — justificativa técnica preenchida.`;
+        if (justEl && !justEl.value.trim()) {
+          justEl.value = MODELOS_JUSTIFICATIVA_EPROC.EXCEDE_70MB;
+          if (presetEl) presetEl.value = 'EXCEDE_70MB';
+        }
+      } else {
+        statusEl.textContent = hash
+          ? 'SHA-256 calculado com sucesso (padrão sha256sum).'
+          : 'Não foi possível calcular o hash neste navegador.';
+      }
+    } catch (e) {
+      statusEl.textContent = 'Erro ao ler o arquivo para cálculo de hash.';
+    }
+    event.target.value = '';
+  }
+
+  async function carregarTudo() {
+    const cfg = obterConfigUnidadeAtiva();
+    try {
+      const resp = await fetch('/api/tudo', { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      dadosGlobais = await resp.json();
+      dadosGlobais._carregadoDoServidor = true;
+      atualizarBadgeConexao(true);
+    } catch (e) {
+      const db = lerBancoLocal();
+      const anexosMeta = (db.anexos_completos || []).map(a => ({
+        id: a.id,
+        vestigio_id: a.vestigio_id,
+        nome_arquivo: a.nome_arquivo,
+        tipo_mime: a.tipo_mime,
+        data_upload: a.data_upload,
+        hash_sha256: a.hash_sha256 || '',
+        origem_evidencia: a.origem_evidencia || ''
+      }));
+      dadosGlobais = {
+        vestigios: db.vestigios || [],
+        movimentacoes: db.movimentacoes || [],
+        anexos: anexosMeta,
+        analistas: db.analistas || [],
+        logo: '',
+        bandeira: '',
+        config_geral: cfg,
+        proxima_fav: calcularProximaFavLocal(db.vestigios || [], cfg.codigo_unidade)
+      };
+      atualizarBadgeConexao(false);
+    }
+
+    if (!document.getElementById('v-id').value) {
+      document.getElementById('v-fav').value = dadosGlobais.proxima_fav || '';
+      if (!document.getElementById('v-data').value) {
+        document.getElementById('v-data').value = agoraLocalISO();
+      }
+    }
+
+    aplicarIdentidadeUnidadeNaTela();
+    preencherSelectsAnalistas();
+    atualizarKPIs();
+    renderizarTabelas();
+  }
+
+  async function verificarAtualizacaoSistema() {
+    const btn = document.getElementById('btn-verificar-update');
+    const txtOrig = btn ? btn.textContent : '⬆️ Atualizar Sistema';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Verificando GitHub...'; }
+    try {
+      const resp = await fetch('/api/atualizar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ manual: true })
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const res = await resp.json();
+      if (res.status === 'sucesso') {
+        mostrarToast(`Sistema atualizado para a versão ${res.versao_nova}! Recarregando...`, 'sucesso');
+        setTimeout(() => window.location.reload(), 2000);
+      } else if (res.status === 'atualizado') {
+        mostrarToast(`Sistema já está na última versão (${res.versao_local}).`, 'sucesso');
+      } else if (res.status === 'offline') {
+        mostrarToast('Sem acesso à internet/GitHub no momento. O sistema continua operando localmente.', 'erro');
+      } else {
+        mostrarToast('Não foi possível verificar atualizações: ' + (res.mensagem || 'erro desconhecido'), 'erro');
+      }
+    } catch (e) {
+      mostrarToast('Atualização automática disponível apenas quando conectado ao Servidor Python local.', 'erro');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = txtOrig; }
+    }
+  }
+
+  async function atualizarManual() {
+    const btn = document.getElementById('btn-atualizar-topo');
+    const txt = btn ? btn.textContent : '🔄 Atualizar';
+    if (btn) { btn.disabled = true; btn.textContent = 'Atualizando...'; }
+    try {
+      await carregarTudo();
+      if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+      mostrarToast('Dados atualizados!', 'sucesso');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = txt; }
+    }
+  }
+
+  setInterval(() => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    const digitando = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag);
+    const editando = document.getElementById('v-id').value !== '' || document.getElementById('m-id').value !== '';
+    const modalAberto = Array.from(document.querySelectorAll('.modal-bg')).some(m => m.style.display === 'flex');
+    if (!document.hidden && !digitando && !editando && !modalAberto) {
+      carregarTudo();
+    }
+  }, 30000);
+
+  function preencherSelectsAnalistas() {
+    const lista = dadosGlobais.analistas || [];
+    const opcoes = lista.map(a => {
+      const label = `${a.cargo} ${a.nome}`;
+      return `<option value="${label}">${label}</option>`;
+    }).join('');
+
+    document.getElementById('v-resp-inicial').innerHTML = `<option value="">-- Selecione o Policial --</option>` + opcoes;
+    document.getElementById('v-analista').innerHTML = `<option value="">-- Selecione o Analista --</option>` + opcoes;
+    document.getElementById('m-analista').innerHTML = `<option value="">-- Selecione o Analista --</option>` + opcoes;
+    document.getElementById('m-resp-preset').innerHTML = `<option value="">-- Seleção rápida --</option><option value="Cartório">Cartório</option>` + opcoes;
+
+    document.getElementById('tb-analistas-modal').innerHTML = lista.map(a => `
+      <tr>
+        <td>${a.cargo}</td>
+        <td>${a.nome}</td>
+        <td><button type="button" class="btn btn-vermelho" style="padding:3px 8px;" onclick="excluirItem('analistas', ${a.id})">Excluir</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function atualizarKPIs() {
+    const vs = dadosGlobais.vestigios || [];
+    document.getElementById('kpi-delegacia').textContent = vs.filter(v => (v.status_atual || '').includes('Na Delegacia')).length;
+    document.getElementById('kpi-sem-auth').textContent = vs.filter(v => ['Não', 'Aguarda decisão', 'Indeferida'].includes(v.peticionado_eproc)).length;
+    document.getElementById('kpi-sipac').textContent = vs.filter(v => (v.status_atual || '').includes('SIPAC')).length;
+    document.getElementById('kpi-gie').textContent = vs.filter(v => (v.status_atual || '').includes('GIE') || (v.status_atual || '').includes('IGP')).length;
+    document.getElementById('kpi-retorno').textContent = vs.filter(v => (v.status_atual || '').includes('Retornou')).length;
+    document.getElementById('kpi-analisado').textContent = vs.filter(v => ['Analisado', 'Concluído/Peticionado'].includes(v.status_atual)).length;
+  }
+
+  function renderizarTabelas() {
+    const qTram = (document.getElementById('busca-tramitacao').value || '').toLowerCase();
+    const qConc = (document.getElementById('busca-concluidas').value || '').toLowerCase();
+
+    const emTram = (dadosGlobais.vestigios || []).filter(v => v.status_atual !== 'Concluído/Peticionado' && JSON.stringify(v).toLowerCase().includes(qTram));
+    const conc = (dadosGlobais.vestigios || []).filter(v => v.status_atual === 'Concluído/Peticionado' && JSON.stringify(v).toLowerCase().includes(qConc));
+
+    document.getElementById('tb-tramitacao').innerHTML = emTram.map(v => {
+      let prazoHtml = '-';
+      if (v.data_envio_extracao) {
+        const dias = diasEntre(v.data_envio_extracao, v.data_retorno_extracao);
+        const cls = dias > 30 ? 'badge-danger' : (dias > 15 ? 'badge-warn' : 'badge-info');
+        prazoHtml = `<span class="badge ${cls}">${dias} dia(s)${v.data_retorno_extracao ? ' (Retornou)' : ' (Em curso)'}</span>`;
+      }
+      return `
+        <tr>
+          <td><strong>${v.num_fav}</strong></td>
+          <td>BO: ${v.ocorrencia || '-'}<br>IP: ${v.inquerito || '-'}<br>Eproc: ${v.processo || '-'}</td>
+          <td><strong>${v.proprietario || '-'}</strong><br><small class="badge badge-info">${v.tipo_vestigio || 'Vestígio'}</small><br>${v.descricao_item || '-'}<br><small>ID/IMEI: ${v.imei_serie || '-'}</small>${v.hash_inicial ? `<br><small style="font-family:monospace;">SHA-256: ${v.hash_inicial.slice(0, 16)}...</small>` : ''}</td>
+          <td>${v.lacre_atual || '-'}</td>
+          <td>${v.status_atual || '-'}<br><small>Aut. Jud.: ${v.peticionado_eproc || '-'}</small></td>
+          <td>${prazoHtml}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-azul" onclick="abrirFicha(${v.id})">Abrir Ficha</button>
+            <button type="button" class="btn btn-cinza" onclick="editarVestigio(${v.id})">Editar</button>
+            <button type="button" class="btn btn-vermelho" onclick="excluirItem('vestigios', ${v.id})">Excluir</button>
+          </td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('tb-concluidas').innerHTML = conc.map(v => `
+      <tr>
+        <td><strong>${v.num_fav}</strong></td>
+        <td>BO: ${v.ocorrencia || '-'}<br>IP: ${v.inquerito || '-'}<br>Eproc: ${v.processo || '-'}</td>
+        <td><strong>${v.proprietario || '-'}</strong><br>${v.descricao_item || '-'}<br><small>IMEI/Série: ${v.imei_serie || '-'}</small></td>
+        <td>${v.lacre_atual || '-'}</td>
+        <td>${v.analisado_por || '-'}</td>
+        <td style="white-space:nowrap;">
+          <button type="button" class="btn btn-laranja" onclick="abrirFicha(${v.id})">Ver / PDF</button>
+          <button type="button" class="btn btn-cinza" onclick="editarVestigio(${v.id})">Editar</button>
+          <button type="button" class="btn btn-vermelho" onclick="excluirItem('vestigios', ${v.id})">Excluir</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function salvarVestigio() {
+    const payload = {
+      id: document.getElementById('v-id').value || null,
+      num_fav: document.getElementById('v-fav').value,
+      ocorrencia: document.getElementById('v-bo').value.trim(),
+      inquerito: document.getElementById('v-ip').value.trim(),
+      processo: document.getElementById('v-proc').value.trim(),
+      data_apreensao: document.getElementById('v-data').value || agoraLocalISO(),
+      proprietario: document.getElementById('v-prop').value.trim(),
+      tipo_vestigio: document.getElementById('v-tipo').value,
+      descricao_item: document.getElementById('v-desc').value.trim(),
+      imei_serie: document.getElementById('v-imei').value.trim(),
+      hash_inicial: document.getElementById('v-hash').value.trim().toLowerCase(),
+      lacre_atual: document.getElementById('v-lacre').value.trim(),
+      peticionado_eproc: document.getElementById('v-eproc').value,
+      status_atual: document.getElementById('v-status').value,
+      responsavel_inicial: document.getElementById('v-resp-inicial').value || 'Cartório',
+      analisado_por: document.getElementById('v-analista').value,
+      data_envio_extracao: '',
+      data_retorno_extracao: '',
+      observacoes: document.getElementById('v-obs').value.trim(),
+      justificativa_eproc: document.getElementById('v-just-eproc').value.trim()
+    };
+
+    if (payload.id) {
+      const ant = (dadosGlobais.vestigios || []).find(x => String(x.id) === String(payload.id));
+      if (ant) {
+        payload.data_envio_extracao = ant.data_envio_extracao || '';
+        payload.data_retorno_extracao = ant.data_retorno_extracao || '';
+      }
+    }
+
+    const res = await postApiOuLocal('/api/vestigio/salvar', payload, (db, p) => {
+      const cfg = obterConfigUnidadeAtiva();
+      if (p.id) {
+        const idx = db.vestigios.findIndex(x => String(x.id) === String(p.id));
+        if (idx >= 0) {
+          p.num_fav = db.vestigios[idx].num_fav;
+          p.id = db.vestigios[idx].id;
+          db.vestigios[idx] = { ...db.vestigios[idx], ...p };
+        }
+      } else {
+        const novoId = Date.now();
+        const numFav = calcularProximaFavLocal(db.vestigios, cfg.codigo_unidade);
+        const novo = { ...p, id: novoId, num_fav: numFav };
+        db.vestigios.unshift(novo);
+        db.movimentacoes.push({
+          id: Date.now() + 1,
+          vestigio_id: novoId,
+          data_hora: p.data_apreensao,
+          tipo_evento: 'Apreensão / Coleta e Abertura de FAV',
+          local_destino: 'Delegacia de Polícia',
+          lacre_rompido: '-',
+          novo_lacre: p.lacre_atual || '-',
+          justificativa: 'Recebimento inicial e lacração do vestígio.' + (p.hash_inicial ? ` Hash SHA-256 inicial: ${p.hash_inicial}` : ''),
+          responsavel: p.responsavel_inicial || 'Cartório'
+        });
+      }
+      return { status: 'ok' };
+    });
+
+    limparFormVestigio();
+    await carregarTudo();
+    mudarAba(1);
+    mostrarToast(res.via === 'servidor' ? 'Cadastro FAV salvo no servidor!' : 'Cadastro FAV salvo localmente no navegador!', 'sucesso');
+  }
+
+  function editarVestigio(id) {
+    const v = (dadosGlobais.vestigios || []).find(x => x.id === id);
+    if (!v) return;
+    document.getElementById('v-id').value = v.id;
+    document.getElementById('v-fav').value = v.num_fav || '';
+    document.getElementById('v-bo').value = v.ocorrencia || '';
+    document.getElementById('v-ip').value = v.inquerito || '';
+    document.getElementById('v-proc').value = v.processo || '';
+    document.getElementById('v-data').value = (v.data_apreensao || '').slice(0, 16);
+    document.getElementById('v-prop').value = v.proprietario || '';
+    document.getElementById('v-tipo').value = v.tipo_vestigio || 'Dispositivo Móvel (Celular / Tablet)';
+    aoMudarTipoVestigio();
+    document.getElementById('v-desc').value = v.descricao_item || '';
+    document.getElementById('v-imei').value = v.imei_serie || '';
+    document.getElementById('v-hash').value = v.hash_inicial || '';
+    document.getElementById('v-lacre').value = v.lacre_atual || '';
+    document.getElementById('v-eproc').value = v.peticionado_eproc || 'Não';
+    document.getElementById('v-status').value = v.status_atual || 'Na Delegacia (Aguardando Extração)';
+    document.getElementById('v-analista').value = v.analisado_por || '';
+    document.getElementById('v-obs').value = v.observacoes || '';
+    document.getElementById('v-just-eproc').value = v.justificativa_eproc || '';
+    document.getElementById('v-eproc-just-preset').value = '';
+    mudarAba(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function limparFormVestigio() {
+    ['v-id', 'v-bo', 'v-ip', 'v-proc', 'v-prop', 'v-desc', 'v-imei', 'v-hash', 'v-lacre', 'v-obs', 'v-just-eproc'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('v-tipo').value = 'Dispositivo Móvel (Celular / Tablet)';
+    document.getElementById('v-eproc-just-preset').value = '';
+    document.getElementById('v-hash-status').textContent = '';
+    aoMudarTipoVestigio();
+    document.getElementById('v-fav').value = dadosGlobais.proxima_fav || '';
+    document.getElementById('v-data').value = agoraLocalISO();
+    document.getElementById('v-eproc').value = 'Não';
+    document.getElementById('v-status').value = 'Na Delegacia (Aguardando Extração)';
+    document.getElementById('v-resp-inicial').value = '';
+    document.getElementById('v-analista').value = '';
+  }
+
+  function selecionarDestinoPreset() {
+    const preset = document.getElementById('m-local-preset').value;
+    if (preset) document.getElementById('m-local').value = preset;
+  }
+
+  function sincronizarPresetDestino(valorLocal) {
+    const sel = document.getElementById('m-local-preset');
+    const opcoes = Array.from(sel.options).map(o => o.value);
+    sel.value = opcoes.includes(valorLocal) ? valorLocal : '';
+  }
+
+  function selecionarRespPreset() {
+    const preset = document.getElementById('m-resp-preset').value;
+    if (preset) document.getElementById('m-resp').value = preset;
+  }
+
+  function sincronizarPresetResp(valorResp) {
+    const sel = document.getElementById('m-resp-preset');
+    const opcoes = Array.from(sel.options).map(o => o.value);
+    sel.value = opcoes.includes(valorResp) ? valorResp : '';
+  }
+
+  function ajustarCamposMov() {
+    const cfg = obterConfigUnidadeAtiva();
+    const evento = document.getElementById('m-evento').value;
+    document.getElementById('div-m-analista').style.display = (evento === 'Análise de Dados Extraídos') ? 'block' : 'none';
+
+    if (!document.getElementById('m-id').value) {
+      if (evento === 'Encaminhamento ao SIPAC') {
+        const destSipac = `SIPAC - ${cfg.dpri_nome}`;
+        document.getElementById('m-local').value = destSipac;
+        sincronizarPresetDestino(destSipac);
+      } else if (evento === 'Encaminhamento ao GIE') {
+        document.getElementById('m-local').value = 'GIE-DCIP';
+        sincronizarPresetDestino('GIE-DCIP');
+      } else if (evento === 'Encaminhamento ao IGP') {
+        document.getElementById('m-local').value = 'IGP - Instituto-Geral de Perícias';
+        sincronizarPresetDestino('IGP - Instituto-Geral de Perícias');
+      } else if (evento === 'Retorno da Extração para a Delegacia') {
+        document.getElementById('m-local').value = 'Delegacia de Polícia';
+        sincronizarPresetDestino('Delegacia de Polícia');
+      } else if (evento === 'Petição de Extração no Eproc' || evento === 'Concluído/Peticionado') {
+        document.getElementById('m-local').value = 'Poder Judiciário (Eproc)';
+        sincronizarPresetDestino('Poder Judiciário (Eproc)');
+      }
+    }
+  }
+
+  function abrirFicha(id) {
+    const v = (dadosGlobais.vestigios || []).find(x => x.id === id);
+    if (!v) return;
+    const cfg = obterConfigUnidadeAtiva();
+    vestigioAtivoId = id;
+    limparFormMov();
+    document.getElementById('m-data').value = agoraLocalISO();
+
+    let tempoExtracao = 'Não enviado';
+    if (v.data_envio_extracao) {
+      const dias = diasEntre(v.data_envio_extracao, v.data_retorno_extracao);
+      tempoExtracao = `${dias} dia(s)${v.data_retorno_extracao ? ' (Retornou)' : ' (Em curso)'}`;
+    }
+
+    document.getElementById('titulo-ficha-ativa').textContent = `FAV nº ${v.num_fav} — ${v.descricao_item || 'Vestígio'}`;
+    document.getElementById('cabecalho-fav-oficial').innerHTML = `
+      <div class="fav-capa-titulo">
+        <strong>POLÍCIA CIVIL - RIO GRANDE DO SUL</strong>
+        <span>${cfg.delegacia_nome} - ${cfg.dpri_nome} | Ficha de Acompanhamento de Custódia (FAV)</span>
+      </div>
+      <table class="fav-capa-tabela">
+        <tr>
+          <td>Nº FAV: <strong>${v.num_fav}</strong></td>
+          <td>Ocorrência (BO): ${v.ocorrencia || '-'}</td>
+          <td>Inquérito (IP): ${v.inquerito || '-'}</td>
+        </tr>
+        <tr>
+          <td>Processo Eproc: ${v.processo || '-'}</td>
+          <td>Data Apreensão: ${formatarDataHoraBR(v.data_apreensao)}</td>
+          <td>Lacre Atual: <strong>${v.lacre_atual || '-'}</strong></td>
+        </tr>
+        <tr>
+          <td>Tipo: ${v.tipo_vestigio || 'Dispositivo Móvel'}</td>
+          <td>Vestígio: ${v.descricao_item || '-'}</td>
+          <td>IMEI / Série / ID: ${v.imei_serie || '-'}</td>
+        </tr>
+        <tr>
+          <td>Proprietário / Origem: ${v.proprietario || '-'}</td>
+          <td colspan="2">${v.hash_inicial ? `Hash SHA-256 Inicial: <span style="font-family:monospace; font-size:10px;">${v.hash_inicial}</span>` : 'Hash SHA-256 Inicial: -'}</td>
+        </tr>
+        <tr>
+          <td>Autorização Judicial: ${v.peticionado_eproc || '-'}</td>
+          <td>Tempo Extração: ${tempoExtracao}</td>
+          <td>Analisado por: ${v.analisado_por || '-'}</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="padding-top:8px;">Observações: ${v.observacoes || '-'}</td>
+        </tr>
+      </table>
+    `;
+
+    const blocoRelEproc = document.getElementById('bloco-relatorio-eproc-fav');
+    const txtRelEproc = document.getElementById('texto-relatorio-eproc-fav');
+    if (blocoRelEproc && txtRelEproc) {
+      const justEproc = (v.justificativa_eproc || '').trim();
+      if (justEproc) {
+        txtRelEproc.textContent = justEproc;
+        blocoRelEproc.style.display = 'block';
+      } else {
+        txtRelEproc.textContent = '';
+        blocoRelEproc.style.display = 'none';
+      }
+    }
+
+    renderizarMovimentacoesFicha(id, dadosGlobais.movimentacoes || []);
+    renderizarAnexosUI(id);
+    document.getElementById('box-ficha-ativa').style.display = 'block';
+    document.getElementById('box-ficha-ativa').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function fecharFicha() {
+    vestigioAtivoId = null;
+    limparFormMov();
+    document.getElementById('box-ficha-ativa').style.display = 'none';
+  }
+
+  function renderizarMovimentacoesFicha(vestigioId, movimentacoes) {
+    const th = document.getElementById('th-movs-ficha');
+    const tb = document.getElementById('tb-movs-ficha');
+
+    th.innerHTML = `
+      <tr>
+        <th>DATA / HORA</th>
+        <th>EVENTO / ETAPA</th>
+        <th>LOCAL / DESTINO</th>
+        <th>LACRE ROMPIDO</th>
+        <th>NOVO LACRE</th>
+        <th>JUSTIFICATIVA / DETALHES</th>
+        <th>RESPONSÁVEL</th>
+        <th class="no-print">AÇÕES</th>
+      </tr>`;
+
+    const lista = movimentacoes.filter(m => m.vestigio_id === vestigioId);
+    tb.innerHTML = lista.map(m => `
+      <tr>
+        <td>${formatarDataHoraBR(m.data_hora)}</td>
+        <td><strong>${m.tipo_evento || '-'}</strong></td>
+        <td>${m.local_destino || '-'}</td>
+        <td>${m.lacre_rompido || '-'}</td>
+        <td><strong>${m.novo_lacre || '-'}</strong></td>
+        <td>${m.justificativa || '-'}</td>
+        <td>${m.responsavel || '-'}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button type="button" class="btn btn-azul" style="padding:3px 8px; font-size:11px;" onclick="editarMovimentacao(${m.id})">Editar</button>
+          <button type="button" class="btn btn-vermelho" style="padding:3px 8px; font-size:11px;" onclick="excluirItem('movimentacoes', ${m.id})">Excluir</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function editarMovimentacao(movId) {
+    const m = (dadosGlobais.movimentacoes || []).find(x => x.id === movId);
+    if (!m) return;
+
+    document.getElementById('m-id').value = m.id;
+    document.getElementById('m-evento').value = m.tipo_evento || '';
+    document.getElementById('m-data').value = (m.data_hora || '').slice(0, 16);
+    document.getElementById('m-local').value = m.local_destino || '';
+    sincronizarPresetDestino(m.local_destino || '');
+    document.getElementById('m-resp').value = m.responsavel || '';
+    sincronizarPresetResp(m.responsavel || '');
+    document.getElementById('m-lacre-ant').value = m.lacre_rompido || '';
+    document.getElementById('m-lacre-novo').value = m.novo_lacre || '';
+    document.getElementById('m-just').value = m.justificativa || '';
+
+    ajustarCamposMov();
+    if (m.tipo_evento === 'Análise de Dados Extraídos' && m.responsavel) {
+      document.getElementById('m-analista').value = m.responsavel;
+    }
+
+    document.getElementById('btn-salvar-mov').textContent = 'Salvar Alteração na Movimentação';
+    document.getElementById('btn-cancelar-mov').style.display = 'inline-block';
+    document.getElementById('m-data').focus();
+  }
+
+  function limparFormMov() {
+    document.getElementById('m-id').value = '';
+    document.getElementById('m-data').value = '';
+    document.getElementById('m-local-preset').value = '';
+    document.getElementById('m-local').value = '';
+    document.getElementById('m-resp-preset').value = '';
+    document.getElementById('m-resp').value = '';
+    document.getElementById('m-lacre-ant').value = '';
+    document.getElementById('m-lacre-novo').value = '';
+    document.getElementById('m-just').value = '';
+    document.getElementById('btn-salvar-mov').textContent = 'Registrar Movimentação na FAV';
+    document.getElementById('btn-cancelar-mov').style.display = 'none';
+  }
+
+  async function salvarMovimentacao() {
+    const evento = document.getElementById('m-evento').value;
+    const dataHora = document.getElementById('m-data').value;
+    const novoLacre = document.getElementById('m-lacre-novo').value.trim();
+    const just = document.getElementById('m-just').value.trim();
+
+    if (!dataHora) {
+      mostrarToast('Informe a data e hora da movimentação.', 'erro');
+      return;
+    }
+    if (evento === 'Rompimento de Lacre e Nova Lacração' && (!novoLacre || !just)) {
+      mostrarToast('Para rompimento de lacre, informe o novo lacre e a justificativa.', 'erro');
+      return;
+    }
+
+    const respManual = document.getElementById('m-resp').value.trim();
+    const respAnalista = document.getElementById('m-analista').value;
+    const resp = (evento === 'Análise de Dados Extraídos' && respAnalista) ? respAnalista : respManual;
+
+    const movPayload = {
+      id: document.getElementById('m-id').value || null,
+      vestigio_id: vestigioAtivoId,
+      data_hora: dataHora,
+      tipo_evento: evento,
+      local_destino: document.getElementById('m-local').value.trim(),
+      lacre_rompido: document.getElementById('m-lacre-ant').value.trim() || '-',
+      novo_lacre: novoLacre || '-',
+      justificativa: just,
+      responsavel: resp
+    };
+    await postApiOuLocal('/api/movimentacao/salvar', movPayload, (db, p) => {
+      if (p.id) {
+        const idx = db.movimentacoes.findIndex(x => String(x.id) === String(p.id));
+        if (idx >= 0) db.movimentacoes[idx] = { ...db.movimentacoes[idx], ...p };
+      } else {
+        db.movimentacoes.push({ ...p, id: Date.now() });
+      }
+      if (p.novo_lacre && p.novo_lacre !== '-') {
+        const vIdx = db.vestigios.findIndex(x => String(x.id) === String(p.vestigio_id));
+        if (vIdx >= 0) db.vestigios[vIdx].lacre_atual = p.novo_lacre;
+      }
+      return { status: 'ok' };
+    });
+    limparFormMov();
+    await carregarTudo();
+    abrirFicha(vestigioAtivoId);
+    mostrarToast('Movimentação registrada na FAV!', 'sucesso');
+  }
+
+  async function calcularHashArquivo(file) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await file.arrayBuffer();
+      const digest = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
+    }
+    const dataUrl = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const resp = await fetch('/api/anexo/hash', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ conteudo_base64: dataUrl })
+    });
+    if (!resp.ok) throw new Error('Falha ao calcular hash no servidor');
+    const res = await resp.json();
+    return String(res.hash_sha256 || '').trim().toLowerCase();
+  }
+
+  async function aoSelecionarAnexo(event) {
+    const file = event.target.files.item(0);
+    const hashInput = document.getElementById('input-anexo-hash');
+    const statusEl = document.getElementById('msg-hash-status');
+    if (!file) {
+      hashInput.value = '';
+      statusEl.textContent = '';
+      return;
+    }
+    statusEl.textContent = 'Calculando Hash SHA-256 dos bytes originais...';
+    try {
+      const hash = await calcularHashArquivo(file);
+      hashInput.value = hash;
+      statusEl.textContent = hash
+        ? 'SHA-256 calculado com sucesso (padrão sha256sum).'
+        : 'Não foi possível calcular previamente; o servidor calculará ao anexar.';
+    } catch (e) {
+      statusEl.textContent = 'O servidor Python calculará o SHA-256 automaticamente ao anexar.';
+    }
+  }
+
+  function copiarHash(hashTxt) {
+    if (!hashTxt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(hashTxt).then(() => mostrarToast('Hash SHA-256 copiado!', 'sucesso'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = hashTxt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      mostrarToast('Hash SHA-256 copiado!', 'sucesso');
+    }
+  }
+
+  function renderizarAnexosUI(vid) {
+    const lista = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vid);
+    document.getElementById('lista-anexos-ui').innerHTML = lista.length === 0
+      ? '<small style="color:#64748b;">Nenhum documento ou imagem anexada a esta FAV.</small>'
+      : lista.map(a => `
+          <div class="anexo-item">
+            <div style="flex:1; min-width:240px;">
+              <div>
+                <strong>${a.nome_arquivo}</strong>
+                ${a.origem_evidencia ? `<span class="badge badge-info" style="margin-left:6px;">${a.origem_evidencia}</span>` : ''}
+                <small style="color:#64748b; margin-left:6px;">(${a.data_upload})</small>
+              </div>
+              <div class="hash-code">SHA-256: ${a.hash_sha256 || 'Não registrado'}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              ${a.hash_sha256 ? `<button type="button" class="btn btn-azul" style="padding:4px 8px;" onclick="copiarHash('${a.hash_sha256}')">Copiar Hash</button>` : ''}
+              <button type="button" class="btn btn-vermelho" style="padding:4px 8px;" onclick="excluirItem('anexos', ${a.id})">Excluir</button>
+            </div>
+          </div>
+        `).join('');
+
+    const blocoPrint = document.getElementById('bloco-anexos-hash-fav');
+    const tbPrint = document.getElementById('tb-anexos-hash-fav');
+    if (blocoPrint && tbPrint) {
+      if (lista.length === 0) {
+        blocoPrint.style.display = 'none';
+        tbPrint.innerHTML = '';
+      } else {
+        blocoPrint.style.display = 'block';
+        tbPrint.innerHTML = lista.map(a => `
+          <tr>
+            <td><strong>${a.nome_arquivo}</strong></td>
+            <td>${a.origem_evidencia || '-'}</td>
+            <td>${a.data_upload || '-'}</td>
+            <td style="font-family:Consolas,monospace; font-size:10px; word-break:break-all;">${a.hash_sha256 || 'Não registrado'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+  }
+
+  async function enviarAnexo() {
+    const inp = document.getElementById('input-anexo');
+    const file = inp.files.item(0);
+    if (!file || !vestigioAtivoId) {
+      mostrarToast('Selecione uma imagem ou arquivo PDF para anexar.', 'erro');
+      return;
+    }
+    const btn = document.getElementById('btn-enviar-anexo');
+    const origem = document.getElementById('input-anexo-origem').value;
+    let hashPreview = (document.getElementById('input-anexo-hash').value || '').trim().toLowerCase();
+    if (btn) { btn.disabled = true; btn.textContent = 'Gravando Hash...'; }
+
+    if (!hashPreview) {
+      try {
+        hashPreview = (await calcularHashArquivo(file) || '').trim().toLowerCase();
+        document.getElementById('input-anexo-hash').value = hashPreview;
+      } catch (e) {}
+    }
+
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+      const anexoPayload = {
+        vestigio_id: vestigioAtivoId,
+        nome_arquivo: file.name,
+        tipo_mime: file.type || 'application/octet-stream',
+        conteudo_base64: reader.result,
+        hash_sha256: hashPreview,
+        origem_evidencia: origem
+      };
+      const resObj = await postApiOuLocal('/api/anexo/salvar', anexoPayload, (db, p) => {
+        const agora = new Date().toISOString().slice(0, 16).replace('T', ' ');
+        db.anexos_completos = db.anexos_completos || [];
+        db.anexos_completos.push({
+          id: Date.now(),
+          vestigio_id: p.vestigio_id,
+          nome_arquivo: p.nome_arquivo,
+          tipo_mime: p.tipo_mime,
+          conteudo_base64: p.conteudo_base64,
+          data_upload: agora,
+          hash_sha256: p.hash_sha256 || '',
+          origem_evidencia: p.origem_evidencia || ''
+        });
+        return { status: 'ok', hash_sha256: p.hash_sha256 || '' };
+      });
+      inp.value = '';
+      document.getElementById('input-anexo-hash').value = '';
+      document.getElementById('msg-hash-status').textContent = '';
+      await carregarTudo();
+      renderizarAnexosUI(vestigioAtivoId);
+      const hFinal = (resObj.data && resObj.data.hash_sha256) || hashPreview;
+      mostrarToast(hFinal ? `Anexo gravado! SHA-256: ${hFinal.slice(0, 16)}...` : 'Arquivo anexado à FAV!', 'sucesso');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Anexar e Gravar Hash na FAV'; }
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function abrirVerificadorHash() {
+    document.getElementById('input-verificar-hash').value = '';
+    const box = document.getElementById('resultado-verificar-hash');
+    box.style.display = 'none';
+    box.innerHTML = '';
+    document.getElementById('modal-verificar-hash').style.display = 'flex';
+  }
+
+  function fecharVerificadorHash() {
+    document.getElementById('modal-verificar-hash').style.display = 'none';
+  }
+
+  async function verificarIntegridadeArquivo(event) {
+    const file = event.target.files.item(0);
+    const box = document.getElementById('resultado-verificar-hash');
+    if (!file) return;
+    box.style.display = 'block';
+    box.style.background = '#f8fafc';
+    box.style.borderColor = '#cbd5e1';
+    box.style.color = '#1e293b';
+    box.innerHTML = 'Calculando SHA-256 do arquivo selecionado...';
+    try {
+      const hashAtual = String(await calcularHashArquivo(file) || '').trim().toLowerCase();
+      if (!hashAtual) {
+        box.style.background = '#fef2f2';
+        box.style.borderColor = '#dc2626';
+        box.style.color = '#991b1b';
+        box.innerHTML = 'Não foi possível calcular o SHA-256 deste arquivo. Verifique se o servidor Python está ativo.';
+        return;
+      }
+
+      const vestigio = (dadosGlobais.vestigios || []).find(v => String(v.id) === String(vestigioAtivoId));
+      const hashInicial = vestigio ? String(vestigio.hash_inicial || '').trim().toLowerCase() : '';
+      const anexosFicha = (dadosGlobais.anexos || []).filter(a => String(a.vestigio_id) === String(vestigioAtivoId));
+
+      const bateInicial = hashInicial && hashInicial === hashAtual;
+      const matchAnexo = anexosFicha.find(a => String(a.hash_sha256 || '').trim().toLowerCase() === hashAtual);
+
+      if (bateInicial || matchAnexo) {
+        box.style.background = '#dcfce7';
+        box.style.borderColor = '#16a34a';
+        box.style.color = '#14532d';
+        const origemTxt = bateInicial && matchAnexo
+          ? `Hash Inicial da Coleta e Anexo <strong>${matchAnexo.nome_arquivo}</strong> (${matchAnexo.data_upload})`
+          : (bateInicial
+              ? `<strong>Hash Inicial da Coleta</strong> (${vestigio.descricao_item || vestigio.tipo_vestigio || 'Vestígio'})`
+              : `Anexo <strong>${matchAnexo.nome_arquivo}</strong> (${matchAnexo.data_upload})`);
+        box.innerHTML = `
+          <strong>INTEGRIDADE CONFIRMADA (ARQUIVO IDÊNTICO)</strong><br>
+          Corresponde a: ${origemTxt}<br>
+          <span class="hash-code" style="margin-top:6px;">SHA-256: ${hashAtual}</span>
+        `;
+      } else {
+        const esperados = [];
+        if (hashInicial) esperados.push(`<div><strong>Coleta Inicial:</strong> <span class="hash-code">${hashInicial}</span></div>`);
+        anexosFicha.forEach(a => {
+          if (a.hash_sha256) {
+            esperados.push(`<div><strong>${a.nome_arquivo}:</strong> <span class="hash-code">${String(a.hash_sha256).trim().toLowerCase()}</span></div>`);
+          }
+        });
+        box.style.background = '#fee2e2';
+        box.style.borderColor = '#dc2626';
+        box.style.color = '#7f1d1d';
+        box.innerHTML = `
+          <strong>DIVERGÊNCIA DETECTADA (NÃO CONFERE COM A FAV)</strong><br>
+          O hash de <strong>${file.name}</strong> não coincide com os hashes registrados nesta FAV.<br>
+          <span class="hash-code" style="margin-top:6px;">SHA-256 do arquivo testado: ${hashAtual}</span>
+          ${esperados.length > 0
+            ? `<div style="margin-top:8px; font-size:11px;"><strong>Hashes registrados nesta FAV:</strong>${esperados.join('')}</div>`
+            : `<div style="margin-top:8px; font-size:11px;">Nenhum hash SHA-256 está registrado nesta FAV ainda.</div>`
+          }
+        `;
+      }
+    } catch (e) {
+      box.style.background = '#fef2f2';
+      box.style.borderColor = '#dc2626';
+      box.style.color = '#991b1b';
+      box.innerHTML = 'Erro ao calcular o hash do arquivo. Verifique se o servidor Python está rodando.';
+    }
+  }
+
+  async function gerarPDFCompleto() {
+    if (!vestigioAtivoId) return;
+    const container = document.getElementById('container-anexos-impressao');
+    container.innerHTML = '';
+
+    let anexos = [];
+    try {
+      const resp = await fetch(`/api/anexos_completos/${vestigioAtivoId}`);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      anexos = data.anexos || [];
+    } catch (e) {
+      const db = lerBancoLocal();
+      anexos = (db.anexos_completos || []).filter(a => String(a.vestigio_id) === String(vestigioAtivoId));
+    }
+    const promessasImgs = [];
+
+    for (const ax of anexos) {
+      const linhaHash = ax.hash_sha256
+        ? `<p class="anexo-hash-rodape">SHA-256: ${ax.hash_sha256}${ax.origem_evidencia ? ' | Origem: ' + ax.origem_evidencia : ''}</p>`
+        : '';
+
+      if ((ax.tipo_mime || '').startsWith('image/')) {
+        const div = document.createElement('div');
+        div.className = 'page-break-anexo';
+        const p = document.createElement('p');
+        p.style.cssText = 'font-size:11px; font-weight:bold; margin:0 0 2px 0;';
+        p.textContent = `Anexo: ${ax.nome_arquivo}`;
+        div.appendChild(p);
+        if (linhaHash) div.insertAdjacentHTML('beforeend', linhaHash);
+
+        const img = document.createElement('img');
+        img.src = ax.conteudo_base64;
+        promessasImgs.push(new Promise(resolve => {
+          if (img.complete) resolve();
+          else { img.onload = resolve; img.onerror = resolve; }
+        }));
+        div.appendChild(img);
+        container.appendChild(div);
+      } else if (ax.tipo_mime === 'application/pdf' || (ax.nome_arquivo || '').toLowerCase().endsWith('.pdf')) {
+        if (typeof pdfjsLib !== 'undefined') {
+          const base64Data = ax.conteudo_base64.split(',').at(1);
+          const bin = atob(base64Data);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+          const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const viewport = page.getViewport({ scale: 1.6 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+            const div = document.createElement('div');
+            div.className = 'page-break-anexo';
+            div.innerHTML = `<p style="font-size:11px; font-weight:bold; margin:0 0 2px 0;">Anexo: ${ax.nome_arquivo} (Pág. ${p}/${pdf.numPages})</p>${linhaHash}`;
+            div.appendChild(canvas);
+            container.appendChild(div);
+          }
+        }
+      }
+    }
+
+    await Promise.all(promessasImgs);
+    window.print();
+  }
+
+  function abrirGerenciadorAnalistas() { document.getElementById('modal-analistas').style.display = 'flex'; }
+  function fecharGerenciadorAnalistas() { document.getElementById('modal-analistas').style.display = 'none'; }
+
+  async function salvarAnalista() {
+    const cargo = document.getElementById('novo-analista-cargo').value;
+    const nome = document.getElementById('novo-analista-nome').value.trim();
+    if (!nome) {
+      mostrarToast('Informe o nome do policial.', 'erro');
+      return;
+    }
+    const res = await postApiOuLocal('/api/analista/salvar', { cargo, nome }, (db, p) => {
+      db.analistas = db.analistas || [];
+      db.analistas.push({ id: Date.now(), cargo: p.cargo, nome: p.nome });
+      return { status: 'ok' };
+    });
+    document.getElementById('novo-analista-nome').value = '';
+    await carregarTudo();
+    mostrarToast(res.via === 'servidor' ? 'Policial cadastrado no servidor!' : 'Policial cadastrado localmente!', 'sucesso');
+  }
+
+  function excluirItem(tabela, id) {
+    abrirConfirmacao('Confirma a exclusão permanente deste registro?', async () => {
+      await postApiOuLocal('/api/excluir', { tabela, id }, (db, p) => {
+        if (p.tabela === 'vestigios') {
+          db.vestigios = (db.vestigios || []).filter(x => String(x.id) !== String(p.id));
+          db.movimentacoes = (db.movimentacoes || []).filter(x => String(x.vestigio_id) !== String(p.id));
+          db.anexos_completos = (db.anexos_completos || []).filter(x => String(x.vestigio_id) !== String(p.id));
+        } else if (p.tabela === 'anexos') {
+          db.anexos_completos = (db.anexos_completos || []).filter(x => String(x.id) !== String(p.id));
+        } else if (db[p.tabela]) {
+          db[p.tabela] = db[p.tabela].filter(x => String(x.id) !== String(p.id));
+        }
+        return { status: 'ok' };
+      });
+      await carregarTudo();
+      if (tabela === 'vestigios' && vestigioAtivoId === id) {
+        fecharFicha();
+      } else if (vestigioAtivoId) {
+        abrirFicha(vestigioAtivoId);
+      }
+      mostrarToast('Registro excluído com sucesso!', 'sucesso');
+    });
+  }
+
+  function gerarDataUrlIcone(imgSrc, tamanho, callback) {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = tamanho;
+        canvas.height = tamanho;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, tamanho, tamanho);
+        const pad = Math.round(tamanho * 0.08);
+        const maxArea = tamanho - pad * 2;
+        const esc = Math.min(maxArea / (im.width || maxArea), maxArea / (im.height || maxArea));
+        const w = Math.max(1, Math.round((im.width || maxArea) * esc));
+        const h = Math.max(1, Math.round((im.height || maxArea) * esc));
+        const x = Math.round((tamanho - w) / 2);
+        const y = Math.round((tamanho - h) / 2);
+        ctx.drawImage(im, x, y, w, h);
+        ctx.strokeStyle = '#c59b27';
+        ctx.lineWidth = Math.max(2, Math.round(tamanho * 0.02));
+        ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, tamanho - ctx.lineWidth, tamanho - ctx.lineWidth);
+        callback(canvas.toDataURL('image/png'));
+      } catch (e) {
+        callback('');
+      }
+    };
+    im.onerror = () => callback('');
+    im.src = imgSrc;
+  }
+
+  function atualizarIconesPaginaComLogo(logoSrc) {
+    if (!logoSrc || !logoSrc.startsWith('data:image/')) return;
+    gerarDataUrlIcone(logoSrc, 192, (iconUrl) => {
+      if (!iconUrl) return;
+      document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(lk => {
+        lk.href = iconUrl;
+      });
+    });
+  }
+
+  function processarImagemParaBase64(file, maxDim, callback) {
+    const reader = new FileReader();
+    reader.onerror = () => {
+      mostrarToast('Não foi possível ler o arquivo de imagem selecionado.', 'erro');
+      callback('');
+    };
+    reader.onload = () => {
+      const rawUrl = String(reader.result || '');
+      if (!rawUrl) {
+        mostrarToast('Arquivo de imagem vazio ou inválido.', 'erro');
+        callback('');
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const esc = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const w = Math.max(1, Math.round((img.width || maxDim) * esc));
+          const h = Math.max(1, Math.round((img.height || maxDim) * esc));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          let outUrl = canvas.toDataURL('image/png');
+          // Se o PNG ficar muito pesado (> 350 KB), converte para WebP/JPEG para caber no localStorage
+          if (outUrl.length > 480000) {
+            const webpUrl = canvas.toDataURL('image/webp', 0.88);
+            if (webpUrl.startsWith('data:image/webp') && webpUrl.length < outUrl.length) {
+              outUrl = webpUrl;
+            }
+          }
+          callback(outUrl);
+        } catch (err) {
+          callback(rawUrl.startsWith('data:image/') ? rawUrl : '');
+        }
+      };
+      img.onerror = () => {
+        if (rawUrl.startsWith('data:image/')) {
+          callback(rawUrl);
+        } else {
+          mostrarToast('Formato de imagem não suportado pelo navegador.', 'erro');
+          callback('');
+        }
+      };
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function salvarLogo(event) {
+    const input = event.target;
+    const file = input && input.files ? input.files.item(0) : null;
+    if (!file) return;
+    processarImagemParaBase64(file, 320, async (finalUrl) => {
+      if (input) input.value = '';
+      if (!finalUrl) return;
+      _logoRemovidaManual = false;
+      _logoAtualSrc = finalUrl;
+      dadosGlobais.logo = finalUrl;
+      aplicarIdentidadeUnidadeNaTela();
+      try { localStorage.setItem(LOGO_STORAGE_KEY, finalUrl); } catch (e) {}
+      let salvouServidor = false;
+      try {
+        const resp = await fetch('/api/logo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ logo: finalUrl })
+        });
+        salvouServidor = resp.ok;
+      } catch (e) {}
+      if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+      mostrarToast(
+        salvouServidor
+          ? 'Brasão/Logo salvo no servidor e fixado na tela!'
+          : 'Brasão/Logo fixado localmente na tela.',
+        'sucesso'
+      );
+    });
+  }
+
+  async function removerLogo() {
+    _logoRemovidaManual = true;
+    _logoAtualSrc = '';
+    dadosGlobais.logo = '';
+    try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch (e) {}
+    aplicarIdentidadeUnidadeNaTela();
+    try {
+      await fetch('/api/logo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ logo: '' })
+      });
+    } catch (e) {}
+    if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+    mostrarToast('Logo personalizada removida.', 'sucesso');
+  }
+
+  function salvarBandeira(event) {
+    const input = event.target;
+    const file = input && input.files ? input.files.item(0) : null;
+    if (!file) return;
+    processarImagemParaBase64(file, 300, async (finalUrl) => {
+      if (input) input.value = '';
+      if (!finalUrl) return;
+      _bandeiraRemovidaManual = false;
+      _bandeiraAtualSrc = finalUrl;
+      dadosGlobais.bandeira = finalUrl;
+      aplicarIdentidadeUnidadeNaTela();
+      try { localStorage.setItem(BANDEIRA_STORAGE_KEY, finalUrl); } catch (e) {}
+      let salvouServidor = false;
+      try {
+        const resp = await fetch('/api/bandeira', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ bandeira: finalUrl })
+        });
+        salvouServidor = resp.ok;
+      } catch (e) {}
+      if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+      mostrarToast(
+        salvouServidor
+          ? 'Bandeira salva no servidor e fixada na tela!'
+          : 'Bandeira fixada localmente na tela.',
+        'sucesso'
+      );
+    });
+  }
+
+  async function removerBandeira() {
+    _bandeiraRemovidaManual = true;
+    _bandeiraAtualSrc = '';
+    dadosGlobais.bandeira = '';
+    try { localStorage.removeItem(BANDEIRA_STORAGE_KEY); } catch (e) {}
+    aplicarIdentidadeUnidadeNaTela();
+    try {
+      await fetch('/api/bandeira', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bandeira: '' })
+      });
+    } catch (e) {}
+    if (vestigioAtivoId) abrirFicha(vestigioAtivoId);
+    mostrarToast('Bandeira padrão restaurada.', 'sucesso');
+  }
+
+  function baixarHTML() {
+    const cfg = obterConfigUnidadeAtiva();
+    let htmlAtual = window.__CUSTODIA_HTML_LIMPO__ || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
+    if (_logoAtualSrc && _logoAtualSrc.startsWith('data:image/')) {
+      htmlAtual = htmlAtual.replace(/const\s+LOGO_FIXA\s*=\s*"[^"]*";/, () => `const LOGO_FIXA = "${_logoAtualSrc}";`);
+    }
+    if (_bandeiraAtualSrc && _bandeiraAtualSrc.startsWith('data:image/')) {
+      htmlAtual = htmlAtual.replace(/const\s+BANDEIRA_FIXA\s*=\s*"[^"]*";/, () => `const BANDEIRA_FIXA = "${_bandeiraAtualSrc}";`);
+    }
+    htmlAtual = htmlAtual.replace(
+      /const\s+CONFIG_PADRAO\s*=\s*\{[\s\S]*?\};/,
+      () => `const CONFIG_PADRAO = ${JSON.stringify(cfg, null, 2)};`
+    );
+
+    // Remove os inputs e botões de escolha/remoção/download de logo, bandeira, HTML e ícones da versão final exportada
+    htmlAtual = htmlAtual
+      .replace(/<input[^>]*id=["']input-logo["'][^>]*>\s*/gi, '')
+      .replace(/<input[^>]*id=["']input-bandeira["'][^>]*>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-escolher-logo["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-remover-logo["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-escolher-bandeira["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-remover-bandeira["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-baixar-html["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/<button[^>]*id=["']btn-baixar-icones["'][^>]*>[\s\S]*?<\/button>\s*/gi, '')
+      .replace(/\s*title=["']Clique para escolher\/alterar a logo["']/gi, '')
+      .replace(/\s*title=["']Clique para escolher\/alterar a Bandeira do RS["']/gi, '');
+
+    const blob = new Blob([htmlAtual], { type: 'text/html;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `painel_custodia_com_logo_${new Date().toISOString().slice(0, 10)}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    mostrarToast('HTML completo baixado com logo embutida e botões de edição removidos!', 'sucesso');
+  }
+
+  function gerarEBaixarIcone(imgSrc, tamanho, nomeArquivo) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = tamanho;
+        canvas.height = tamanho;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, tamanho, tamanho);
+        const margem = Math.round(tamanho * 0.08);
+        const area = tamanho - margem * 2;
+        const esc = Math.min(area / (im.width || 1), area / (im.height || 1));
+        const dw = Math.round((im.width || area) * esc);
+        const dh = Math.round((im.height || area) * esc);
+        const dx = Math.round((tamanho - dw) / 2);
+        const dy = Math.round((tamanho - dh) / 2);
+        ctx.drawImage(im, dx, dy, dw, dh);
+        canvas.toBlob((blob) => {
+          if (!blob) { resolve(false); return; }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = nomeArquivo;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          resolve(true);
+        }, 'image/png');
+      };
+      im.onerror = () => resolve(false);
+      im.src = imgSrc;
+    });
+  }
+
+  async function baixarIconesApp() {
+    if (!_logoAtualSrc || !_logoAtualSrc.startsWith('data:image/')) {
+      mostrarToast('Escolha uma imagem de logo primeiro antes de baixar os ícones.', 'erro');
+      return;
+    }
+    const ok192 = await gerarEBaixarIcone(_logoAtualSrc, 192, 'icon-192.png');
+    await new Promise(r => setTimeout(r, 350));
+    const ok512 = await gerarEBaixarIcone(_logoAtualSrc, 512, 'icon-512.png');
+    if (ok192 && ok512) {
+      mostrarToast('Novos ícones icon-192.png e icon-512.png gerados com base na logo atual!', 'sucesso');
+    } else {
+      mostrarToast('Não foi possível gerar os ícones a partir desta imagem.', 'erro');
+    }
+  }
+
+  function exportarCSV() {
+    const cab = ['FAV', 'BO', 'IP', 'Processo', 'Data Apreensao', 'Proprietario', 'Tipo Vestigio', 'Descricao', 'IMEI/ID', 'Hash SHA-256 Inicial', 'Lacre', 'Status', 'Aut. Judicial', 'Analista', 'Envio Extracao', 'Retorno Extracao', 'Observacoes', 'Relatorio Tecnico-Juridico eproc'];
+    const linhas = (dadosGlobais.vestigios || []).map(v => [
+      v.num_fav, v.ocorrencia, v.inquerito, v.processo, v.data_apreensao,
+      v.proprietario, v.tipo_vestigio || '', v.descricao_item, v.imei_serie, v.hash_inicial || '', v.lacre_atual,
+      v.status_atual, v.peticionado_eproc, v.analisado_por,
+      v.data_envio_extracao, v.data_retorno_extracao, v.observacoes, v.justificativa_eproc
+    ].map(x => `"${String(x || '').replace(/"/g, '""')}"`).join(';'));
+    const csv = '\uFEFF' + [cab.join(';'), ...linhas].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `controle_custodia_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  }
+
+  function exportarBackup() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(dadosGlobais, null, 2)], { type: 'application/json' }));
+    a.download = `backup_custodia_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+  }
+
+  function importarBackup(event) {
+    const file = event.target.files.item(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const dados = JSON.parse(reader.result);
+        await fetch('/api/importar_backup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dados })
+        });
+        await carregarTudo();
+        mostrarToast('Backup importado com sucesso!', 'sucesso');
+      } catch (e) {
+        mostrarToast('Erro ao importar arquivo JSON.', 'erro');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  let _configInicialSolicitada = false;
+  carregarTudo().then(() => {
+    const cfgAtiva = obterConfigUnidadeAtiva();
+    let jaConfigurouLocal = false;
+    try { jaConfigurouLocal = !!localStorage.getItem(CONFIG_STORAGE_KEY); } catch (e) {}
+    if (!_configInicialSolicitada && !jaConfigurouLocal && cfgAtiva.codigo_unidade === '000000') {
+      _configInicialSolicitada = true;
+      setTimeout(() => abrirConfigDelegacia(), 450);
+    }
+  });
+</script>
+</body>
+</html>

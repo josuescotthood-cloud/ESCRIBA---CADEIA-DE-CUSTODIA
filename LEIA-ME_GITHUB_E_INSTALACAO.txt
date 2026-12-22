@@ -1,0 +1,39 @@
+CONTROLE DE CUSTODIA DIGITAL (FAV) - VERSAO 15.0.0
+Repositorio oficial de atualizacoes:
+https://github.com/josuescotthood-cloud/ESCRIBA---CADEIA-DE-CUST-DIA.git
+
+======================================================================
+1. PARA O DESENVOLVEDOR (SUBIR NO GITHUB)
+======================================================================
+Extraia o conteudo deste ZIP e envie TODOS os arquivos para a raiz do
+repositorio GitHub (branch main ou master):
+- index.html
+- painel_custodia_v15.html
+- servidor_custodia_v15.pyw
+- instalar_servidor_custodia_v16.bat
+- versao.json
+- manifest.json
+- sw.js
+- icon-192.png
+- icon-512.png
+
+IMPORTANTE: Sempre que voce publicar uma nova correcao no GitHub:
+1) Atualize o numero em "versao" dentro do arquivo versao.json
+   (ex.: "15.0.1", "15.1.0", "16.0.0") e liste os arquivos atualizados.
+2) Os servidores ja instalados nas delegacias vao detectar a nova
+   versao automaticamente ao ligar o PC ou ao clicar no botao
+   "Atualizar Sistema" no topo da tela, sem perder o banco (.db).
+
+======================================================================
+2. PARA AS DELEGACIAS (INSTALACAO UNICA NO PC SERVIDOR)
+======================================================================
+1) Extraia este ZIP em uma pasta no computador que ficara como servidor.
+2) Clique com o botao direito em "instalar_servidor_custodia_v16.bat"
+   e escolha "Executar como administrador".
+3) O instalador configura o Python, abre a porta 8083 no Firewall,
+   inicia o servidor em segundo plano, cria o atalho na Area de Trabalho
+   e gera a pasta C:\Sistema_Custodia_PCRS\PC_Cliente para os demais
+   computadores da delegacia acessarem o mesmo banco de dados e manterem
+   a numeracao sequencial da FAV sincronizada.
+
+Desenvolvedor: Escrivao Josue Scott Hood Fernandes | Contato: (53) 99927-9492
