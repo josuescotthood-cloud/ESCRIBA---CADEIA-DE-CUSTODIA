@@ -1,5 +1,5 @@
 {
-  "versao": "15.4.1",
+  "versao": "15.4.3",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -11,5 +11,5 @@
     "icon-512.png",
     "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "Versão 15.4.1 — Inclusão do botão '📖 Guia do Usuário' na barra superior com manual interativo em modal e acesso direto ao Guia completo em PDF."
+  "notas": "Versão 15.4.3 — Inclusão da opção 'Dossiê Unificado da Tramitação / Extração (PDF Único)' no quadro de juntada do SIPAC e nos anexos gerais, permitindo anexar todas as peças da movimentação em PDF único."
 }

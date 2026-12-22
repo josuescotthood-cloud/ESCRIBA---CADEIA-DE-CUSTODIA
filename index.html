@@ -1000,6 +1000,7 @@
           <label for="v-tecnica-coleta">Técnica de Coleta do Vestígio Digital:</label>
           <select id="v-tecnica-coleta" onchange="aoMudarTecnicaColeta()">
             <option value="">Não se aplica (ou não informado)</option>
+            <option value="Apreendido">Apreendido</option>
             <option value="Pendrive no DVR/NVR">Pendrive no DVR/NVR</option>
             <option value="Encaminhado via WhatsApp funcional">Encaminhado via WhatsApp funcional</option>
             <option value="Encaminhado via WhatsApp pessoal">Encaminhado via WhatsApp pessoal</option>
@@ -1050,9 +1051,9 @@
         </div>
         <div>
           <label for="v-ferramenta-coleta">Ferramenta / Software Utilizado e Versão:</label>
-          <input type="text" id="v-ferramenta-coleta" list="lista-ferramentas-coleta" placeholder="Ex: ESCRIBA v15.4.1, Cellebrite UFED, IPED, MEDI...">
+          <input type="text" id="v-ferramenta-coleta" list="lista-ferramentas-coleta" placeholder="Ex: ESCRIBA v15.4.3, Cellebrite UFED, IPED, MEDI...">
           <datalist id="lista-ferramentas-coleta">
-            <option value="ESCRIBA Controle de Custódia v15.4.1">
+            <option value="ESCRIBA Controle de Custódia v15.4.3">
             <option value="Cellebrite UFED / Physical Analyzer">
             <option value="IPED (Indexador e Processador de Evidências Digitais)">
             <option value="Magnet AXIOM">
@@ -1267,6 +1268,8 @@
             <option value="Poder Judiciário (Eproc)">Poder Judiciário (Eproc)</option>
             <option value="Fórum / Cartório Judicial">Fórum / Cartório Judicial</option>
             <option value="Ministério Público">Ministério Público</option>
+            <option value="Advogado / Defesa Constituída (Cópia Integral)">Advogado / Defesa Constituída (Cópia Integral)</option>
+            <option value="Defensoria Pública">Defensoria Pública</option>
           </select>
           <input type="text" id="m-local" placeholder="Ou digite/edite manualmente o destino" style="flex:1.4; min-width:180px;">
         </div>
@@ -1329,6 +1332,36 @@
       </div>
     </div>
 
+    <div id="box-docs-sipac" class="anexo-box no-print" style="display:none; background:#fffbeb; border-color:#f59e0b; margin-bottom:10px;">
+      <strong style="color:#92400e;">📁 Juntada de Documentos da Movimentação e Extração (Celular / Tablet / SIPAC):</strong>
+      <small style="display:block; color:#78350f; margin-top:2px;">
+        Anexe aqui o <strong>Auto de Apreensão</strong>, os <strong>Ofícios de Encaminhamento</strong>, os <strong>Extratos de Extração (SIPAC)</strong> e demais peças da movimentação — <strong>individualmente ou unificados em um único arquivo PDF</strong>. Todas as páginas anexadas serão incluídas automaticamente no Relatório Final (PDF Único).
+      </small>
+      <div class="grid-form" style="margin-top:8px; margin-bottom:8px;">
+        <div>
+          <label>Tipo de Documento da Movimentação:</label>
+          <select id="sipac-doc-tipo">
+            <option value="Dossiê Unificado da Tramitação / Extração (PDF Único)">Dossiê Unificado da Tramitação / Extração (PDF Único)</option>
+            <option value="Auto de Apreensão">Auto de Apreensão</option>
+            <option value="Ofício de Encaminhamento ao SIPAC / GIE / IGP">Ofício de Encaminhamento ao SIPAC / GIE / IGP</option>
+            <option value="Extrato / Relatório de Extração (SIPAC)">Extrato / Relatório de Extração (SIPAC)</option>
+            <option value="Decisão / Autorização Judicial">Decisão / Autorização Judicial</option>
+            <option value="Termo de Recebimento / Devolução">Termo de Recebimento / Devolução</option>
+            <option value="Outro Documento da Movimentação">Outro Documento da Movimentação</option>
+          </select>
+        </div>
+        <div>
+          <label>Arquivo do Documento (PDF, JPG ou PNG):</label>
+          <input type="file" id="input-doc-sipac" accept="image/*,.pdf" onchange="aoSelecionarDocSipac(event)">
+        </div>
+      </div>
+      <div class="hash-preview-box">
+        <input type="text" id="input-doc-sipac-hash" class="hash-preview-input" readonly placeholder="O código Hash SHA-256 será gerado automaticamente ao selecionar o documento...">
+        <button type="button" class="btn btn-dourado" id="btn-enviar-doc-sipac" onclick="enviarDocSipac()">📎 Juntar Documento ao Relatório</button>
+      </div>
+      <small id="msg-doc-sipac-status" style="color:#78350f; display:block; margin-top:4px;"></small>
+    </div>
+
     <div class="anexo-box no-print">
       <strong>Anexar Imagens Arrecadadas e Documentos da Tramitação (com Registro de Hash SHA-256 — JPG/PNG/PDF):</strong>
       <div class="grid-form" style="margin-top:8px; margin-bottom:8px;">
@@ -1339,6 +1372,10 @@
             <option value="Print / Captura Recebida">Print / Captura Recebida</option>
             <option value="Foto do Lacre / Aparelho">Foto do Lacre / Aparelho</option>
             <option value="Laudo / Ofício / Termo (PDF)">Laudo / Ofício / Termo (PDF)</option>
+            <option value="Auto de Apreensão">Auto de Apreensão</option>
+            <option value="Ofício de Encaminhamento (SIPAC / GIE / IGP)">Ofício de Encaminhamento (SIPAC / GIE / IGP)</option>
+            <option value="Extrato / Relatório de Extração (SIPAC)">Extrato / Relatório de Extração (SIPAC)</option>
+            <option value="Dossiê Unificado da Tramitação / Extração (PDF Único)">Dossiê Unificado da Tramitação / Extração (PDF Único)</option>
           </select>
         </div>
         <div>
@@ -1447,7 +1484,7 @@
 
 <footer class="aop-footer no-print">
   <span id="rodape-unidade-texto">Controle de Custódia Digital (FAV) — Polícia Civil RS</span>
-  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.4.1</span>
+  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.4.3</span>
 </footer>
 
 <!-- MODAL CERTIFICADO DE CONFORMIDADE LEGAL -->
@@ -1470,7 +1507,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:2px solid #c59b27; padding-bottom:8px;">
       <div>
         <h3 style="margin:0;">📖 Guia do Usuário — ESCRIBA Controle de Custódia Digital (FAV)</h3>
-        <small style="color:#64748b;">Versão 15.4.1 | Lei nº 13.964/2019 (arts. 158-A a 158-F CPP) &amp; ABNT NBR ISO/IEC 27037</small>
+        <small style="color:#64748b;">Versão 15.4.3 | Lei nº 13.964/2019 (arts. 158-A a 158-F CPP) &amp; ABNT NBR ISO/IEC 27037</small>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-laranja" onclick="abrirPdfGuiaUsuario()">📄 Abrir Guia em PDF</button>
@@ -2479,7 +2516,7 @@
     aplicarValorSelectComOutro('v-tecnica-coleta', 'wrap-v-tecnica-outro', 'v-tecnica-outro', '');
     aplicarValorSelectComOutro('v-dispositivo-origem', 'wrap-v-dispositivo-outro', 'v-dispositivo-outro', '');
     document.getElementById('v-origem-juridica').value = 'Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)';
-    document.getElementById('v-ferramenta-coleta').value = 'ESCRIBA Controle de Custódia v15.4.1';
+    document.getElementById('v-ferramenta-coleta').value = 'ESCRIBA Controle de Custódia v15.4.3';
   }
 
   function selecionarDestinoPreset() {
@@ -2699,6 +2736,7 @@
       }
     }
 
+    atualizarVisibilidadeDocsSipac(v, dadosGlobais.movimentacoes || []);
     renderizarMovimentacoesFicha(id, dadosGlobais.movimentacoes || []);
     renderizarConformidadeCPP10(id, dadosGlobais.movimentacoes || []);
     validarHashchainFav(false);
@@ -4598,34 +4636,128 @@
     return res;
   }
 
+  function atualizarVisibilidadeDocsSipac(v, movimentacoes) {
+    const box = document.getElementById('box-docs-sipac');
+    if (!box || !v) return;
+    const tipo = (v.tipo_vestigio || '').toLowerCase();
+    const disp = (v.dispositivo_origem || '').toLowerCase();
+    const status = (v.status_atual || '').toLowerCase();
+    const movs = (movimentacoes || []).filter(m => m.vestigio_id === v.id);
+    const temSipacMov = movs.some(m =>
+      ((m.tipo_evento || '') + ' ' + (m.local_destino || '')).toLowerCase().includes('sipac')
+    );
+    const ehCelularTablet =
+      tipo.includes('celular') || tipo.includes('tablet') || tipo.includes('dispositivo móvel') ||
+      disp.includes('celular') || disp.includes('smartphone') || disp.includes('tablet');
+    const ehExtracaoSipac = status.includes('sipac') || status.includes('extração') || status.includes('extraído') || temSipacMov;
+
+    box.style.display = (ehCelularTablet || ehExtracaoSipac) ? 'block' : 'none';
+  }
+
+  async function aoSelecionarDocSipac(event) {
+    const file = event.target.files.item(0);
+    const hashInput = document.getElementById('input-doc-sipac-hash');
+    const statusEl = document.getElementById('msg-doc-sipac-status');
+    if (!file) {
+      hashInput.value = '';
+      statusEl.textContent = '';
+      return;
+    }
+    statusEl.textContent = 'Calculando Hash SHA-256 em blocos de 4 MB...';
+    try {
+      const hash = await calcularHashArquivo(file, p => {
+        statusEl.textContent = `Calculando Hash SHA-256... ${p}%`;
+      });
+      hashInput.value = hash;
+      statusEl.textContent = hash
+        ? 'SHA-256 calculado com sucesso (padrão sha256sum).'
+        : 'O servidor Python calculará o SHA-256 ao juntar o documento.';
+    } catch (e) {
+      statusEl.textContent = 'O servidor Python calculará o SHA-256 automaticamente ao juntar.';
+    }
+  }
+
+  async function enviarDocSipac() {
+    const inp = document.getElementById('input-doc-sipac');
+    const file = inp ? inp.files.item(0) : null;
+    if (!file || !vestigioAtivoId) {
+      mostrarToast('Selecione um documento (PDF ou imagem) para juntar ao relatório.', 'erro');
+      return;
+    }
+    const btn = document.getElementById('btn-enviar-doc-sipac');
+    const origem = document.getElementById('sipac-doc-tipo').value;
+    btn.disabled = true;
+    btn.textContent = 'Juntando...';
+
+    try {
+      let hashPreview = document.getElementById('input-doc-sipac-hash').value.trim().toLowerCase();
+      if (!hashPreview) {
+        hashPreview = (await calcularHashArquivo(file) || '').trim().toLowerCase();
+        document.getElementById('input-doc-sipac-hash').value = hashPreview;
+      }
+
+      const b64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+
+      await postApiOuLocal('/api/anexo/salvar', {
+        vestigio_id: vestigioAtivoId,
+        nome_arquivo: file.name,
+        tipo_mime: file.type || 'application/octet-stream',
+        conteudo_base64: b64,
+        hash_sha256: hashPreview,
+        origem_evidencia: origem
+      }, (db, p) => {
+        db.anexos_completos = db.anexos_completos || [];
+        db.anexos_completos.push({
+          id: Date.now(),
+          vestigio_id: p.vestigio_id,
+          nome_arquivo: p.nome_arquivo,
+          tipo_mime: p.tipo_mime,
+          conteudo_base64: p.conteudo_base64,
+          data_upload: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          hash_sha256: p.hash_sha256,
+          origem_evidencia: p.origem_evidencia
+        });
+        return { status: 'ok', hash_sha256: p.hash_sha256 };
+      });
+
+      inp.value = '';
+      document.getElementById('input-doc-sipac-hash').value = '';
+      document.getElementById('msg-doc-sipac-status').textContent = '';
+      await carregarTudo();
+      renderizarAnexosUI(vestigioAtivoId);
+      renderizarConformidadeCPP10(vestigioAtivoId, dadosGlobais.movimentacoes || []);
+      mostrarToast(`${origem} juntado à FAV e pronto para o relatório PDF!`, 'sucesso');
+    } catch (e) {
+      mostrarToast('Erro ao juntar documento da movimentação.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '📎 Juntar Documento ao Relatório';
+    }
+  }
+
   function renderizarConformidadeCPP10(vestigioId, movimentacoes) {
     const box = document.getElementById('bloco-cpp10-fav');
     if (!box) return;
-    const etapas = [
-      'I - Reconhecimento', 'II - Isolamento', 'III - Fixação', 'IV - Coleta', 'V - Acondicionamento',
-      'VI - Transporte', 'VII - Recebimento', 'VIII - Processamento', 'IX - Armazenamento', 'X - Descarte'
-    ];
     const movs = (movimentacoes || []).filter(m => m.vestigio_id === vestigioId);
-    const marcadas = new Set(movs.map(m => m.etapa_cpp).filter(Boolean));
-    marcadas.add('I - Reconhecimento');
-    marcadas.add('IV - Coleta');
-    marcadas.add('IX - Armazenamento');
-
     box.innerHTML = `
       <div style="font-size:11px; font-weight:700; color:#0f172a; text-transform:uppercase;">
-        CONFORMIDADE LEGAL — LEI Nº 13.964/2019 (CPP, ARTS. 158-A A 158-F — 10 ETAPAS DO ART. 158-B)
+        RITO LEGAL DE CADEIA DE CUSTÓDIA — LEI Nº 13.964/2019 (CPP, ARTS. 158-A A 158-F)
       </div>
-      <div style="font-size:10px; color:#334155; margin-top:2px;">
-        Registro cronológico contínuo com preservação da mesmidade da prova digital mediante Hash SHA-256 e encadeamento de registros (Hashchain).
-      </div>
-      <div class="cpp10-grid">
-        ${etapas.map(e => `<div class="cpp10-step ${marcadas.has(e) ? 'ok' : ''}">${marcadas.has(e) ? '✅ ' : ''}${e}</div>`).join('')}
+      <div style="font-size:10px; color:#334155; margin-top:3px; line-height:1.45;">
+        Sistema estruturado para documentação cronológica contínua conforme as etapas aplicáveis do art. 158-B do CPP
+        (<em>I - Reconhecimento; II - Isolamento; III - Fixação; IV - Coleta; V - Acondicionamento; VI - Transporte; VII - Recebimento; VIII - Processamento; IX - Armazenamento; X - Descarte</em>),
+        com preservação da mesmidade da prova mediante Hash <strong>SHA-256</strong> e encadeamento de registros (<strong>Hashchain</strong>).
       </div>
     `;
-    renderizarCertificadoFAV(vestigioId, movs, etapas.filter(e => marcadas.has(e)).length);
+    renderizarCertificadoFAV(vestigioId, movs);
   }
 
-  function renderizarCertificadoFAV(vestigioId, movs, etapasAtendidas) {
+  function renderizarCertificadoFAV(vestigioId, movs) {
     const certBox = document.getElementById('bloco-certificado-fav');
     if (!certBox) return;
     const cfg = obterConfigUnidadeAtiva();
@@ -4641,10 +4773,10 @@
       </div>
       <p class="certificado-custodia-texto">
         Certifica-se, para os devidos fins de instrução investigatória e comprovação pericial/judicial, que o registro da
-        <strong>FAV nº ${v.num_fav || '-'}</strong> no sistema <strong>ESCRIBA — Controle de Custódia Digital (Versão 15.4.1)</strong>,
+        <strong>FAV nº ${v.num_fav || '-'}</strong> no sistema <strong>ESCRIBA — Controle de Custódia Digital (Versão 15.4.3)</strong>,
         vinculado à unidade <strong>${cfg.delegacia_nome} (${cfg.dpri_nome})</strong>, observa integralmente o rito legal da cadeia de custódia
-        previsto na <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong> e contempla a rastreabilidade das
-        <strong>10 (dez) etapas do art. 158-B do CPP</strong> (Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento, Transporte, Recebimento, Processamento, Armazenamento e Descarte),
+        previsto na <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong>, estruturado para documentar as etapas aplicáveis do art. 158-B do CPP
+        (Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento, Transporte, Recebimento, Processamento, Armazenamento e Descarte),
         bem como os requisitos da norma <strong>ABNT NBR ISO/IEC 27037:2013</strong> (<em>Auditabilidade, Repetibilidade, Reprodutibilidade e Justificabilidade</em>).
       </p>
       <p class="certificado-custodia-texto" style="margin-bottom:6px;">
@@ -4653,8 +4785,7 @@
         assegurando a <strong>mesmidade</strong> e a integridade da prova digital nos termos da jurisprudência do Superior Tribunal de Justiça (STJ).
       </p>
       <div class="certificado-custodia-rodape">
-        <span><strong>Ferramenta:</strong> ${v.ferramenta_coleta || 'ESCRIBA Controle de Custódia v15.4.1'}</span>
-        <span><strong>Etapas Art. 158-B:</strong> ${etapasAtendidas}/10 documentadas</span>
+        <span><strong>Ferramenta:</strong> ${v.ferramenta_coleta || 'ESCRIBA Controle de Custódia v15.4.3'}</span>
         <span><strong>Movimentações (Hashchain):</strong> ${movs.length} registro(s)</span>
         <span><strong>Hashes SHA-256:</strong> ${totalHashes} | <strong>Emissão:</strong> ${agoraBr}</span>
       </div>
@@ -4668,7 +4799,7 @@
     if (el) {
       el.innerHTML = `
         <div class="certificado-custodia-titulo">
-          CERTIFICADO DE CONFORMIDADE LEGAL E TÉCNICA — SISTEMA ESCRIBA (v15.4.1)
+          CERTIFICADO DE CONFORMIDADE LEGAL E TÉCNICA — SISTEMA ESCRIBA (v15.4.3)
         </div>
         <p class="certificado-custodia-texto">
           Declara-se que a plataforma <strong>ESCRIBA — Controle de Custódia Digital (FAV)</strong>, em operação na unidade
@@ -4676,18 +4807,11 @@
           <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong>, abrangendo todas as
           <strong>10 (dez) etapas da cadeia de custódia do art. 158-B</strong>:
         </p>
-        <div class="cpp10-grid" style="margin-bottom:8px;">
-          <div class="cpp10-step ok">✅ I - Reconhecimento</div>
-          <div class="cpp10-step ok">✅ II - Isolamento</div>
-          <div class="cpp10-step ok">✅ III - Fixação</div>
-          <div class="cpp10-step ok">✅ IV - Coleta</div>
-          <div class="cpp10-step ok">✅ V - Acondicionamento</div>
-          <div class="cpp10-step ok">✅ VI - Transporte</div>
-          <div class="cpp10-step ok">✅ VII - Recebimento</div>
-          <div class="cpp10-step ok">✅ VIII - Processamento</div>
-          <div class="cpp10-step ok">✅ IX - Armazenamento</div>
-          <div class="cpp10-step ok">✅ X - Descarte</div>
-        </div>
+        <p class="certificado-custodia-texto" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:8px 10px;">
+          <strong>Etapas previstas no Art. 158-B do CPP contempladas pelo sistema:</strong><br>
+          I. Reconhecimento &bull; II. Isolamento &bull; III. Fixação &bull; IV. Coleta &bull; V. Acondicionamento &bull;
+          VI. Transporte &bull; VII. Recebimento &bull; VIII. Processamento &bull; IX. Armazenamento &bull; X. Descarte.
+        </p>
         <p class="certificado-custodia-texto">
           <strong>Parâmetros Periciais e Jurisprudenciais (STJ / ABNT NBR ISO/IEC 27037:2013):</strong><br>
           • <strong>Auditabilidade e Rastreabilidade:</strong> registro contínuo com data/hora local e UTC, policial apreensor, policial analista, quem entregou/recebeu, matrícula funcional, conferência de lacre/dispositivo e log de retificações.<br>
@@ -4696,7 +4820,7 @@
         </p>
         <div class="certificado-custodia-rodape">
           <span><strong>Unidade:</strong> ${cfg.delegacia_nome} (Cód. ${cfg.codigo_unidade})</span>
-          <span><strong>Versão:</strong> 15.4.1</span>
+          <span><strong>Versão:</strong> 15.4.3</span>
           <span><strong>Emitido em:</strong> ${agoraBr}</span>
         </div>
       `;
@@ -4729,7 +4853,7 @@
     const conteudo = document.getElementById('conteudo-certificado-sistema').innerHTML;
     const win = window.open('', '_blank', 'width=850,height=650');
     if (!win) { mostrarToast('Permita pop-ups para imprimir o certificado isolado.', 'erro'); return; }
-    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Certificado de Conformidade — ESCRIBA v15.4.1</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;background:#fff;color:#0f172a;}.certificado-custodia-box{border:2px solid #0f172a;outline:1px solid #c59b27;outline-offset:-5px;border-radius:6px;padding:18px;background:#fffdf7;}.certificado-custodia-titulo{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid #c59b27;padding-bottom:8px;margin-bottom:12px;}.certificado-custodia-texto{font-size:12px;line-height:1.55;text-align:justify;margin:0 0 10px 0;}.cpp10-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}.cpp10-step{font-size:10px;padding:5px;border-radius:4px;border:1px solid #16a34a;background:#dcfce7;color:#14532d;text-align:center;font-weight:600;}.certificado-custodia-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px;}</style></head><body><div class="certificado-custodia-box">${conteudo}</div></body></html>`);
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Certificado de Conformidade — ESCRIBA v15.4.3</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;background:#fff;color:#0f172a;}.certificado-custodia-box{border:2px solid #0f172a;outline:1px solid #c59b27;outline-offset:-5px;border-radius:6px;padding:18px;background:#fffdf7;}.certificado-custodia-titulo{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid #c59b27;padding-bottom:8px;margin-bottom:12px;}.certificado-custodia-texto{font-size:12px;line-height:1.55;text-align:justify;margin:0 0 10px 0;}.cpp10-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}.cpp10-step{font-size:10px;padding:5px;border-radius:4px;border:1px solid #16a34a;background:#dcfce7;color:#14532d;text-align:center;font-weight:600;}.certificado-custodia-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px;}</style></head><body><div class="certificado-custodia-box">${conteudo}</div></body></html>`);
     win.document.close();
     win.focus();
     setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
@@ -4788,7 +4912,7 @@
     const anexos = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vestigioAtivoId);
     const manifesto = {
       sistema: 'ESCRIBA - Controle de Custódia Digital (FAV) - PCRS',
-      versao: '15.4.1',
+      versao: '15.4.3',
       legislacao: 'Lei nº 13.964/2019 (CPP, arts. 158-A a 158-F)',
       gerado_em_utc: new Date().toISOString(),
       vestigio: v,
