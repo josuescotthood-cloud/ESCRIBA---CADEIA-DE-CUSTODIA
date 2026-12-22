@@ -249,6 +249,7 @@ def init_db():
         analisado_por TEXT,
         data_envio_extracao TEXT,
         data_retorno_extracao TEXT,
+        responsavel_inicial TEXT DEFAULT '',
         observacoes TEXT,
         justificativa_eproc TEXT DEFAULT ''
     )''')
@@ -261,6 +262,8 @@ def init_db():
         c.execute("ALTER TABLE vestigios ADD COLUMN hash_inicial TEXT DEFAULT ''")
     if "justificativa_eproc" not in cols_vestigios:
         c.execute("ALTER TABLE vestigios ADD COLUMN justificativa_eproc TEXT DEFAULT ''")
+    if "responsavel_inicial" not in cols_vestigios:
+        c.execute("ALTER TABLE vestigios ADD COLUMN responsavel_inicial TEXT DEFAULT ''")
 
     c.execute('''CREATE TABLE IF NOT EXISTS movimentacoes (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -458,7 +461,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     c.execute(
                         '''UPDATE vestigios SET num_fav=?, ocorrencia=?, inquerito=?, processo=?, data_apreensao=?,
                            proprietario=?, tipo_vestigio=?, descricao_item=?, imei_serie=?, hash_inicial=?,
-                           lacre_atual=?, status_atual=?, peticionado_eproc=?, analisado_por=?,
+                           lacre_atual=?, status_atual=?, peticionado_eproc=?, responsavel_inicial=?, analisado_por=?,
                            data_envio_extracao=?, data_retorno_extracao=?, observacoes=?, justificativa_eproc=? WHERE id=?''',
                         (
                             fav_final,
@@ -474,6 +477,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                             body.get("lacre_atual", ""),
                             body.get("status_atual", ""),
                             body.get("peticionado_eproc", ""),
+                            body.get("responsavel_inicial", ""),
                             analista_novo,
                             body.get("data_envio_extracao", ""),
                             body.get("data_retorno_extracao", ""),
@@ -518,8 +522,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                         '''INSERT INTO vestigios
                            (num_fav, ocorrencia, inquerito, processo, data_apreensao, proprietario, tipo_vestigio,
                             descricao_item, imei_serie, hash_inicial, lacre_atual, status_atual, peticionado_eproc,
-                            analisado_por, data_envio_extracao, data_retorno_extracao, observacoes, justificativa_eproc)
-                           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+                            responsavel_inicial, analisado_por, data_envio_extracao, data_retorno_extracao, observacoes, justificativa_eproc)
+                           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
                         (
                             fav_final,
                             body.get("ocorrencia", ""),
@@ -534,6 +538,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                             body.get("lacre_atual", ""),
                             body.get("status_atual", ""),
                             body.get("peticionado_eproc", ""),
+                            body.get("responsavel_inicial", ""),
                             body.get("analisado_por", ""),
                             body.get("data_envio_extracao", ""),
                             body.get("data_retorno_extracao", ""),
@@ -597,6 +602,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 novo_lacre = (body.get("novo_lacre") or "").strip()
                 if novo_lacre and novo_lacre != "-":
                     c.execute("UPDATE vestigios SET lacre_atual=? WHERE id=?", (novo_lacre, body["vestigio_id"]))
+                ev_mov = (body.get("tipo_evento") or "").strip()
+                if ev_mov in ("Concluído Peticionado eprocado", "Entregue no Fórum", "Concluído/Peticionado"):
+                    c.execute("UPDATE vestigios SET status_atual=? WHERE id=?", (ev_mov, body["vestigio_id"]))
+                elif ev_mov == "Análise de Dados Extraídos":
+                    resp_m = (body.get("responsavel") or "").strip()
+                    if resp_m:
+                        c.execute("UPDATE vestigios SET status_atual=?, analisado_por=? WHERE id=?", ("Analisado", resp_m, body["vestigio_id"]))
+                    else:
+                        c.execute("UPDATE vestigios SET status_atual=? WHERE id=?", ("Analisado", body["vestigio_id"]))
 
             elif rota == "/api/anexo/hash":
                 resposta_extra["hash_sha256"] = calcular_sha256_base64(body.get("conteudo_base64", ""))

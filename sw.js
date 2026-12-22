@@ -1,6 +1,7 @@
-const CACHE_NAME = 'custodia-fav-v15';
+const CACHE_NAME = 'custodia-fav-v15-1-0';
 const ASSETS = [
   './',
+  './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
