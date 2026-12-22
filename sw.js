@@ -1,4 +1,4 @@
-const CACHE_NAME = 'custodia-fav-v15-1-0';
+const CACHE_NAME = 'custodia-fav-v15-1-1';
 const ASSETS = [
   './',
   './index.html',

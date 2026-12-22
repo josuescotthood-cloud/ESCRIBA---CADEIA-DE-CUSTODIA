@@ -1,5 +1,5 @@
 {
-  "versao": "15.1.0",
+  "versao": "15.1.1",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -10,5 +10,5 @@
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Versão 15.1.0 — Assinatura gov.br exclusiva no relatório final, bloco hash SHA-256 delimitado, dispensa de lacre/IMEI em vestígios digitais, equipe policial obrigatória (apreensor + analista) e novos status de conclusão."
+  "notas": "Versão 15.1.1 — Inclusão das movimentações 'Anexado ao Procedimento no SPJ (Nº do IP)' e 'Anexado na Ocorrência Policial (Nº do BO)' com preenchimento automático a partir da FAV."
 }

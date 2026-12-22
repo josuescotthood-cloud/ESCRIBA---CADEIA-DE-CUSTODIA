@@ -985,8 +985,10 @@
           <option value="Retorno da Extração para a Delegacia">Retorno da Extração para a Delegacia</option>
           <option value="Rompimento de Lacre e Nova Lacração">Rompimento de Lacre e Nova Lacração</option>
           <option value="Análise de Dados Extraídos">Análise de Dados Extraídos</option>
+          <option value="Anexado ao Procedimento no SPJ">Anexado ao Procedimento no SPJ (Nº do IP)</option>
+          <option value="Anexado na Ocorrência Policial">Anexado na Ocorrência Policial (Nº do BO)</option>
           <option value="Concluído Peticionado eprocado">Concluído Peticionado eprocado</option>
-            <option value="Entregue no Fórum">Entregue no Fórum</option>
+          <option value="Entregue no Fórum">Entregue no Fórum</option>
         </select>
       </div>
       <div><label>Data e Hora da Movimentação:</label><input type="datetime-local" id="m-data"></div>
@@ -1001,6 +1003,8 @@
             <option value="IGP - Instituto-Geral de Perícias">IGP - Instituto-Geral de Perícias</option>
             <option value="Delegacia de Polícia">Delegacia de Polícia</option>
             <option value="Central de Custódia">Central de Custódia</option>
+            <option value="SPJ - Sistema de Procedimentos Judiciais">SPJ - Sistema de Procedimentos Judiciais</option>
+            <option value="Ocorrência Policial (BO)">Ocorrência Policial (BO)</option>
             <option value="Poder Judiciário (Eproc)">Poder Judiciário (Eproc)</option>
             <option value="Fórum / Cartório Judicial">Fórum / Cartório Judicial</option>
             <option value="Ministério Público">Ministério Público</option>
@@ -1029,6 +1033,11 @@
           <select id="m-analista"></select>
           <button type="button" class="btn btn-azul" style="padding:0 10px;" onclick="abrirGerenciadorAnalistas()">+</button>
         </div>
+      </div>
+
+      <div id="div-m-num-ref" style="display:none;">
+        <label id="lbl-m-num-ref">Nº do IP / BO:</label>
+        <input type="text" id="m-num-ref" placeholder="Informe o número do IP ou BO">
       </div>
 
       <div style="grid-column: 1 / -1;"><label>Justificativa do Rompimento / Detalhes da Movimentação:</label><input type="text" id="m-just" placeholder="Obrigatório em caso de rompimento de lacre ou alteração de custódia"></div>
@@ -1135,7 +1144,7 @@
 
 <footer class="aop-footer no-print">
   <span id="rodape-unidade-texto">Controle de Custódia Digital (FAV) — Polícia Civil RS</span>
-  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.1.0</span>
+  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.1.1</span>
 </footer>
 
 <!-- MODAL CONFIGURAÇÃO GERAL DA DELEGACIA -->
@@ -2021,8 +2030,33 @@
     const evento = document.getElementById('m-evento').value;
     document.getElementById('div-m-analista').style.display = (evento === 'Análise de Dados Extraídos') ? 'block' : 'none';
 
+    const divRef = document.getElementById('div-m-num-ref');
+    const lblRef = document.getElementById('lbl-m-num-ref');
+    const inpRef = document.getElementById('m-num-ref');
+    const ehSpj = evento === 'Anexado ao Procedimento no SPJ';
+    const ehBo = evento === 'Anexado na Ocorrência Policial';
+    if (divRef && lblRef && inpRef) {
+      divRef.style.display = (ehSpj || ehBo) ? 'block' : 'none';
+      if (ehSpj) {
+        lblRef.textContent = 'Nº do IP (Procedimento no SPJ):';
+        inpRef.placeholder = 'Ex: IP 145/2026';
+      } else if (ehBo) {
+        lblRef.textContent = 'Nº do BO (Ocorrência Policial):';
+        inpRef.placeholder = 'Ex: 1234/2026/100701';
+      }
+    }
+
     if (!document.getElementById('m-id').value) {
-      if (evento === 'Encaminhamento ao SIPAC') {
+      const vAtivo = (dadosGlobais.vestigios || []).find(x => String(x.id) === String(vestigioAtivoId));
+      if (ehSpj) {
+        document.getElementById('m-local').value = 'SPJ - Sistema de Procedimentos Judiciais';
+        sincronizarPresetDestino('SPJ - Sistema de Procedimentos Judiciais');
+        if (inpRef && vAtivo) inpRef.value = vAtivo.inquerito || '';
+      } else if (ehBo) {
+        document.getElementById('m-local').value = 'Ocorrência Policial (BO)';
+        sincronizarPresetDestino('Ocorrência Policial (BO)');
+        if (inpRef && vAtivo) inpRef.value = vAtivo.ocorrencia || '';
+      } else if (evento === 'Encaminhamento ao SIPAC') {
         const destSipac = `SIPAC - ${cfg.dpri_nome}`;
         document.getElementById('m-local').value = destSipac;
         sincronizarPresetDestino(destSipac);
@@ -2245,7 +2279,20 @@
     if (!m) return;
 
     document.getElementById('m-id').value = m.id;
-    document.getElementById('m-evento').value = m.tipo_evento || '';
+    const rawEv = String(m.tipo_evento || '');
+    let evBase = rawEv;
+    let numRefExtraido = '';
+    if (rawEv.startsWith('Anexado ao Procedimento no SPJ')) {
+      evBase = 'Anexado ao Procedimento no SPJ';
+      const mRef = rawEv.match(/^Anexado ao Procedimento no SPJ\s*\((.+)\)$/);
+      if (mRef) numRefExtraido = mRef[1].trim();
+    } else if (rawEv.startsWith('Anexado na Ocorrência Policial')) {
+      evBase = 'Anexado na Ocorrência Policial';
+      const mRef = rawEv.match(/^Anexado na Ocorrência Policial\s*\((.+)\)$/);
+      if (mRef) numRefExtraido = mRef[1].trim();
+    }
+    document.getElementById('m-evento').value = evBase;
+    document.getElementById('m-num-ref').value = numRefExtraido;
     document.getElementById('m-data').value = (m.data_hora || '').slice(0, 16);
     document.getElementById('m-local').value = m.local_destino || '';
     sincronizarPresetDestino(m.local_destino || '');
@@ -2275,6 +2322,8 @@
     document.getElementById('m-lacre-ant').value = '';
     document.getElementById('m-lacre-novo').value = '';
     document.getElementById('m-just').value = '';
+    if (document.getElementById('m-num-ref')) document.getElementById('m-num-ref').value = '';
+    if (document.getElementById('div-m-num-ref')) document.getElementById('div-m-num-ref').style.display = 'none';
     document.getElementById('btn-salvar-mov').textContent = 'Registrar Movimentação na FAV';
     document.getElementById('btn-cancelar-mov').style.display = 'none';
   }
@@ -2294,6 +2343,12 @@
       return;
     }
 
+    const numRef = document.getElementById('m-num-ref') ? document.getElementById('m-num-ref').value.trim() : '';
+    let eventoFinal = evento;
+    if ((evento === 'Anexado ao Procedimento no SPJ' || evento === 'Anexado na Ocorrência Policial') && numRef) {
+      eventoFinal = `${evento} (${numRef})`;
+    }
+
     const respManual = document.getElementById('m-resp').value.trim();
     const respAnalista = document.getElementById('m-analista').value;
     const resp = (evento === 'Análise de Dados Extraídos' && respAnalista) ? respAnalista : respManual;
@@ -2302,7 +2357,7 @@
       id: document.getElementById('m-id').value || null,
       vestigio_id: vestigioAtivoId,
       data_hora: dataHora,
-      tipo_evento: evento,
+      tipo_evento: eventoFinal,
       local_destino: document.getElementById('m-local').value.trim(),
       lacre_rompido: document.getElementById('m-lacre-ant').value.trim() || '-',
       novo_lacre: novoLacre || '-',
