@@ -1,5 +1,5 @@
 {
-  "versao": "15.4.3",
+  "versao": "15.4.5",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -11,5 +11,5 @@
     "icon-512.png",
     "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "Versão 15.4.3 — Inclusão da opção 'Dossiê Unificado da Tramitação / Extração (PDF Único)' no quadro de juntada do SIPAC e nos anexos gerais, permitindo anexar todas as peças da movimentação em PDF único."
+  "notas": "Versão 15.4.5 — Sugestão automática do nome do arquivo PDF igual ao nº da FAV ao imprimir/salvar (gerarPDFCompleto e Ver PDF)."
 }

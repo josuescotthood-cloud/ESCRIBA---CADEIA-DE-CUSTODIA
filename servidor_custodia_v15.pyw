@@ -18,7 +18,7 @@ from datetime import datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 PORTA = 8083
-VERSAO_ATUAL = "15.4.3"
+VERSAO_ATUAL = "15.4.5"
 GITHUB_REPO = "josuescotthood-cloud/ESCRIBA---CADEIA-DE-CUST-DIA"
 GITHUB_RAW_BASES = (
     f"https://raw.githubusercontent.com/{GITHUB_REPO}/main",
@@ -831,6 +831,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 novo_lacre = (body.get("novo_lacre") or "").strip()
                 if novo_lacre and novo_lacre != "-":
                     c.execute("UPDATE vestigios SET lacre_atual=? WHERE id=?", (novo_lacre, body["vestigio_id"]))
+                proc_atualizado = str(body.get("processo_atualizado", "") or "").strip()
+                if proc_atualizado:
+                    c.execute("UPDATE vestigios SET processo=? WHERE id=?", (proc_atualizado, body["vestigio_id"]))
                 ev_mov = (body.get("tipo_evento") or "").strip()
                 if ev_mov in ("Concluído Peticionado eprocado", "Entregue no Fórum", "Descarte / Destinação Final (Art. 158-B, X)", "Concluído/Peticionado"):
                     c.execute("UPDATE vestigios SET status_atual=? WHERE id=?", (ev_mov, body["vestigio_id"]))

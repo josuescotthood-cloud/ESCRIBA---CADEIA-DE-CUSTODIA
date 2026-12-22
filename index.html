@@ -1051,9 +1051,9 @@
         </div>
         <div>
           <label for="v-ferramenta-coleta">Ferramenta / Software Utilizado e Versão:</label>
-          <input type="text" id="v-ferramenta-coleta" list="lista-ferramentas-coleta" placeholder="Ex: ESCRIBA v15.4.3, Cellebrite UFED, IPED, MEDI...">
+          <input type="text" id="v-ferramenta-coleta" list="lista-ferramentas-coleta" placeholder="Ex: ESCRIBA v15.4.5, Cellebrite UFED, IPED, MEDI...">
           <datalist id="lista-ferramentas-coleta">
-            <option value="ESCRIBA Controle de Custódia v15.4.3">
+            <option value="ESCRIBA Controle de Custódia v15.4.5">
             <option value="Cellebrite UFED / Physical Analyzer">
             <option value="IPED (Indexador e Processador de Evidências Digitais)">
             <option value="Magnet AXIOM">
@@ -1088,7 +1088,8 @@
             <option value="Encaminhado ao IGP">Encaminhado ao IGP</option>
             <option value="Retornou (Extraído - Aguardando Análise)">Retornou (Extraído - Aguardando Análise)</option>
             <option value="Analisado">Analisado</option>
-            <option value="Concluído Peticionado eprocado">Concluído Peticionado eprocado</option>
+            <option value="Armazenado na Delegacia">Armazenado na Delegacia</option>
+          <option value="Concluído Peticionado eprocado">Concluído Peticionado eprocado</option>
             <option value="Entregue no Fórum">Entregue no Fórum</option>
             <option value="Descarte / Destinação Final (Art. 158-B, X)">Descarte / Destinação Final (Art. 158-B, X)</option>
           </select>
@@ -1302,8 +1303,26 @@
         <input type="text" id="m-num-ref" placeholder="Informe o número do IP ou BO">
       </div>
 
-      <div><label>Quem Entregou (Transferência de Custódia):</label><input type="text" id="m-entregou" placeholder="Opcional — servidor/apresentante que entregou"></div>
-      <div><label>Quem Recebeu (Transferência de Custódia):</label><input type="text" id="m-recebeu" placeholder="Opcional — servidor/perito/cartório que recebeu"></div>
+      <div>
+        <label>Quem Entregou (Transferência de Custódia):</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="m-entregou-preset" onchange="selecionarEntregouPreset()" style="flex:1; min-width:140px;">
+            <option value="">-- Seleção rápida --</option>
+          </select>
+          <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Adicionar Policial" onclick="abrirGerenciadorAnalistas()">+</button>
+          <input type="text" id="m-entregou" placeholder="Opcional — quem entregou" style="flex:1.4; min-width:170px;">
+        </div>
+      </div>
+      <div>
+        <label>Quem Recebeu (Transferência de Custódia):</label>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="m-recebeu-preset" onchange="selecionarRecebeuPreset()" style="flex:1; min-width:140px;">
+            <option value="">-- Seleção rápida --</option>
+          </select>
+          <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Adicionar Policial" onclick="abrirGerenciadorAnalistas()">+</button>
+          <input type="text" id="m-recebeu" placeholder="Opcional — quem recebeu" style="flex:1.4; min-width:170px;">
+        </div>
+      </div>
       <div><label>Matrícula / ID Funcional:</label><input type="text" id="m-matricula" placeholder="Ex: ID Funcional / Matrícula PCRS"></div>
       <div>
         <label>Conferência do Lacre / Embalagem (STJ):</label>
@@ -1484,7 +1503,7 @@
 
 <footer class="aop-footer no-print">
   <span id="rodape-unidade-texto">Controle de Custódia Digital (FAV) — Polícia Civil RS</span>
-  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.4.3</span>
+  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.4.5</span>
 </footer>
 
 <!-- MODAL CERTIFICADO DE CONFORMIDADE LEGAL -->
@@ -1507,7 +1526,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:2px solid #c59b27; padding-bottom:8px;">
       <div>
         <h3 style="margin:0;">📖 Guia do Usuário — ESCRIBA Controle de Custódia Digital (FAV)</h3>
-        <small style="color:#64748b;">Versão 15.4.3 | Lei nº 13.964/2019 (arts. 158-A a 158-F CPP) &amp; ABNT NBR ISO/IEC 27037</small>
+        <small style="color:#64748b;">Versão 15.4.5 | Lei nº 13.964/2019 (arts. 158-A a 158-F CPP) &amp; ABNT NBR ISO/IEC 27037</small>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn btn-laranja" onclick="abrirPdfGuiaUsuario()">📄 Abrir Guia em PDF</button>
@@ -2303,6 +2322,10 @@
     document.getElementById('v-analista').innerHTML = `<option value="">-- Selecione o Analista --</option>` + opcoes;
     document.getElementById('m-analista').innerHTML = `<option value="">-- Selecione o Analista --</option>` + opcoes;
     document.getElementById('m-resp-preset').innerHTML = `<option value="">-- Seleção rápida --</option><option value="Cartório">Cartório</option>` + opcoes;
+    const entSel = document.getElementById('m-entregou-preset');
+    if (entSel) entSel.innerHTML = `<option value="">-- Seleção rápida --</option><option value="Cartório">Cartório</option>` + opcoes;
+    const recSel = document.getElementById('m-recebeu-preset');
+    if (recSel) recSel.innerHTML = `<option value="">-- Seleção rápida --</option><option value="Cartório">Cartório</option>` + opcoes;
     const govSel = document.getElementById('govbr-assinante-select');
     if (govSel) govSel.innerHTML = `<option value="">-- Selecionar policial ou preencher manualmente --</option>` + opcoes;
     const vCapPol = document.getElementById('v-captura-policial');
@@ -2382,7 +2405,8 @@
         <td>${celLacre}</td>
         <td>${v.analisado_por || '-'}<br><small>${v.status_atual || ''}</small></td>
         <td style="white-space:nowrap;">
-          <button type="button" class="btn btn-laranja" onclick="abrirFicha(${v.id})">Ver / PDF</button>
+          <button type="button" class="btn btn-azul" onclick="abrirFicha(${v.id})">Abrir Ficha</button>
+          <button type="button" class="btn btn-laranja" onclick="abrirFichaEPdf(${v.id})">Ver PDF</button>
           <button type="button" class="btn btn-cinza" onclick="editarVestigio(${v.id})">Editar</button>
           <button type="button" class="btn btn-vermelho" onclick="excluirItem('vestigios', ${v.id})">Excluir</button>
         </td>
@@ -2516,7 +2540,7 @@
     aplicarValorSelectComOutro('v-tecnica-coleta', 'wrap-v-tecnica-outro', 'v-tecnica-outro', '');
     aplicarValorSelectComOutro('v-dispositivo-origem', 'wrap-v-dispositivo-outro', 'v-dispositivo-outro', '');
     document.getElementById('v-origem-juridica').value = 'Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)';
-    document.getElementById('v-ferramenta-coleta').value = 'ESCRIBA Controle de Custódia v15.4.3';
+    document.getElementById('v-ferramenta-coleta').value = 'ESCRIBA Controle de Custódia v15.4.5';
   }
 
   function selecionarDestinoPreset() {
@@ -2541,6 +2565,30 @@
     sel.value = opcoes.includes(valorResp) ? valorResp : '';
   }
 
+  function selecionarEntregouPreset() {
+    const preset = document.getElementById('m-entregou-preset').value;
+    if (preset) document.getElementById('m-entregou').value = preset;
+  }
+
+  function sincronizarPresetEntregou(valor) {
+    const sel = document.getElementById('m-entregou-preset');
+    if (!sel) return;
+    const opcoes = Array.from(sel.options).map(o => o.value);
+    sel.value = opcoes.includes(valor) ? valor : '';
+  }
+
+  function selecionarRecebeuPreset() {
+    const preset = document.getElementById('m-recebeu-preset').value;
+    if (preset) document.getElementById('m-recebeu').value = preset;
+  }
+
+  function sincronizarPresetRecebeu(valor) {
+    const sel = document.getElementById('m-recebeu-preset');
+    if (!sel) return;
+    const opcoes = Array.from(sel.options).map(o => o.value);
+    sel.value = opcoes.includes(valor) ? valor : '';
+  }
+
   function ajustarCamposMov() {
     const cfg = obterConfigUnidadeAtiva();
     const evento = document.getElementById('m-evento').value;
@@ -2558,6 +2606,7 @@
       'Anexado ao Procedimento no SPJ': 'IX - Armazenamento',
       'Anexado na Ocorrência Policial': 'IX - Armazenamento',
       'Disponibilização de Cópia Integral às Partes (STJ Info 895)': 'IX - Armazenamento',
+      'Armazenado na Delegacia': 'IX - Armazenamento',
       'Concluído Peticionado eprocado': 'IX - Armazenamento',
       'Entregue no Fórum': 'VI - Transporte',
       'Descarte / Destinação Final (Art. 158-B, X)': 'X - Descarte'
@@ -2572,14 +2621,18 @@
     const inpRef = document.getElementById('m-num-ref');
     const ehSpj = evento === 'Anexado ao Procedimento no SPJ';
     const ehBo = evento === 'Anexado na Ocorrência Policial';
+    const ehEprocado = evento === 'Concluído Peticionado eprocado';
     if (divRef && lblRef && inpRef) {
-      divRef.style.display = (ehSpj || ehBo) ? 'block' : 'none';
+      divRef.style.display = (ehSpj || ehBo || ehEprocado) ? 'block' : 'none';
       if (ehSpj) {
         lblRef.textContent = 'Nº do IP (Procedimento no SPJ):';
         inpRef.placeholder = 'Ex: IP 145/2026';
       } else if (ehBo) {
         lblRef.textContent = 'Nº do BO (Ocorrência Policial):';
         inpRef.placeholder = 'Ex: 1234/2026/100701';
+      } else if (ehEprocado) {
+        lblRef.textContent = 'Nº do Processo (Eproc):';
+        inpRef.placeholder = 'Ex: 5001234-56.2026.8.21.0023';
       }
     }
 
@@ -2606,9 +2659,13 @@
       } else if (evento === 'Retorno da Extração para a Delegacia') {
         document.getElementById('m-local').value = 'Delegacia de Polícia';
         sincronizarPresetDestino('Delegacia de Polícia');
+      } else if (evento === 'Armazenado na Delegacia') {
+        document.getElementById('m-local').value = 'Delegacia de Polícia';
+        sincronizarPresetDestino('Delegacia de Polícia');
       } else if (evento === 'Petição de Extração no Eproc' || evento === 'Concluído Peticionado eprocado') {
         document.getElementById('m-local').value = 'Poder Judiciário (Eproc)';
         sincronizarPresetDestino('Poder Judiciário (Eproc)');
+        if (ehEprocado && inpRef && vAtivo) inpRef.value = vAtivo.processo || '';
       } else if (evento === 'Entregue no Fórum') {
         document.getElementById('m-local').value = 'Fórum / Cartório Judicial';
         sincronizarPresetDestino('Fórum / Cartório Judicial');
@@ -2741,8 +2798,20 @@
     renderizarConformidadeCPP10(id, dadosGlobais.movimentacoes || []);
     validarHashchainFav(false);
     renderizarAnexosUI(id);
+    const inpLacreNovo = document.getElementById('m-lacre-novo');
+    if (inpLacreNovo) {
+      inpLacreNovo.placeholder = (!ocultarImeiLacre && v.lacre_atual && !ehNaoAplica(v.lacre_atual) && v.lacre_atual !== '-')
+        ? `Sem rompimento, mantém lacre atual: ${v.lacre_atual}`
+        : 'Nº do novo lacre (se houve rompimento)';
+    }
     document.getElementById('box-ficha-ativa').style.display = 'block';
     document.getElementById('box-ficha-ativa').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function abrirFichaEPdf(id) {
+    abrirFicha(id);
+    await new Promise(r => setTimeout(r, 120));
+    await gerarPDFCompleto();
   }
 
   function fecharFicha() {
@@ -2858,6 +2927,10 @@
       evBase = 'Anexado na Ocorrência Policial';
       const mRef = rawEv.match(/^Anexado na Ocorrência Policial\s*\((.+)\)$/);
       if (mRef) numRefExtraido = mRef[1].trim();
+    } else if (rawEv === 'Concluído Peticionado eprocado') {
+      const mProc = String(m.justificativa || '').match(/Processo Eproc:\s*([^|\n]+)/i);
+      const vAtivoEd = (dadosGlobais.vestigios || []).find(x => String(x.id) === String(m.vestigio_id));
+      numRefExtraido = mProc ? mProc[1].trim() : ((vAtivoEd && vAtivoEd.processo) || '');
     }
     document.getElementById('m-evento').value = evBase;
     document.getElementById('m-num-ref').value = numRefExtraido;
@@ -2871,7 +2944,9 @@
     document.getElementById('m-just').value = m.justificativa || '';
     if (document.getElementById('m-etapa-cpp')) document.getElementById('m-etapa-cpp').value = m.etapa_cpp || 'IV - Coleta';
     if (document.getElementById('m-entregou')) document.getElementById('m-entregou').value = m.quem_entregou || '';
+    sincronizarPresetEntregou(m.quem_entregou || '');
     if (document.getElementById('m-recebeu')) document.getElementById('m-recebeu').value = m.quem_recebeu || '';
+    sincronizarPresetRecebeu(m.quem_recebeu || '');
     if (document.getElementById('m-matricula')) document.getElementById('m-matricula').value = m.matricula_funcional || '';
     if (document.getElementById('m-estado-lacre')) document.getElementById('m-estado-lacre').value = m.estado_lacre || '';
     if (document.getElementById('m-condicao-disp')) document.getElementById('m-condicao-disp').value = m.condicao_dispositivo || '';
@@ -2897,7 +2972,9 @@
     document.getElementById('m-lacre-novo').value = '';
     document.getElementById('m-just').value = '';
     if (document.getElementById('m-entregou')) document.getElementById('m-entregou').value = '';
+    if (document.getElementById('m-entregou-preset')) document.getElementById('m-entregou-preset').value = '';
     if (document.getElementById('m-recebeu')) document.getElementById('m-recebeu').value = '';
+    if (document.getElementById('m-recebeu-preset')) document.getElementById('m-recebeu-preset').value = '';
     if (document.getElementById('m-matricula')) document.getElementById('m-matricula').value = '';
     if (document.getElementById('m-estado-lacre')) document.getElementById('m-estado-lacre').value = '';
     if (document.getElementById('m-condicao-disp')) document.getElementById('m-condicao-disp').value = '';
@@ -2924,9 +3001,20 @@
 
     const numRef = document.getElementById('m-num-ref') ? document.getElementById('m-num-ref').value.trim() : '';
     let eventoFinal = evento;
+    let justFinal = just;
     if ((evento === 'Anexado ao Procedimento no SPJ' || evento === 'Anexado na Ocorrência Policial') && numRef) {
       eventoFinal = `${evento} (${numRef})`;
+    } else if (evento === 'Concluído Peticionado eprocado' && numRef) {
+      if (!/Processo Eproc:/i.test(justFinal)) {
+        justFinal = justFinal ? `${justFinal} | Processo Eproc: ${numRef}` : `Processo Eproc: ${numRef}`;
+      }
     }
+
+    const vAtualMov = (dadosGlobais.vestigios || []).find(x => String(x.id) === String(vestigioAtivoId));
+    const lacreVigente = (vAtualMov && vAtualMov.lacre_atual && !ehNaoAplica(vAtualMov.lacre_atual) && vAtualMov.lacre_atual !== '-')
+      ? vAtualMov.lacre_atual
+      : '-';
+    const novoLacreFinal = novoLacre || lacreVigente;
 
     const respManual = document.getElementById('m-resp').value.trim();
     const respAnalista = document.getElementById('m-analista').value;
@@ -2939,8 +3027,9 @@
       tipo_evento: eventoFinal,
       local_destino: document.getElementById('m-local').value.trim(),
       lacre_rompido: document.getElementById('m-lacre-ant').value.trim() || '-',
-      novo_lacre: novoLacre || '-',
-      justificativa: just,
+      novo_lacre: novoLacreFinal,
+      processo_atualizado: (evento === 'Concluído Peticionado eprocado' && numRef) ? numRef : '',
+      justificativa: justFinal,
       responsavel: resp,
       etapa_cpp: document.getElementById('m-etapa-cpp') ? document.getElementById('m-etapa-cpp').value : '',
       quem_entregou: document.getElementById('m-entregou') ? document.getElementById('m-entregou').value.trim() : '',
@@ -2959,6 +3048,7 @@
       const vIdx = db.vestigios.findIndex(x => String(x.id) === String(p.vestigio_id));
       if (vIdx >= 0) {
         if (p.novo_lacre && p.novo_lacre !== '-') db.vestigios[vIdx].lacre_atual = p.novo_lacre;
+        if (p.processo_atualizado) db.vestigios[vIdx].processo = p.processo_atualizado;
         if (STATUS_CONCLUIDOS.includes(p.tipo_evento)) db.vestigios[vIdx].status_atual = p.tipo_evento;
         else if (p.tipo_evento === 'Análise de Dados Extraídos') {
           db.vestigios[vIdx].status_atual = 'Analisado';
@@ -3391,7 +3481,25 @@
     }
 
     await Promise.all(promessasImgs);
-    window.print();
+
+    const vAtual = (dadosGlobais.vestigios || []).find(x => String(x.id) === String(vestigioAtivoId));
+    const rawNumFav = String((vAtual && vAtual.num_fav) || vestigioAtivoId).trim();
+    const numFavLimpo = rawNumFav.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
+    const nomeArquivoPdf = /^fav/i.test(numFavLimpo) ? numFavLimpo : `FAV_${numFavLimpo}`;
+    const tituloOriginal = document.title;
+    let restaurado = false;
+    const restaurarTitulo = () => {
+      if (restaurado) return;
+      restaurado = true;
+      document.title = tituloOriginal;
+    };
+    document.title = nomeArquivoPdf || tituloOriginal;
+    window.addEventListener('afterprint', restaurarTitulo, { once: true });
+    try {
+      window.print();
+    } finally {
+      setTimeout(restaurarTitulo, 1500);
+    }
   }
 
   function abrirGerenciadorAnalistas() { document.getElementById('modal-analistas').style.display = 'flex'; }
@@ -4773,7 +4881,7 @@
       </div>
       <p class="certificado-custodia-texto">
         Certifica-se, para os devidos fins de instrução investigatória e comprovação pericial/judicial, que o registro da
-        <strong>FAV nº ${v.num_fav || '-'}</strong> no sistema <strong>ESCRIBA — Controle de Custódia Digital (Versão 15.4.3)</strong>,
+        <strong>FAV nº ${v.num_fav || '-'}</strong> no sistema <strong>ESCRIBA — Controle de Custódia Digital (Versão 15.4.5)</strong>,
         vinculado à unidade <strong>${cfg.delegacia_nome} (${cfg.dpri_nome})</strong>, observa integralmente o rito legal da cadeia de custódia
         previsto na <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong>, estruturado para documentar as etapas aplicáveis do art. 158-B do CPP
         (Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento, Transporte, Recebimento, Processamento, Armazenamento e Descarte),
@@ -4785,7 +4893,7 @@
         assegurando a <strong>mesmidade</strong> e a integridade da prova digital nos termos da jurisprudência do Superior Tribunal de Justiça (STJ).
       </p>
       <div class="certificado-custodia-rodape">
-        <span><strong>Ferramenta:</strong> ${v.ferramenta_coleta || 'ESCRIBA Controle de Custódia v15.4.3'}</span>
+        <span><strong>Ferramenta:</strong> ${v.ferramenta_coleta || 'ESCRIBA Controle de Custódia v15.4.5'}</span>
         <span><strong>Movimentações (Hashchain):</strong> ${movs.length} registro(s)</span>
         <span><strong>Hashes SHA-256:</strong> ${totalHashes} | <strong>Emissão:</strong> ${agoraBr}</span>
       </div>
@@ -4799,7 +4907,7 @@
     if (el) {
       el.innerHTML = `
         <div class="certificado-custodia-titulo">
-          CERTIFICADO DE CONFORMIDADE LEGAL E TÉCNICA — SISTEMA ESCRIBA (v15.4.3)
+          CERTIFICADO DE CONFORMIDADE LEGAL E TÉCNICA — SISTEMA ESCRIBA (v15.4.5)
         </div>
         <p class="certificado-custodia-texto">
           Declara-se que a plataforma <strong>ESCRIBA — Controle de Custódia Digital (FAV)</strong>, em operação na unidade
@@ -4820,7 +4928,7 @@
         </p>
         <div class="certificado-custodia-rodape">
           <span><strong>Unidade:</strong> ${cfg.delegacia_nome} (Cód. ${cfg.codigo_unidade})</span>
-          <span><strong>Versão:</strong> 15.4.3</span>
+          <span><strong>Versão:</strong> 15.4.5</span>
           <span><strong>Emitido em:</strong> ${agoraBr}</span>
         </div>
       `;
@@ -4853,7 +4961,7 @@
     const conteudo = document.getElementById('conteudo-certificado-sistema').innerHTML;
     const win = window.open('', '_blank', 'width=850,height=650');
     if (!win) { mostrarToast('Permita pop-ups para imprimir o certificado isolado.', 'erro'); return; }
-    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Certificado de Conformidade — ESCRIBA v15.4.3</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;background:#fff;color:#0f172a;}.certificado-custodia-box{border:2px solid #0f172a;outline:1px solid #c59b27;outline-offset:-5px;border-radius:6px;padding:18px;background:#fffdf7;}.certificado-custodia-titulo{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid #c59b27;padding-bottom:8px;margin-bottom:12px;}.certificado-custodia-texto{font-size:12px;line-height:1.55;text-align:justify;margin:0 0 10px 0;}.cpp10-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}.cpp10-step{font-size:10px;padding:5px;border-radius:4px;border:1px solid #16a34a;background:#dcfce7;color:#14532d;text-align:center;font-weight:600;}.certificado-custodia-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px;}</style></head><body><div class="certificado-custodia-box">${conteudo}</div></body></html>`);
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Certificado de Conformidade — ESCRIBA v15.4.5</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;background:#fff;color:#0f172a;}.certificado-custodia-box{border:2px solid #0f172a;outline:1px solid #c59b27;outline-offset:-5px;border-radius:6px;padding:18px;background:#fffdf7;}.certificado-custodia-titulo{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid #c59b27;padding-bottom:8px;margin-bottom:12px;}.certificado-custodia-texto{font-size:12px;line-height:1.55;text-align:justify;margin:0 0 10px 0;}.cpp10-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}.cpp10-step{font-size:10px;padding:5px;border-radius:4px;border:1px solid #16a34a;background:#dcfce7;color:#14532d;text-align:center;font-weight:600;}.certificado-custodia-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px;}</style></head><body><div class="certificado-custodia-box">${conteudo}</div></body></html>`);
     win.document.close();
     win.focus();
     setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
@@ -4912,7 +5020,7 @@
     const anexos = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vestigioAtivoId);
     const manifesto = {
       sistema: 'ESCRIBA - Controle de Custódia Digital (FAV) - PCRS',
-      versao: '15.4.3',
+      versao: '15.4.5',
       legislacao: 'Lei nº 13.964/2019 (CPP, arts. 158-A a 158-F)',
       gerado_em_utc: new Date().toISOString(),
       vestigio: v,
