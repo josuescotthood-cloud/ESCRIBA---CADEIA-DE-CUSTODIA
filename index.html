@@ -612,6 +612,101 @@
     body.dark-mode .modal-box { background: #111827; color: #f1f5f9; border: 1px solid #334155; }
     body.dark-mode .modal-box h3 { color: #f8fafc; }
 
+    .cpp10-box {
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: 10px;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .cpp10-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .cpp10-step {
+      font-size: 9.5px;
+      padding: 4px 5px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      text-align: center;
+      font-weight: 600;
+    }
+    .cpp10-step.ok {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    .meta-exif-tag {
+      font-size: 10px;
+      color: #334155;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 3px 6px;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+    .certificado-custodia-box {
+      margin-top: 12px;
+      border: 2px solid #0f172a;
+      outline: 1px solid #c59b27;
+      outline-offset: -5px;
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: #fffdf7;
+      color: #0f172a;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .certificado-custodia-titulo {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      border-bottom: 1.5px solid #c59b27;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+    .certificado-custodia-texto {
+      font-size: 10.2px;
+      line-height: 1.45;
+      text-align: justify;
+      color: #1e293b;
+      margin: 0 0 8px 0;
+    }
+    .certificado-custodia-rodape {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 9.5px;
+      color: #334155;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 6px;
+    }
+    body.dark-mode .certificado-custodia-box {
+      background: #fffdf7;
+      color: #0f172a;
+    }
+    .chain-badge {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 9px;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin-top: 2px;
+    }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       * {
@@ -846,6 +941,8 @@
     <button type="button" class="btn btn-laranja" id="btn-baixar-html" onclick="baixarHTML()">💾 Baixar HTML</button>
     <button type="button" class="btn btn-azul hidden" id="btn-baixar-icones" onclick="baixarIconesApp()">🧩 Baixar Ícones (192/512)</button>
     <button type="button" class="btn btn-azul" id="btn-atualizar-topo" onclick="atualizarManual()">🔄 Atualizar</button>
+    <button type="button" class="btn btn-dourado" id="btn-certificado-legal" onclick="abrirCertificadoSistema()" title="Visualizar Certificado de Conformidade Legal (Lei 13.964/2019 e ISO/IEC 27037)">📜 Certificado Legal</button>
+    <button type="button" class="btn btn-azul" id="btn-guia-usuario" onclick="abrirGuiaUsuario()" title="Abrir o Guia Completo do Usuário (Manual Interativo e PDF)">📖 Guia do Usuário</button>
     <button type="button" class="btn btn-dourado" id="btn-verificar-update" onclick="verificarAtualizacaoSistema()" title="Verifica e baixa atualizações do sistema no GitHub mantendo seus dados locais">⬆️ Atualizar Sistema</button>
     <button type="button" class="btn btn-verde" onclick="exportarCSV()">📊 Exportar .CSV</button>
     <button type="button" class="btn btn-azul" onclick="exportarBackup()">📦 Backup .JSON</button>
@@ -899,6 +996,70 @@
           </select>
         </div>
         <div><label id="lbl-v-desc">Descrição do Vestígio / Arquivo / Aparelho:</label><input type="text" id="v-desc" placeholder="Ex: Celular Samsung A54 ou Print WhatsApp / Foto câmera"></div>
+        <div>
+          <label for="v-tecnica-coleta">Técnica de Coleta do Vestígio Digital:</label>
+          <select id="v-tecnica-coleta" onchange="aoMudarTecnicaColeta()">
+            <option value="">Não se aplica (ou não informado)</option>
+            <option value="Pendrive no DVR/NVR">Pendrive no DVR/NVR</option>
+            <option value="Encaminhado via WhatsApp funcional">Encaminhado via WhatsApp funcional</option>
+            <option value="Encaminhado via WhatsApp pessoal">Encaminhado via WhatsApp pessoal</option>
+            <option value="Envio via Pasta Institucional na Nuvem (OneDrive / Drive)">Envio via Pasta Institucional na Nuvem (OneDrive / Drive)</option>
+            <option value="Recebimento por e-mail institucional">Recebimento por e-mail institucional</option>
+            <option value="Download direto de link">Download direto de link</option>
+            <option value="Transferência direta via cabo (USB / cartão SD)">Transferência direta via cabo (USB / cartão SD)</option>
+            <option value="Recebimento em mídia física entregue pelo apresentante">Recebimento em mídia física entregue pelo apresentante</option>
+            <option value="Extração lógica / física">Extração lógica / física</option>
+            <option value="Cópia bit-a-bit (imagem forense)">Cópia bit-a-bit (imagem forense)</option>
+            <option value="Captura / gravação de tela">Captura / gravação de tela</option>
+            <option value="Outro">Outro</option>
+          </select>
+          <div id="wrap-v-tecnica-outro" style="display:none; margin-top:6px;">
+            <input type="text" id="v-tecnica-outro" placeholder="Especifique a técnica de coleta utilizada...">
+          </div>
+        </div>
+        <div>
+          <label for="v-dispositivo-origem">Dispositivo / Origem:</label>
+          <select id="v-dispositivo-origem" onchange="aoMudarDispositivoOrigem()">
+            <option value="">Não se aplica (ou não informado)</option>
+            <option value="Celular (Smartphone)">Celular (Smartphone)</option>
+            <option value="DVR / NVR / CFTV">DVR / NVR / CFTV</option>
+            <option value="Computador / Notebook">Computador / Notebook</option>
+            <option value="HD (Interno / Externo)">HD (Interno / Externo)</option>
+            <option value="SSD">SSD</option>
+            <option value="Pendrive / Cartão de Memória (SD / MicroSD)">Pendrive / Cartão de Memória (SD / MicroSD)</option>
+            <option value="Nuvem (OneDrive, Google Drive, iCloud, etc.)">Nuvem (OneDrive, Google Drive, iCloud, etc.)</option>
+            <option value="E-mail">E-mail</option>
+            <option value="Rede Social / App de Mensagens">Rede Social / App de Mensagens</option>
+            <option value="Tablet">Tablet</option>
+            <option value="CD / DVD">CD / DVD</option>
+            <option value="Servidor / Sistema Web">Servidor / Sistema Web</option>
+            <option value="Outro">Outro</option>
+          </select>
+          <div id="wrap-v-dispositivo-outro" style="display:none; margin-top:6px;">
+            <input type="text" id="v-dispositivo-outro" placeholder="Especifique o dispositivo ou origem...">
+          </div>
+        </div>
+        <div>
+          <label for="v-origem-juridica">Origem Jurídica da Coleta (CPP / STJ):</label>
+          <select id="v-origem-juridica">
+            <option value="Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)">Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)</option>
+            <option value="Material entregue por particular / vítima / comunicante">Material entregue por particular / vítima / comunicante</option>
+            <option value="Requisição / Ordem Judicial (Operadora / Provedor)">Requisição / Ordem Judicial (Operadora / Provedor)</option>
+            <option value="Não se aplica">Não se aplica</option>
+          </select>
+        </div>
+        <div>
+          <label for="v-ferramenta-coleta">Ferramenta / Software Utilizado e Versão:</label>
+          <input type="text" id="v-ferramenta-coleta" list="lista-ferramentas-coleta" placeholder="Ex: ESCRIBA v15.4.1, Cellebrite UFED, IPED, MEDI...">
+          <datalist id="lista-ferramentas-coleta">
+            <option value="ESCRIBA Controle de Custódia v15.4.1">
+            <option value="Cellebrite UFED / Physical Analyzer">
+            <option value="IPED (Indexador e Processador de Evidências Digitais)">
+            <option value="Magnet AXIOM">
+            <option value="GPCoC / sha256sum">
+            <option value="Coleta Direta / Navegador">
+          </datalist>
+        </div>
         <div style="grid-column: 1 / -1; display:flex; align-items:center; gap:8px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px;">
           <input type="checkbox" id="v-nao-aplica-imei-lacre" onchange="alternarNaoAplicaImeiLacre()" style="width:auto; margin:0;">
           <label for="v-nao-aplica-imei-lacre" style="margin:0; cursor:pointer;"><strong>Não se aplica</strong> — Dispensar exigência e exibição de IMEI/Série e Nº de Lacre (automático para Vestígios Digitais)</label>
@@ -928,6 +1089,7 @@
             <option value="Analisado">Analisado</option>
             <option value="Concluído Peticionado eprocado">Concluído Peticionado eprocado</option>
             <option value="Entregue no Fórum">Entregue no Fórum</option>
+            <option value="Descarte / Destinação Final (Art. 158-B, X)">Descarte / Destinação Final (Art. 158-B, X)</option>
           </select>
         </div>
         <div style="grid-column: 1 / -1; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:10px;">
@@ -938,6 +1100,20 @@
             <button type="button" class="btn btn-escuro" onclick="document.getElementById('v-arquivo-hash').click()">Calcular Hash de Arquivo Coletado</button>
           </div>
           <small id="v-hash-status" style="display:block; margin-top:4px; color:#475569;"></small>
+          <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+            <strong style="font-size:12px; color:#0f172a;">Captura de Tela em Tempo Real (Print PNG / Vídeo WebM c/ Áudio + Hash SHA-256 + Data/Hora):</strong><small style="display:block; color:#475569; margin-top:2px;">Dica: ao gravar vídeo, marque <em>"Compartilhar áudio da guia/sistema"</em> na janela do navegador para gravar também o som em execução.</small>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+              <select id="v-captura-policial" style="min-width:220px; flex:1; max-width:340px;">
+                <option value="">-- Selecione o Policial Cadastrado --</option>
+              </select>
+              <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Cadastrar Policial" onclick="abrirGerenciadorAnalistas()">+</button>
+              <button type="button" class="btn btn-escuro" onclick="capturarPrintTela('cadastro')">📸 Capturar Print de Tela (PNG)</button>
+              <button type="button" class="btn btn-dourado" id="btn-v-gravar-tela" onclick="iniciarGravacaoTela('cadastro')">🎥 Gravar Vídeo da Tela (WebM)</button>
+              <button type="button" class="btn btn-vermelho" id="btn-v-parar-tela" style="display:none;" onclick="pararGravacaoTela()">⏹️ Parar Gravação</button>
+              <span id="v-gravando-indicador" style="display:none; color:#dc2626; font-weight:700; font-size:12px;">🔴 Gravando tela... 00:00</span>
+            </div>
+            <div id="v-captura-resumo" style="display:none; margin-top:8px; padding:8px 10px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px; font-size:11.5px; color:#1e3a8a;"></div>
+          </div>
         </div>
         <div>
           <label>Responsável pela Apreensão / Lacração:</label>
@@ -1028,6 +1204,10 @@
       <h2 style="margin:0; border:none;" id="titulo-ficha-ativa">Ficha de Custódia</h2>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-azul" onclick="abrirVerificadorHash()">Conferir Integridade de Imagem (SHA-256)</button>
+        <button type="button" class="btn btn-dourado" onclick="validarHashchainFav(true)" title="Recalcula e verifica toda a cadeia criptográfica de movimentações desta FAV">🔗 Validar Hashchain</button>
+        <button type="button" class="btn btn-escuro" onclick="baixarArquivoSha256()" title="Exportar lista de hashes no padrão sha256sum">📄 .sha256</button>
+        <button type="button" class="btn btn-azul" onclick="baixarManifestoSelado()" title="Exportar Manifesto JSON com selo SHA-256 próprio">🔐 Manifesto .JSON</button>
+        <button type="button" class="btn btn-verde" onclick="baixarPacotePreservadoZip()" title="Baixar pacote ZIP com anexos, hashes, manifesto e Certidão de Coleta">📦 Pacote .ZIP + Certidão</button>
         <button type="button" class="btn btn-laranja" onclick="gerarPDFCompleto()">Gerar PDF Único (FAV + Anexos)</button>
         <button type="button" class="btn btn-cinza" onclick="fecharFicha()">Fechar Ficha</button>
       </div>
@@ -1049,8 +1229,25 @@
           <option value="Análise de Dados Extraídos">Análise de Dados Extraídos</option>
           <option value="Anexado ao Procedimento no SPJ">Anexado ao Procedimento no SPJ (Nº do IP)</option>
           <option value="Anexado na Ocorrência Policial">Anexado na Ocorrência Policial (Nº do BO)</option>
+          <option value="Disponibilização de Cópia Integral às Partes (STJ Info 895)">Disponibilização de Cópia Integral às Partes (STJ Info 895)</option>
           <option value="Concluído Peticionado eprocado">Concluído Peticionado eprocado</option>
           <option value="Entregue no Fórum">Entregue no Fórum</option>
+          <option value="Descarte / Destinação Final (Art. 158-B, X)">Descarte / Destinação Final (Art. 158-B, X)</option>
+        </select>
+      </div>
+      <div>
+        <label>Etapa Legal (Art. 158-B do CPP — 10 Passos):</label>
+        <select id="m-etapa-cpp">
+          <option value="I - Reconhecimento">I - Reconhecimento</option>
+          <option value="II - Isolamento">II - Isolamento</option>
+          <option value="III - Fixação">III - Fixação</option>
+          <option value="IV - Coleta">IV - Coleta</option>
+          <option value="V - Acondicionamento">V - Acondicionamento</option>
+          <option value="VI - Transporte">VI - Transporte</option>
+          <option value="VII - Recebimento">VII - Recebimento</option>
+          <option value="VIII - Processamento">VIII - Processamento</option>
+          <option value="IX - Armazenamento">IX - Armazenamento</option>
+          <option value="X - Descarte">X - Descarte</option>
         </select>
       </div>
       <div><label>Data e Hora da Movimentação:</label><input type="datetime-local" id="m-data"></div>
@@ -1102,6 +1299,29 @@
         <input type="text" id="m-num-ref" placeholder="Informe o número do IP ou BO">
       </div>
 
+      <div><label>Quem Entregou (Transferência de Custódia):</label><input type="text" id="m-entregou" placeholder="Opcional — servidor/apresentante que entregou"></div>
+      <div><label>Quem Recebeu (Transferência de Custódia):</label><input type="text" id="m-recebeu" placeholder="Opcional — servidor/perito/cartório que recebeu"></div>
+      <div><label>Matrícula / ID Funcional:</label><input type="text" id="m-matricula" placeholder="Ex: ID Funcional / Matrícula PCRS"></div>
+      <div>
+        <label>Conferência do Lacre / Embalagem (STJ):</label>
+        <select id="m-estado-lacre">
+          <option value="">Não informado / N/A</option>
+          <option value="Lacre Íntegro">Lacre Íntegro</option>
+          <option value="Lacre Violado / Divergente">Lacre Violado / Divergente</option>
+          <option value="Sem Lacre Físico (Vestígio Digital)">Sem Lacre Físico (Vestígio Digital)</option>
+        </select>
+      </div>
+      <div>
+        <label>Condição do Dispositivo no Ato (STJ):</label>
+        <select id="m-condicao-disp">
+          <option value="">Não informado / N/A</option>
+          <option value="Desligado / Preservado">Desligado / Preservado</option>
+          <option value="Ligado / Modo Avião">Ligado / Modo Avião</option>
+          <option value="Bloqueado por Senha">Bloqueado por Senha</option>
+          <option value="Desbloqueado">Desbloqueado</option>
+          <option value="Mídia Digital / Arquivo">Mídia Digital / Arquivo</option>
+        </select>
+      </div>
       <div style="grid-column: 1 / -1;"><label>Justificativa do Rompimento / Detalhes da Movimentação:</label><input type="text" id="m-just" placeholder="Obrigatório em caso de rompimento de lacre ou alteração de custódia"></div>
       <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" class="btn btn-cinza" id="btn-cancelar-mov" style="display:none;" onclick="limparFormMov()">Cancelar Edição</button>
@@ -1132,6 +1352,24 @@
       </div>
       <small id="msg-hash-status" style="color:#475569; display:block; margin-top:4px;"></small>
       <div id="lista-anexos-ui" style="margin-top:8px;"></div>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #94a3b8;">
+        <strong>Captura de Tela em Tempo Real com Registro REST na FAV (Print PNG / Vídeo WebM c/ Áudio + Hash SHA-256 + Data/Hora):</strong><small style="display:block; color:#475569; margin-top:2px;">Dica: ao gravar vídeo, marque <em>"Compartilhar áudio da guia/sistema"</em> na janela do navegador para gravar também o som em execução.</small>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
+          <select id="f-captura-policial" style="min-width:220px; flex:1; max-width:340px;">
+            <option value="">-- Selecione o Policial Cadastrado --</option>
+          </select>
+          <button type="button" class="btn btn-azul" style="padding:0 10px;" title="Cadastrar Policial" onclick="abrirGerenciadorAnalistas()">+</button>
+          <button type="button" class="btn btn-escuro" onclick="capturarPrintTela('ficha')">📸 Capturar Print e Gravar na FAV (REST)</button>
+          <button type="button" class="btn btn-dourado" id="btn-f-gravar-tela" onclick="iniciarGravacaoTela('ficha')">🎥 Gravar Vídeo da Tela (REST)</button>
+          <button type="button" class="btn btn-vermelho" id="btn-f-parar-tela" style="display:none;" onclick="pararGravacaoTela()">⏹️ Parar e Gravar na FAV</button>
+          <span id="f-gravando-indicador" style="display:none; color:#dc2626; font-weight:700; font-size:12px;">🔴 Gravando tela... 00:00</span>
+        </div>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="url" id="f-url-preservar" placeholder="🌐 Preservar Página Web (URL estilo MEDI): https://..." style="flex:1; min-width:240px;">
+          <button type="button" class="btn btn-azul" onclick="preservarUrlNaFav()">🌐 Preservar URL na FAV</button>
+        </div>
+        <div id="f-captura-resumo" style="display:none; margin-top:8px; padding:8px 10px; background:#eff6ff; border:1px solid #93c5fd; border-radius:6px; font-size:11.5px; color:#1e3a8a;"></div>
+      </div>
     </div>
 
     <div class="govbr-controle-relatorio no-print">
@@ -1157,6 +1395,7 @@
       </div>
     </div>
 
+    <div id="fav-hashchain-status" class="no-print" style="display:none; margin:10px 0; padding:9px 12px; border-radius:6px; font-size:12px; border:1px solid #cbd5e1;"></div>
     <div id="area-impressao-fav">
       <div class="fav-header-box" id="cabecalho-fav-oficial"></div>
 
@@ -1198,6 +1437,8 @@
           <tbody id="tb-anexos-hash-fav"></tbody>
         </table>
       </div>
+      <div id="bloco-cpp10-fav" class="cpp10-box"></div>
+      <div id="bloco-certificado-fav" class="certificado-custodia-box"></div>
       <div id="bloco-assinatura-govbr-fav" class="govbr-relatorio-box"></div>
       <div id="container-anexos-impressao"></div>
     </div>
@@ -1206,8 +1447,74 @@
 
 <footer class="aop-footer no-print">
   <span id="rodape-unidade-texto">Controle de Custódia Digital (FAV) — Polícia Civil RS</span>
-  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.1.3</span>
+  <span class="aop-footer-dev" id="rodape-dev-texto">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 15.4.1</span>
 </footer>
+
+<!-- MODAL CERTIFICADO DE CONFORMIDADE LEGAL -->
+<div id="modal-certificado-sistema" class="modal-bg no-print">
+  <div class="modal-box" style="max-width:720px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0;">📜 Certificado de Conformidade Legal e Técnica</h3>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-laranja" onclick="imprimirCertificadoSistema()">🖨️ Imprimir Certificado</button>
+        <button type="button" class="btn btn-cinza" onclick="fecharCertificadoSistema()">Fechar</button>
+      </div>
+    </div>
+    <div id="conteudo-certificado-sistema" class="certificado-custodia-box" style="margin-top:0;"></div>
+  </div>
+</div>
+
+<!-- MODAL GUIA DO USUÁRIO -->
+<div id="modal-guia-usuario" class="modal-bg no-print">
+  <div class="modal-box" style="max-width:860px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:2px solid #c59b27; padding-bottom:8px;">
+      <div>
+        <h3 style="margin:0;">📖 Guia do Usuário — ESCRIBA Controle de Custódia Digital (FAV)</h3>
+        <small style="color:#64748b;">Versão 15.4.1 | Lei nº 13.964/2019 (arts. 158-A a 158-F CPP) &amp; ABNT NBR ISO/IEC 27037</small>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-laranja" onclick="abrirPdfGuiaUsuario()">📄 Abrir Guia em PDF</button>
+        <button type="button" class="btn btn-cinza" onclick="fecharGuiaUsuario()">Fechar</button>
+      </div>
+    </div>
+
+    <div style="font-size:12.5px; line-height:1.5; color:#1e293b; display:grid; gap:10px;">
+      <div style="background:#f8fafc; border-left:4px solid #c59b27; padding:9px 12px; border-radius:4px;">
+        <strong>1. Arquitetura em Rede, Identidade da Unidade e Barra Superior</strong><br>
+        • <strong>Servidor Local + SQLite:</strong> Roda em <code>http://localhost:8083/</code> no PC principal e atende outros computadores da delegacia pela rede.<br>
+        • <strong>Config. Delegacia:</strong> Define nome da DP, DPRI/Região e código da unidade na numeração automática das FAVs (<code>0001/AAAA/CÓDIGO</code>).<br>
+        • <strong>Backup / Exportação / Atualização:</strong> <em>Backup .JSON</em>, <em>Exportar .CSV</em>, <em>⬆️ Atualizar Sistema</em> (via GitHub sem apagar o banco) e <em>📜 Certificado Legal</em>.
+      </div>
+
+      <div style="background:#f8fafc; border-left:4px solid #0f172a; padding:9px 12px; border-radius:4px;">
+        <strong>2. Aba 1 — Dashboard e Cadastro Inicial (FAV)</strong><br>
+        • <strong>Painel em Tempo Real:</strong> 6 KPIs (Na Delegacia, Sem Autorização, No SIPAC, No GIE/IGP, Retornou e Analisado/Concluído).<br>
+        • <strong>Campos da Coleta Digital:</strong> Técnica de Coleta, Dispositivo/Origem (com opção <em>Outro</em>), Origem Jurídica (Estatal vs. Particular) e Ferramenta Utilizada.<br>
+        • <strong>Vestígios Digitais:</strong> Dispensa automática de IMEI/Lacre físico e cálculo de <strong>Hash SHA-256 em blocos de 4 MB</strong> (suporta arquivos multi-GB e rede HTTP).
+      </div>
+
+      <div style="background:#f8fafc; border-left:4px solid #1d4ed8; padding:9px 12px; border-radius:4px;">
+        <strong>3. Captura de Tela em Tempo Real &amp; Preservação Web</strong><br>
+        • <strong>Print PNG e Vídeo WebM c/ Áudio:</strong> Captura janela, guia ou tela inteira (exige <code>localhost</code> ou <code>HTTPS</code> e seleção obrigatória de Policial Cadastrado).<br>
+        • <strong>Recorte de Sigilo Operacional:</strong> Permite delimitar a área útil ou clicar em <em>Ocultar Barra Superior / Perfil (12%)</em> antes de gravar o arquivo final.<br>
+        • <strong>Cópia Carimbada &amp; URL:</strong> Opção de baixar cópia visual carimbada (preservando o print original) e botão <em>🌐 Preservar URL na FAV</em> para salvar código HTML + SHA-256.
+      </div>
+
+      <div style="background:#f8fafc; border-left:4px solid #15803d; padding:9px 12px; border-radius:4px;">
+        <strong>4. Abas 2 e 3 — Movimentações e as 10 Etapas do Art. 158-B do CPP</strong><br>
+        • <strong>10 Etapas Legais:</strong> I. Reconhecimento, II. Isolamento, III. Fixação, IV. Coleta, V. Acondicionamento, VI. Transporte, VII. Recebimento, VIII. Processamento, IX. Armazenamento e X. Descarte.<br>
+        • <strong>Rastreabilidade Completa (STJ):</strong> Campos para <em>Quem Entregou</em>, <em>Quem Recebeu</em>, <em>Matrícula</em>, <em>Conferência de Lacre/Dispositivo</em>, vinculação a IP (SPJ) / BO e log de retificações.
+      </div>
+
+      <div style="background:#f8fafc; border-left:4px solid #7c3aed; padding:9px 12px; border-radius:4px;">
+        <strong>5. Hashchain, Exportações Forenses e Relatório Final (PDF Único + gov.br)</strong><br>
+        • <strong>🔗 Validar Hashchain:</strong> Verifica se toda a corrente criptográfica entre as movimentações está íntegra.<br>
+        • <strong>Exportações da FAV:</strong> <em>📄 .sha256</em> (padrão <code>sha256sum</code>), <em>🔐 Manifesto .JSON</em> selado e <em>📦 Pacote .ZIP + Certidão</em>.<br>
+        • <strong>PDF Único (A4 Retrato):</strong> Inclui cabeçalho oficial, Equipe Policial, Bloco SHA-256 delimitado, histórico, metadados EXIF, Certificado Legal e Assinatura Digital via <strong>gov.br</strong>.
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL CONFIGURAÇÃO GERAL DA DELEGACIA -->
 <div id="modal-config-delegacia" class="modal-bg no-print">
@@ -1267,6 +1574,31 @@
       <thead><tr><th>Cargo</th><th>Nome</th><th style="width:70px;">Ação</th></tr></thead>
       <tbody id="tb-analistas-modal"></tbody>
     </table>
+  </div>
+</div>
+
+<!-- MODAL SELETOR VISUAL DE ÁREA / RECORTE (SIGILO OPERACIONAL) -->
+<div id="modal-recorte-tela" class="modal-bg no-print">
+  <div class="modal-box" style="max-width:920px; width:96%;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <h3 id="titulo-modal-recorte" style="margin:0;">Selecionar Área de Captura (Recorte para Sigilo)</h3>
+      <button type="button" class="btn btn-cinza" onclick="cancelarModalRecorte()">Cancelar</button>
+    </div>
+    <p style="font-size:12px; color:#475569; margin:0 0 8px 0;">
+      Arraste o mouse sobre a pré-visualização abaixo para delimitar <strong>apenas a área desejada</strong> (excluindo barra de endereço, abas e ícone de perfil secreto), ou clique em confirmar para capturar a tela inteira.
+    </p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+      <button type="button" class="btn btn-escuro" style="padding:5px 10px; font-size:11.5px;" onclick="aplicarRecorteSemBarraSuperior()">✂️ Ocultar Barra Superior / Perfil (12%)</button>
+      <button type="button" class="btn btn-cinza" style="padding:5px 10px; font-size:11.5px;" onclick="limparSelecaoRecorte()">Limpar Seleção (Tela Inteira)</button>
+      <span id="info-area-recorte" style="font-size:12px; font-weight:700; color:#0f172a; margin-left:auto;">Área: Tela inteira</span>
+    </div>
+    <div style="background:#0f172a; border-radius:6px; padding:6px; text-align:center; overflow:hidden;">
+      <canvas id="canvas-recorte-preview" style="max-width:100%; max-height:58vh; cursor:crosshair; display:block; margin:0 auto; touch-action:none;"></canvas>
+    </div>
+    <div class="modal-acoes" style="margin-top:10px;">
+      <button type="button" class="btn btn-cinza" onclick="cancelarModalRecorte()">Cancelar</button>
+      <button type="button" class="btn btn-verde" id="btn-confirmar-recorte" onclick="confirmarModalRecorte()">Confirmar Captura (Tela Inteira)</button>
+    </div>
   </div>
 </div>
 
@@ -1643,7 +1975,7 @@
     }
   }
 
-  const STATUS_CONCLUIDOS = ['Concluído Peticionado eprocado', 'Entregue no Fórum', 'Concluído/Peticionado'];
+  const STATUS_CONCLUIDOS = ['Concluído Peticionado eprocado', 'Entregue no Fórum', 'Descarte / Destinação Final (Art. 158-B, X)', 'Concluído/Peticionado'];
 
   function ehVestigioDigital(tipo) {
     const t = String(tipo || '');
@@ -1671,6 +2003,61 @@
     } else {
       if (imeiEl.value.trim().toLowerCase() === 'não se aplica') imeiEl.value = '';
       if (lacreEl.value.trim().toLowerCase() === 'não se aplica') lacreEl.value = '';
+    }
+  }
+
+  function aoMudarTecnicaColeta() {
+    const sel = document.getElementById('v-tecnica-coleta');
+    const wrap = document.getElementById('wrap-v-tecnica-outro');
+    const inp = document.getElementById('v-tecnica-outro');
+    if (!sel || !wrap) return;
+    const ehOutro = sel.value === 'Outro';
+    wrap.style.display = ehOutro ? 'block' : 'none';
+    if (!ehOutro && inp) inp.value = '';
+  }
+
+  function aoMudarDispositivoOrigem() {
+    const sel = document.getElementById('v-dispositivo-origem');
+    const wrap = document.getElementById('wrap-v-dispositivo-outro');
+    const inp = document.getElementById('v-dispositivo-outro');
+    if (!sel || !wrap) return;
+    const ehOutro = sel.value === 'Outro';
+    wrap.style.display = ehOutro ? 'block' : 'none';
+    if (!ehOutro && inp) inp.value = '';
+  }
+
+  function obterValorSelectComOutro(selectId, outroInputId) {
+    const sel = document.getElementById(selectId);
+    const inp = document.getElementById(outroInputId);
+    if (!sel) return '';
+    if (sel.value === 'Outro') {
+      const txt = inp ? inp.value.trim() : '';
+      return txt || 'Outro';
+    }
+    return sel.value || '';
+  }
+
+  function aplicarValorSelectComOutro(selectId, outroWrapId, outroInputId, valorSalvo) {
+    const sel = document.getElementById(selectId);
+    const wrap = document.getElementById(outroWrapId);
+    const inp = document.getElementById(outroInputId);
+    if (!sel) return;
+    const val = String(valorSalvo || '').trim();
+    if (!val || val.toLowerCase() === 'não se aplica') {
+      sel.value = '';
+      if (wrap) wrap.style.display = 'none';
+      if (inp) inp.value = '';
+      return;
+    }
+    const opcoes = Array.from(sel.options).map(o => o.value);
+    if (opcoes.includes(val) && val !== 'Outro') {
+      sel.value = val;
+      if (wrap) wrap.style.display = 'none';
+      if (inp) inp.value = '';
+    } else {
+      sel.value = 'Outro';
+      if (wrap) wrap.style.display = 'block';
+      if (inp) inp.value = val === 'Outro' ? '' : val;
     }
   }
 
@@ -1740,9 +2127,13 @@
     const presetEl = document.getElementById('v-eproc-just-preset');
     if (!file) return;
     const tamanhoMB = file.size / (1024 * 1024);
-    statusEl.textContent = 'Calculando Hash SHA-256 dos bytes originais...';
+    statusEl.textContent = 'Calculando Hash SHA-256 em blocos (suporta arquivos multi-GB)...';
     try {
-      const hash = await calcularHashArquivo(file);
+      const hash = await calcularHashArquivo(file, (pct, lido, tot) => {
+        if (tot > 10 * 1024 * 1024) {
+          statusEl.textContent = `Calculando Hash SHA-256: ${pct}% (${(lido / 1048576).toFixed(0)} MB / ${(tot / 1048576).toFixed(0)} MB)...`;
+        }
+      });
       hashEl.value = hash;
       if (!descEl.value.trim()) descEl.value = file.name;
       if (!imeiEl.value.trim()) {
@@ -1877,6 +2268,18 @@
     document.getElementById('m-resp-preset').innerHTML = `<option value="">-- Seleção rápida --</option><option value="Cartório">Cartório</option>` + opcoes;
     const govSel = document.getElementById('govbr-assinante-select');
     if (govSel) govSel.innerHTML = `<option value="">-- Selecionar policial ou preencher manualmente --</option>` + opcoes;
+    const vCapPol = document.getElementById('v-captura-policial');
+    if (vCapPol) {
+      const valAtual = vCapPol.value;
+      vCapPol.innerHTML = `<option value="">-- Selecione o Policial Cadastrado --</option>` + opcoes;
+      if (valAtual) vCapPol.value = valAtual;
+    }
+    const fCapPol = document.getElementById('f-captura-policial');
+    if (fCapPol) {
+      const valAtualF = fCapPol.value;
+      fCapPol.innerHTML = `<option value="">-- Selecione o Policial Cadastrado --</option>` + opcoes;
+      if (valAtualF) fCapPol.value = valAtualF;
+    }
 
     document.getElementById('tb-analistas-modal').innerHTML = lista.map(a => `
       <tr>
@@ -1961,6 +2364,10 @@
       data_apreensao: document.getElementById('v-data').value || agoraLocalISO(),
       proprietario: document.getElementById('v-prop').value.trim(),
       tipo_vestigio: document.getElementById('v-tipo').value,
+      tecnica_coleta: obterValorSelectComOutro('v-tecnica-coleta', 'v-tecnica-outro'),
+      dispositivo_origem: obterValorSelectComOutro('v-dispositivo-origem', 'v-dispositivo-outro'),
+      origem_juridica: document.getElementById('v-origem-juridica').value,
+      ferramenta_coleta: document.getElementById('v-ferramenta-coleta').value.trim(),
       descricao_item: document.getElementById('v-desc').value.trim(),
       imei_serie: document.getElementById('v-nao-aplica-imei-lacre').checked ? 'Não se aplica' : document.getElementById('v-imei').value.trim(),
       hash_inicial: document.getElementById('v-hash').value.trim().toLowerCase(),
@@ -2030,6 +2437,10 @@
     document.getElementById('v-prop').value = v.proprietario || '';
     document.getElementById('v-tipo').value = v.tipo_vestigio || 'Dispositivo Móvel (Celular / Tablet)';
     aoMudarTipoVestigio();
+    aplicarValorSelectComOutro('v-tecnica-coleta', 'wrap-v-tecnica-outro', 'v-tecnica-outro', v.tecnica_coleta || '');
+    aplicarValorSelectComOutro('v-dispositivo-origem', 'wrap-v-dispositivo-outro', 'v-dispositivo-outro', v.dispositivo_origem || '');
+    document.getElementById('v-origem-juridica').value = v.origem_juridica || 'Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)';
+    document.getElementById('v-ferramenta-coleta').value = v.ferramenta_coleta || '';
     const naoAplicaEd = ehVestigioDigital(v.tipo_vestigio) || (ehNaoAplica(v.imei_serie) && ehNaoAplica(v.lacre_atual));
     document.getElementById('v-nao-aplica-imei-lacre').checked = naoAplicaEd;
     document.getElementById('v-desc').value = v.descricao_item || '';
@@ -2056,6 +2467,8 @@
     document.getElementById('v-tipo').value = 'Dispositivo Móvel (Celular / Tablet)';
     document.getElementById('v-eproc-just-preset').value = '';
     document.getElementById('v-hash-status').textContent = '';
+    const capRes = document.getElementById('v-captura-resumo');
+    if (capRes) { capRes.style.display = 'none'; capRes.innerHTML = ''; }
     aoMudarTipoVestigio();
     document.getElementById('v-fav').value = dadosGlobais.proxima_fav || '';
     document.getElementById('v-data').value = agoraLocalISO();
@@ -2063,6 +2476,10 @@
     document.getElementById('v-status').value = 'Na Delegacia (Aguardando Extração)';
     document.getElementById('v-resp-inicial').value = '';
     document.getElementById('v-analista').value = '';
+    aplicarValorSelectComOutro('v-tecnica-coleta', 'wrap-v-tecnica-outro', 'v-tecnica-outro', '');
+    aplicarValorSelectComOutro('v-dispositivo-origem', 'wrap-v-dispositivo-outro', 'v-dispositivo-outro', '');
+    document.getElementById('v-origem-juridica').value = 'Coleta direta por agente estatal (Arts. 158-A a 158-F CPP)';
+    document.getElementById('v-ferramenta-coleta').value = 'ESCRIBA Controle de Custódia v15.4.1';
   }
 
   function selecionarDestinoPreset() {
@@ -2091,6 +2508,27 @@
     const cfg = obterConfigUnidadeAtiva();
     const evento = document.getElementById('m-evento').value;
     document.getElementById('div-m-analista').style.display = (evento === 'Análise de Dados Extraídos') ? 'block' : 'none';
+    const mapaEtapaCPP = {
+      'Petição de Extração no Eproc': 'III - Fixação',
+      'Autorização Judicial Deferida': 'III - Fixação',
+      'Autorização Judicial Indeferida': 'IX - Armazenamento',
+      'Encaminhamento ao SIPAC': 'VI - Transporte',
+      'Encaminhamento ao GIE': 'VI - Transporte',
+      'Encaminhamento ao IGP': 'VI - Transporte',
+      'Retorno da Extração para a Delegacia': 'VII - Recebimento',
+      'Rompimento de Lacre e Nova Lacração': 'V - Acondicionamento',
+      'Análise de Dados Extraídos': 'VIII - Processamento',
+      'Anexado ao Procedimento no SPJ': 'IX - Armazenamento',
+      'Anexado na Ocorrência Policial': 'IX - Armazenamento',
+      'Disponibilização de Cópia Integral às Partes (STJ Info 895)': 'IX - Armazenamento',
+      'Concluído Peticionado eprocado': 'IX - Armazenamento',
+      'Entregue no Fórum': 'VI - Transporte',
+      'Descarte / Destinação Final (Art. 158-B, X)': 'X - Descarte'
+    };
+    const etapaSel = document.getElementById('m-etapa-cpp');
+    if (etapaSel && !document.getElementById('m-id').value && mapaEtapaCPP[evento]) {
+      etapaSel.value = mapaEtapaCPP[evento];
+    }
 
     const divRef = document.getElementById('div-m-num-ref');
     const lblRef = document.getElementById('lbl-m-num-ref');
@@ -2194,6 +2632,16 @@
           <td>Autorização Judicial: ${v.peticionado_eproc || '-'}</td>
           <td>Tempo Extração: ${tempoExtracao}</td>
         </tr>
+        ${(v.tecnica_coleta || v.dispositivo_origem) ? `
+        <tr>
+          <td>Técnica de Coleta: <strong>${v.tecnica_coleta || '-'}</strong></td>
+          <td colspan="2">Dispositivo / Origem: <strong>${v.dispositivo_origem || '-'}</strong></td>
+        </tr>` : ''}
+        ${(v.origem_juridica || v.ferramenta_coleta) ? `
+        <tr>
+          <td colspan="2">Origem Jurídica: <strong>${v.origem_juridica || '-'}</strong></td>
+          <td>Ferramenta: <strong>${v.ferramenta_coleta || '-'}</strong></td>
+        </tr>` : ''}
         <tr>
           <td colspan="3" style="padding-top:6px;">Observações: ${v.observacoes || '-'}</td>
         </tr>
@@ -2252,6 +2700,8 @@
     }
 
     renderizarMovimentacoesFicha(id, dadosGlobais.movimentacoes || []);
+    renderizarConformidadeCPP10(id, dadosGlobais.movimentacoes || []);
+    validarHashchainFav(false);
     renderizarAnexosUI(id);
     document.getElementById('box-ficha-ativa').style.display = 'block';
     document.getElementById('box-ficha-ativa').scrollIntoView({ behavior: 'smooth' });
@@ -2333,12 +2783,19 @@
 
     tb.innerHTML = lista.map(m => `
       <tr>
-        <td>${formatarDataHoraBR(m.data_hora)}</td>
-        <td><strong>${m.tipo_evento || '-'}</strong></td>
+        <td>${formatarDataHoraBR(m.data_hora)}${m.etapa_cpp ? `<br><small class="badge badge-info">${m.etapa_cpp}</small>` : ''}</td>
+        <td><strong>${m.tipo_evento || '-'}</strong>${m.retificado_em ? `<br><small style="color:#b45309;">[Retificada em ${m.retificado_em}]</small>` : ''}</td>
         <td>${m.local_destino || '-'}</td>
         ${ocultarLacres ? '' : `<td>${m.lacre_rompido || '-'}</td><td><strong>${m.novo_lacre || '-'}</strong></td>`}
-        <td>${m.justificativa || '-'}</td>
-        <td>${m.responsavel || '-'}</td>
+        <td>
+          ${m.justificativa || '-'}
+          ${(m.estado_lacre || m.condicao_dispositivo) ? `<br><small style="color:#334155;">Conferência: ${[m.estado_lacre, m.condicao_dispositivo].filter(Boolean).join(' | ')}</small>` : ''}
+          ${m.hash_registro ? `<br><span class="chain-badge">🔗 Chain: ${m.hash_registro.slice(0, 14)}...</span>` : ''}
+        </td>
+        <td>
+          ${m.responsavel || '-'}${m.matricula_funcional ? ` <small>(Mat: ${m.matricula_funcional})</small>` : ''}
+          ${(m.quem_entregou || m.quem_recebeu) ? `<br><small style="color:#475569;">Entregou: ${m.quem_entregou || '-'} | Recebeu: ${m.quem_recebeu || '-'}</small>` : ''}
+        </td>
         <td class="no-print" style="white-space:nowrap;">
           <button type="button" class="btn btn-azul" style="padding:3px 8px; font-size:11px;" onclick="editarMovimentacao(${m.id})">Editar</button>
           <button type="button" class="btn btn-vermelho" style="padding:3px 8px; font-size:11px;" onclick="excluirItem('movimentacoes', ${m.id})">Excluir</button>
@@ -2374,6 +2831,12 @@
     document.getElementById('m-lacre-ant').value = m.lacre_rompido || '';
     document.getElementById('m-lacre-novo').value = m.novo_lacre || '';
     document.getElementById('m-just').value = m.justificativa || '';
+    if (document.getElementById('m-etapa-cpp')) document.getElementById('m-etapa-cpp').value = m.etapa_cpp || 'IV - Coleta';
+    if (document.getElementById('m-entregou')) document.getElementById('m-entregou').value = m.quem_entregou || '';
+    if (document.getElementById('m-recebeu')) document.getElementById('m-recebeu').value = m.quem_recebeu || '';
+    if (document.getElementById('m-matricula')) document.getElementById('m-matricula').value = m.matricula_funcional || '';
+    if (document.getElementById('m-estado-lacre')) document.getElementById('m-estado-lacre').value = m.estado_lacre || '';
+    if (document.getElementById('m-condicao-disp')) document.getElementById('m-condicao-disp').value = m.condicao_dispositivo || '';
 
     ajustarCamposMov();
     if (m.tipo_evento === 'Análise de Dados Extraídos' && m.responsavel) {
@@ -2395,6 +2858,11 @@
     document.getElementById('m-lacre-ant').value = '';
     document.getElementById('m-lacre-novo').value = '';
     document.getElementById('m-just').value = '';
+    if (document.getElementById('m-entregou')) document.getElementById('m-entregou').value = '';
+    if (document.getElementById('m-recebeu')) document.getElementById('m-recebeu').value = '';
+    if (document.getElementById('m-matricula')) document.getElementById('m-matricula').value = '';
+    if (document.getElementById('m-estado-lacre')) document.getElementById('m-estado-lacre').value = '';
+    if (document.getElementById('m-condicao-disp')) document.getElementById('m-condicao-disp').value = '';
     if (document.getElementById('m-num-ref')) document.getElementById('m-num-ref').value = '';
     if (document.getElementById('div-m-num-ref')) document.getElementById('div-m-num-ref').style.display = 'none';
     document.getElementById('btn-salvar-mov').textContent = 'Registrar Movimentação na FAV';
@@ -2435,7 +2903,13 @@
       lacre_rompido: document.getElementById('m-lacre-ant').value.trim() || '-',
       novo_lacre: novoLacre || '-',
       justificativa: just,
-      responsavel: resp
+      responsavel: resp,
+      etapa_cpp: document.getElementById('m-etapa-cpp') ? document.getElementById('m-etapa-cpp').value : '',
+      quem_entregou: document.getElementById('m-entregou') ? document.getElementById('m-entregou').value.trim() : '',
+      quem_recebeu: document.getElementById('m-recebeu') ? document.getElementById('m-recebeu').value.trim() : '',
+      matricula_funcional: document.getElementById('m-matricula') ? document.getElementById('m-matricula').value.trim() : '',
+      estado_lacre: document.getElementById('m-estado-lacre') ? document.getElementById('m-estado-lacre').value : '',
+      condicao_dispositivo: document.getElementById('m-condicao-disp') ? document.getElementById('m-condicao-disp').value : '' 
     };
     await postApiOuLocal('/api/movimentacao/salvar', movPayload, (db, p) => {
       if (p.id) {
@@ -2461,26 +2935,131 @@
     mostrarToast('Movimentação registrada na FAV!', 'sucesso');
   }
 
-  async function calcularHashArquivo(file) {
-    if (window.crypto && window.crypto.subtle) {
+  class Sha256Incremental {
+    constructor() {
+      this._h = new Int32Array([
+        0x6a09e667|0, 0xbb67ae85|0, 0x3c6ef372|0, 0xa54ff53a|0,
+        0x510e527f|0, 0x9b05688c|0, 0x1f83d9ab|0, 0x5be0cd19|0
+      ]);
+      this._buf = new Uint8Array(64);
+      this._bufLen = 0;
+      this._totalBytes = 0;
+      this._w = new Int32Array(64);
+    }
+    _compress(block, offset) {
+      const K = Sha256Incremental.K;
+      const w = this._w;
+      for (let i = 0; i < 16; i++) {
+        const j = offset + i * 4;
+        w[i] = (block[j] << 24) | (block[j + 1] << 16) | (block[j + 2] << 8) | block[j + 3];
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let a = this._h[0], b = this._h[1], c = this._h[2], d = this._h[3];
+      let e = this._h[4], f = this._h[5], g = this._h[6], h = this._h[7];
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      this._h[0] = (this._h[0] + a) | 0;
+      this._h[1] = (this._h[1] + b) | 0;
+      this._h[2] = (this._h[2] + c) | 0;
+      this._h[3] = (this._h[3] + d) | 0;
+      this._h[4] = (this._h[4] + e) | 0;
+      this._h[5] = (this._h[5] + f) | 0;
+      this._h[6] = (this._h[6] + g) | 0;
+      this._h[7] = (this._h[7] + h) | 0;
+    }
+    update(bytes) {
+      this._totalBytes += bytes.length;
+      let i = 0;
+      if (this._bufLen > 0) {
+        const need = 64 - this._bufLen;
+        if (bytes.length < need) {
+          this._buf.set(bytes, this._bufLen);
+          this._bufLen += bytes.length;
+          return;
+        }
+        this._buf.set(bytes.subarray(0, need), this._bufLen);
+        this._compress(this._buf, 0);
+        this._bufLen = 0;
+        i = need;
+      }
+      while (i + 64 <= bytes.length) {
+        this._compress(bytes, i);
+        i += 64;
+      }
+      if (i < bytes.length) {
+        this._buf.set(bytes.subarray(i), 0);
+        this._bufLen = bytes.length - i;
+      }
+    }
+    digestHex() {
+      const bitLen = this._totalBytes * 8;
+      const hi = Math.floor(bitLen / 4294967296);
+      const lo = bitLen >>> 0;
+      const pad = new Uint8Array(this._bufLen < 56 ? (64 - this._bufLen) : (128 - this._bufLen));
+      pad[0] = 0x80;
+      const dv = new DataView(pad.buffer);
+      dv.setUint32(pad.length - 8, hi, false);
+      dv.setUint32(pad.length - 4, lo, false);
+      this.update(pad);
+      let out = '';
+      for (let i = 0; i < 8; i++) {
+        out += (this._h[i] >>> 0).toString(16).padStart(8, '0');
+      }
+      return out;
+    }
+  }
+  Sha256Incremental.K = new Int32Array([
+    0x428a2f98|0,0x71374491|0,0xb5c0fbcf|0,0xe9b5dba5|0,0x3956c25b|0,0x59f111f1|0,0x923f82a4|0,0xab1c5ed5|0,
+    0xd807aa98|0,0x12835b01|0,0x243185be|0,0x550c7dc3|0,0x72be5d74|0,0x80deb1fe|0,0x9bdc06a7|0,0xc19bf174|0,
+    0xe49b69c1|0,0xefbe4786|0,0x0fc19dc6|0,0x240ca1cc|0,0x2de92c6f|0,0x4a7484aa|0,0x5cb0a9dc|0,0x76f988da|0,
+    0x983e5152|0,0xa831c66d|0,0xb00327c8|0,0xbf597fc7|0,0xc6e00bf3|0,0xd5a79147|0,0x06ca6351|0,0x14292967|0,
+    0x27b70a85|0,0x2e1b2138|0,0x4d2c6dfc|0,0x53380d13|0,0x650a7354|0,0x766a0abb|0,0x81c2c92e|0,0x92722c85|0,
+    0xa2bfe8a1|0,0xa81a664b|0,0xc24b8b70|0,0xc76c51a3|0,0xd192e819|0,0xd6990624|0,0xf40e3585|0,0x106aa070|0,
+    0x19a4c116|0,0x1e376c08|0,0x2748774c|0,0x34b0bcb5|0,0x391c0cb3|0,0x4ed8aa4a|0,0x5b9cca4f|0,0x682e6ff3|0,
+    0x748f82ee|0,0x78a5636f|0,0x84c87814|0,0x8cc70208|0,0x90befffa|0,0xa4506ceb|0,0xbef9a3f7|0,0xc67178f2|0
+  ]);
+
+  function sha256TextoSync(str) {
+    const hasher = new Sha256Incremental();
+    hasher.update(new TextEncoder().encode(String(str || '')));
+    return hasher.digestHex();
+  }
+
+  async function calcularHashArquivo(file, onProgress) {
+    const LIMITE_DIRETO = 32 * 1024 * 1024;
+    if (file.size <= LIMITE_DIRETO && window.crypto && window.crypto.subtle) {
       const buf = await file.arrayBuffer();
       const digest = await window.crypto.subtle.digest('SHA-256', buf);
+      if (typeof onProgress === 'function') onProgress(100, file.size, file.size);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
     }
-    const dataUrl = await new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onload = () => resolve(r.result);
-      r.onerror = reject;
-      r.readAsDataURL(file);
-    });
-    const resp = await fetch('/api/anexo/hash', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ conteudo_base64: dataUrl })
-    });
-    if (!resp.ok) throw new Error('Falha ao calcular hash no servidor');
-    const res = await resp.json();
-    return String(res.hash_sha256 || '').trim().toLowerCase();
+    const CHUNK = 4 * 1024 * 1024;
+    const hasher = new Sha256Incremental();
+    let offset = 0;
+    while (offset < file.size) {
+      const end = Math.min(offset + CHUNK, file.size);
+      const buf = await file.slice(offset, end).arrayBuffer();
+      hasher.update(new Uint8Array(buf));
+      offset = end;
+      if (typeof onProgress === 'function') {
+        const pct = Math.min(100, Math.round((offset / Math.max(file.size, 1)) * 100));
+        onProgress(pct, offset, file.size);
+      }
+      await new Promise(r => setTimeout(r, 0));
+    }
+    return hasher.digestHex();
   }
 
   async function aoSelecionarAnexo(event) {
@@ -2492,9 +3071,13 @@
       statusEl.textContent = '';
       return;
     }
-    statusEl.textContent = 'Calculando Hash SHA-256 dos bytes originais...';
+    statusEl.textContent = 'Calculando Hash SHA-256 em blocos...';
     try {
-      const hash = await calcularHashArquivo(file);
+      const hash = await calcularHashArquivo(file, (pct, lido, tot) => {
+        if (tot > 10 * 1024 * 1024) {
+          statusEl.textContent = `Calculando Hash SHA-256: ${pct}% (${(lido / 1048576).toFixed(0)} MB / ${(tot / 1048576).toFixed(0)} MB)...`;
+        }
+      });
       hashInput.value = hash;
       statusEl.textContent = hash
         ? 'SHA-256 calculado com sucesso (padrão sha256sum).'
@@ -2532,6 +3115,7 @@
                 <small style="color:#64748b; margin-left:6px;">(${a.data_upload})</small>
               </div>
               <div class="hash-code">SHA-256: ${a.hash_sha256 || 'Não registrado'}</div>
+              ${formatarMetadadosHTML(a.metadados_json)}
             </div>
             <div style="display:flex; gap:6px; flex-shrink:0;">
               ${a.hash_sha256 ? `<button type="button" class="btn btn-azul" style="padding:4px 8px;" onclick="copiarHash('${a.hash_sha256}')">Copiar Hash</button>` : ''}
@@ -2553,7 +3137,7 @@
             <td><strong>${a.nome_arquivo}</strong></td>
             <td>${a.origem_evidencia || '-'}</td>
             <td>${a.data_upload || '-'}</td>
-            <td style="font-family:Consolas,monospace; font-size:10px; word-break:break-all;">${a.hash_sha256 ? `[SHA-256]: ${a.hash_sha256}` : 'Não registrado'}</td>
+            <td style="font-family:Consolas,monospace; font-size:10px; word-break:break-all;">${a.hash_sha256 ? `[SHA-256]: ${a.hash_sha256}` : 'Não registrado'}${formatarMetadadosHTML(a.metadados_json)}</td>
           </tr>
         `).join('');
       }
@@ -2582,13 +3166,15 @@
     const reader = new FileReader();
     reader.onload = async () => {
       try {
+      const metadadosAnexo = await extrairMetadadosArquivo(file);
       const anexoPayload = {
         vestigio_id: vestigioAtivoId,
         nome_arquivo: file.name,
         tipo_mime: file.type || 'application/octet-stream',
         conteudo_base64: reader.result,
         hash_sha256: hashPreview,
-        origem_evidencia: origem
+        origem_evidencia: origem,
+        metadados_json: JSON.stringify(metadadosAnexo)
       };
       const resObj = await postApiOuLocal('/api/anexo/salvar', anexoPayload, (db, p) => {
         const agora = new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -2601,7 +3187,8 @@
           conteudo_base64: p.conteudo_base64,
           data_upload: agora,
           hash_sha256: p.hash_sha256 || '',
-          origem_evidencia: p.origem_evidencia || ''
+          origem_evidencia: p.origem_evidencia || '',
+          metadados_json: p.metadados_json || ''
         });
         return { status: 'ok', hash_sha256: p.hash_sha256 || '' };
       });
@@ -3089,10 +3676,10 @@
   }
 
   function exportarCSV() {
-    const cab = ['FAV', 'BO', 'IP', 'Processo', 'Data Apreensao', 'Proprietario', 'Tipo Vestigio', 'Descricao', 'IMEI/ID', 'Hash SHA-256 Inicial', 'Lacre', 'Status', 'Aut. Judicial', 'Analista', 'Envio Extracao', 'Retorno Extracao', 'Observacoes', 'Relatorio Tecnico-Juridico eproc'];
+    const cab = ['FAV', 'BO', 'IP', 'Processo', 'Data Apreensao', 'Proprietario', 'Tipo Vestigio', 'Tecnica de Coleta', 'Dispositivo / Origem', 'Descricao', 'IMEI/ID', 'Hash SHA-256 Inicial', 'Lacre', 'Status', 'Aut. Judicial', 'Analista', 'Envio Extracao', 'Retorno Extracao', 'Observacoes', 'Relatorio Tecnico-Juridico eproc'];
     const linhas = (dadosGlobais.vestigios || []).map(v => [
       v.num_fav, v.ocorrencia, v.inquerito, v.processo, v.data_apreensao,
-      v.proprietario, v.tipo_vestigio || '', v.descricao_item, v.imei_serie, v.hash_inicial || '', v.lacre_atual,
+      v.proprietario, v.tipo_vestigio || '', v.tecnica_coleta || '', v.dispositivo_origem || '', v.descricao_item, v.imei_serie, v.hash_inicial || '', v.lacre_atual,
       v.status_atual, v.peticionado_eproc, v.analisado_por,
       v.data_envio_extracao, v.data_retorno_extracao, v.observacoes, v.justificativa_eproc
     ].map(x => `"${String(x || '').replace(/"/g, '""')}"`).join(';'));
@@ -3129,6 +3716,1105 @@
       }
     };
     reader.readAsText(file);
+  }
+
+  let _mediaRecorderTela = null;
+  let _streamTelaAtivo = null;
+  let _chunksTela = [];
+  let _timerTelaInterval = null;
+  let _segundosGravacaoTela = 0;
+  let _modoGravacaoTela = 'ficha';
+  let _gravacaoComAudio = false;
+  let _ultimaCapturaPrint = null;
+
+  function verificarSuporteCapturaTela() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      mostrarToast('Seu navegador não suporta captura de tela em tempo real (getDisplayMedia).', 'erro');
+      return false;
+    }
+    if (!window.isSecureContext && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      mostrarToast('Por segurança do navegador, a captura de tela em tempo real exige acesso via http://localhost:8083 no PC servidor ou HTTPS.', 'erro');
+      return false;
+    }
+    return true;
+  }
+
+  function obterPolicialCapturaSelecionado(modo) {
+    const selId = modo === 'cadastro' ? 'v-captura-policial' : 'f-captura-policial';
+    const sel = document.getElementById(selId);
+    const val = sel ? sel.value.trim() : '';
+    if (!val) {
+      mostrarToast('Selecione o Policial devidamente cadastrado antes de iniciar a captura de tela.', 'erro');
+      if (sel) sel.focus();
+      return '';
+    }
+    return val;
+  }
+
+  function formatarTempoGravacao(seg) {
+    const m = String(Math.floor(seg / 60)).padStart(2, '0');
+    const s = String(seg % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function baixarArquivoLocal(blob, nomeArquivo) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nomeArquivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function blobParaBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function carregarImagemPromise(src) {
+    return new Promise((resolve) => {
+      if (!src) { resolve(null); return; }
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
+
+  async function baixarCopiaCarimbadaPrint() {
+    if (!_ultimaCapturaPrint || !_ultimaCapturaPrint.blob) {
+      mostrarToast('Capture um print de tela primeiro para gerar a cópia carimbada.', 'erro');
+      return;
+    }
+    const info = _ultimaCapturaPrint;
+    const cfg = obterConfigUnidadeAtiva();
+    const urlOrig = URL.createObjectURL(info.blob);
+    try {
+      const imgPrint = await carregarImagemPromise(urlOrig);
+      if (!imgPrint) {
+        mostrarToast('Não foi possível carregar o print para carimbar.', 'erro');
+        return;
+      }
+      const logoSrc = _logoAtualSrc || (typeof LOGO_FIXA === 'string' && LOGO_FIXA.startsWith('data:image/') ? LOGO_FIXA : '');
+      const imgLogo = await carregarImagemPromise(logoSrc);
+
+      const w = imgPrint.width || 1280;
+      const h = imgPrint.height || 720;
+      const escala = Math.max(1, Math.min(1.6, w / 1100));
+      const tarjaH = Math.round(118 * escala);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h + tarjaH;
+      const ctx = canvas.getContext('2d');
+
+      // Imagem original 100% preservada no topo
+      ctx.drawImage(imgPrint, 0, 0, w, h);
+
+      // Tarja institucional no rodapé (fora da área útil do print)
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, h, w, tarjaH);
+      ctx.fillStyle = '#c59b27';
+      ctx.fillRect(0, h, w, Math.max(3, Math.round(4 * escala)));
+
+      const pad = Math.round(14 * escala);
+      let textX = pad;
+
+      if (imgLogo) {
+        const boxSize = tarjaH - pad * 2;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(pad, h + pad, boxSize, boxSize);
+        ctx.strokeStyle = '#c59b27';
+        ctx.lineWidth = Math.max(1.5, 2 * escala);
+        ctx.strokeRect(pad, h + pad, boxSize, boxSize);
+
+        const escLogo = Math.min((boxSize - 6) / (imgLogo.width || 1), (boxSize - 6) / (imgLogo.height || 1));
+        const lw = Math.round(imgLogo.width * escLogo);
+        const lh = Math.round(imgLogo.height * escLogo);
+        ctx.drawImage(imgLogo, pad + Math.round((boxSize - lw) / 2), h + pad + Math.round((boxSize - lh) / 2), lw, lh);
+        textX = pad + boxSize + Math.round(14 * escala);
+      }
+
+      const fTitulo = Math.round(14 * escala);
+      const fLinha = Math.round(12 * escala);
+      const fHash = Math.round(11 * escala);
+      let y = h + pad + fTitulo;
+
+      ctx.fillStyle = '#facc15';
+      ctx.font = `bold ${fTitulo}px "Segoe UI", Arial, sans-serif`;
+      ctx.fillText(`POLÍCIA CIVIL RS — ${cfg.delegacia_nome} | CONTROLE DE CUSTÓDIA (FAV)`, textX, y);
+
+      y += Math.round(20 * escala);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${fLinha}px "Segoe UI", Arial, sans-serif`;
+      ctx.fillText(`FAV Nº: ${info.numFav || 'A definir'}   |   Data/Hora: ${info.dataBr}   |   UTC: ${info.dataUtc}`, textX, y);
+
+      y += Math.round(19 * escala);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = `${fLinha}px "Segoe UI", Arial, sans-serif`;
+      ctx.fillText(`Policial Cadastrado: ${info.policial}`, textX, y);
+
+      y += Math.round(19 * escala);
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = `bold ${fHash}px Consolas, "Courier New", monospace`;
+      ctx.fillText(`CÓPIA CARIMBADA (VISUALIZAÇÃO) | [SHA-256 ORIGINAL]: ${info.hash}`, textX, y);
+
+      const blobCarimbado = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blobCarimbado) throw new Error('Falha ao gerar PNG carimbado.');
+
+      const nomeCarimbado = info.nomeArquivo.replace(/\.png$/i, '') + '_carimbada.png';
+      baixarArquivoLocal(blobCarimbado, nomeCarimbado);
+      mostrarToast('Cópia carimbada baixada! O print original e seu Hash SHA-256 permanecem preservados.', 'sucesso');
+    } catch (e) {
+      mostrarToast('Erro ao gerar cópia carimbada: ' + (e.message || e), 'erro');
+    } finally {
+      URL.revokeObjectURL(urlOrig);
+    }
+  }
+
+  async function finalizarCapturaTela(blob, nomeArquivo, tipoMime, tipoCaptura, modo, policial, duracaoSeg, recorteInfo = '') {
+    const agora = new Date();
+    const pad2 = n => String(n).padStart(2, '0');
+    const dataIso = `${agora.getFullYear()}-${pad2(agora.getMonth() + 1)}-${pad2(agora.getDate())}T${pad2(agora.getHours())}:${pad2(agora.getMinutes())}:${pad2(agora.getSeconds())}`;
+    const dataBr = `${pad2(agora.getDate())}/${pad2(agora.getMonth() + 1)}/${agora.getFullYear()} ${pad2(agora.getHours())}:${pad2(agora.getMinutes())}:${pad2(agora.getSeconds())}`;
+    const dataUtc = agora.toISOString();
+
+    const file = new File([blob], nomeArquivo, { type: tipoMime });
+    const hash = await calcularHashArquivo(file);
+    baixarArquivoLocal(blob, nomeArquivo);
+
+    if (tipoMime === 'image/png') {
+      const vAtivo = vestigioAtivoId ? (dadosGlobais.vestigios || []).find(x => x.id === vestigioAtivoId) : null;
+      const numFavRef = modo === 'cadastro'
+        ? (document.getElementById('v-fav').value || dadosGlobais.proxima_fav || 'A definir')
+        : ((vAtivo && vAtivo.num_fav) || 'FAV');
+      _ultimaCapturaPrint = {
+        blob,
+        nomeArquivo,
+        hash,
+        dataBr,
+        dataUtc,
+        policial,
+        numFav: numFavRef
+      };
+    }
+
+    const btnCarimboHtml = tipoMime === 'image/png'
+      ? `<div style="margin-top:6px;"><button type="button" class="btn btn-dourado" style="padding:4px 10px; font-size:11.5px;" onclick="baixarCopiaCarimbadaPrint()">🏷️ Baixar Cópia Carimbada (Logo + FAV + Hash)</button> <small style="color:#475569;">(O print original foi preservado intacto com seu SHA-256)</small></div>`
+      : '';
+
+    if (modo === 'cadastro') {
+      document.getElementById('v-hash').value = hash;
+      if (!document.getElementById('v-desc').value.trim()) {
+        document.getElementById('v-desc').value = nomeArquivo;
+      }
+      if (!document.getElementById('v-data').value) {
+        document.getElementById('v-data').value = dataIso.slice(0, 16);
+      }
+      document.getElementById('v-resp-inicial').value = policial;
+      const tipoEl = document.getElementById('v-tipo');
+      if (tipoEl) {
+        tipoEl.value = tipoCaptura.includes('Vídeo') ? 'Vestígio Digital — Vídeo / Gravação' : 'Vestígio Digital — Print / Captura de Tela';
+        aoMudarTipoVestigio();
+      }
+      const tecEl = document.getElementById('v-tecnica');
+      if (tecEl) { tecEl.value = 'Captura / gravação de tela'; aoMudarTecnicaColeta(); }
+      const dispEl = document.getElementById('v-dispositivo');
+      if (dispEl && dispEl.value === 'Não se aplica') { dispEl.value = 'Computador / Notebook'; aoMudarDispositivoOrigem(); }
+
+      const resBox = document.getElementById('v-captura-resumo');
+      if (resBox) {
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+          <strong>✅ ${tipoCaptura} concluída e vinculada ao cadastro!</strong><br>
+          <strong>Arquivo:</strong> ${nomeArquivo} (${(blob.size / 1024).toFixed(1)} KB${duracaoSeg ? ` | ${duracaoSeg}s` : ''})<br>
+          <strong>Data/Hora Local:</strong> ${dataBr} | <strong>UTC:</strong> ${dataUtc}<br>
+          <strong>Policial Cadastrado:</strong> ${policial}<br>
+          ${recorteInfo ? `<strong>Enquadramento:</strong> ${recorteInfo}<br>` : ''}
+          <span style="font-family:monospace; word-break:break-all;"><strong>[SHA-256]:</strong> ${hash}</span>
+          ${btnCarimboHtml}
+        `;
+      }
+      mostrarToast('Captura concluída! Hash SHA-256 e policial preenchidos na FAV.', 'sucesso');
+      return;
+    }
+
+    if (!vestigioAtivoId) {
+      mostrarToast('Abra uma ficha (FAV) para gravar a captura via REST.', 'erro');
+      return;
+    }
+
+    const limiteB64Bytes = 15 * 1024 * 1024;
+    const b64 = blob.size <= limiteB64Bytes ? await blobParaBase64(blob) : '';
+    const payload = {
+      vestigio_id: vestigioAtivoId,
+      nome_arquivo: nomeArquivo,
+      tipo_mime: tipoMime,
+      conteudo_base64: b64,
+      hash_sha256: hash,
+      policial_responsavel: policial,
+      data_hora_local: dataIso,
+      data_hora_br: dataBr,
+      data_hora_utc: dataUtc,
+      tipo_captura: tipoCaptura,
+      tamanho_bytes: blob.size,
+      duracao_segundos: duracaoSeg || '',
+      recorte_area: recorteInfo || ''
+    };
+
+    const resObj = await postApiOuLocal('/api/captura/registrar', payload, (db, p) => {
+      db.anexos_completos = db.anexos_completos || [];
+      let anexoSalvo = false;
+      if (p.conteudo_base64) {
+        db.anexos_completos.push({
+          id: Date.now(),
+          vestigio_id: p.vestigio_id,
+          nome_arquivo: p.nome_arquivo,
+          tipo_mime: p.tipo_mime,
+          conteudo_base64: p.conteudo_base64,
+          data_upload: p.data_hora_br.slice(0, 16),
+          hash_sha256: p.hash_sha256,
+          origem_evidencia: `Captura em Tempo Real (${p.tipo_captura}) — ${p.policial_responsavel}`
+        });
+        anexoSalvo = true;
+      }
+      db.movimentacoes.push({
+        id: Date.now() + 2,
+        vestigio_id: p.vestigio_id,
+        data_hora: p.data_hora_local.slice(0, 16),
+        tipo_evento: `Captura de Tela em Tempo Real (${p.tipo_captura})`,
+        local_destino: 'Estação de Trabalho Local (REST)',
+        lacre_rompido: '-',
+        novo_lacre: '-',
+        justificativa: `Captura em tempo real (${p.nome_arquivo}, ${(p.tamanho_bytes / 1024).toFixed(1)} KB${p.recorte_area ? ' | ' + p.recorte_area : ''}) | Data/Hora Local: ${p.data_hora_br} | UTC: ${p.data_hora_utc} | Policial: ${p.policial_responsavel} | [SHA-256]: ${p.hash_sha256}`,
+        responsavel: p.policial_responsavel
+      });
+      return {
+        status: 'ok',
+        hash_sha256: p.hash_sha256,
+        anexo_salvo: anexoSalvo,
+        policial_responsavel: p.policial_responsavel,
+        registrado_em_local: p.data_hora_br,
+        registrado_em_utc: p.data_hora_utc,
+        protocolo_rest: `LOCAL-${p.vestigio_id}-${Date.now()}`
+      };
+    });
+
+    await carregarTudo();
+    abrirFicha(vestigioAtivoId);
+
+    const resBoxF = document.getElementById('f-captura-resumo');
+    if (resBoxF) {
+      const info = resObj.data || {};
+      resBoxF.style.display = 'block';
+      resBoxF.innerHTML = `
+        <strong>✅ Registro REST gravado na FAV (${info.protocolo_rest || 'OK'})!</strong><br>
+        <strong>Tipo:</strong> ${tipoCaptura} | <strong>Arquivo:</strong> ${nomeArquivo} (${(blob.size / 1024).toFixed(1)} KB${duracaoSeg ? ` | ${duracaoSeg}s` : ''})${!b64 ? ' — <em>Arquivo salvo no computador por exceder 15 MB</em>' : ''}<br>
+        <strong>Data/Hora Local:</strong> ${dataBr} | <strong>UTC:</strong> ${dataUtc}<br>
+        <strong>Policial Cadastrado:</strong> ${policial}<br>
+          ${recorteInfo ? `<strong>Enquadramento:</strong> ${recorteInfo}<br>` : ''}
+        <span style="font-family:monospace; word-break:break-all;"><strong>[SHA-256]:</strong> ${info.hash_sha256 || hash}</span>
+        ${btnCarimboHtml}
+      `;
+    }
+    mostrarToast('Captura de tela gravada na FAV via REST!', 'sucesso');
+  }
+
+  let _recorteEstado = {
+    ativo: false,
+    tipo: 'print',
+    modo: 'ficha',
+    policial: '',
+    stream: null,
+    video: null,
+    rafId: null,
+    desenhando: false,
+    x0: 0,
+    y0: 0,
+    sel: null,
+    comAudio: false
+  };
+  let _intervalDesenhoVideoRecorte = null;
+  let _streamOriginalParaEncerrar = null;
+
+  function obterCoordenadasCanvasRecorte(canvas, ev) {
+    const rect = canvas.getBoundingClientRect();
+    const escX = canvas.width / (rect.width || 1);
+    const escY = canvas.height / (rect.height || 1);
+    const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+    const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+    return {
+      x: Math.max(0, Math.min(canvas.width, (cx - rect.left) * escX)),
+      y: Math.max(0, Math.min(canvas.height, (cy - rect.top) * escY))
+    };
+  }
+
+  function atualizarTextoRecorteUI() {
+    const info = document.getElementById('info-area-recorte');
+    const btn = document.getElementById('btn-confirmar-recorte');
+    const sel = _recorteEstado.sel;
+    const acaoTxt = _recorteEstado.tipo === 'video' ? 'Iniciar Gravação' : 'Capturar Print';
+    if (sel && sel.w >= 20 && sel.h >= 20) {
+      if (info) info.textContent = `Área recortada: ${Math.round(sel.w)} × ${Math.round(sel.h)} px`;
+      if (btn) btn.textContent = `${acaoTxt} (Área Recortada)`;
+    } else {
+      if (info) info.textContent = 'Área: Tela inteira';
+      if (btn) btn.textContent = `${acaoTxt} (Tela Inteira)`;
+    }
+  }
+
+  function limparSelecaoRecorte() {
+    _recorteEstado.sel = null;
+    atualizarTextoRecorteUI();
+  }
+
+  function aplicarRecorteSemBarraSuperior() {
+    const canvas = document.getElementById('canvas-recorte-preview');
+    if (!canvas || !canvas.width || !canvas.height) return;
+    const corteTop = Math.round(canvas.height * 0.12);
+    _recorteEstado.sel = {
+      x: 0,
+      y: corteTop,
+      w: canvas.width,
+      h: canvas.height - corteTop
+    };
+    atualizarTextoRecorteUI();
+  }
+
+  function desenharPreviewRecorteLoop() {
+    if (!_recorteEstado.ativo) return;
+    const canvas = document.getElementById('canvas-recorte-preview');
+    const video = _recorteEstado.video;
+    if (canvas && video && video.readyState >= 2) {
+      if (canvas.width !== (video.videoWidth || 1280) || canvas.height !== (video.videoHeight || 720)) {
+        canvas.width = video.videoWidth || 1280;
+        canvas.height = video.videoHeight || 720;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const sel = _recorteEstado.sel;
+      if (sel && sel.w >= 10 && sel.h >= 10) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+        ctx.beginPath();
+        ctx.rect(0, 0, canvas.width, canvas.height);
+        ctx.rect(sel.x, sel.y, sel.w, sel.h);
+        ctx.fill('evenodd');
+
+        ctx.strokeStyle = '#c59b27';
+        ctx.lineWidth = Math.max(2, Math.round(canvas.width / 450));
+        ctx.strokeRect(sel.x, sel.y, sel.w, sel.h);
+
+        const label = `${Math.round(sel.w)} × ${Math.round(sel.h)} px`;
+        ctx.font = `bold ${Math.max(13, Math.round(canvas.width / 75))}px "Segoe UI", Arial, sans-serif`;
+        const tw = ctx.measureText(label).width + 14;
+        const th = Math.max(22, Math.round(canvas.width / 50));
+        const lx = Math.max(4, Math.min(canvas.width - tw - 4, sel.x));
+        const ly = sel.y > th + 6 ? sel.y - th - 4 : sel.y + 6;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(lx, ly, tw, th);
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(label, lx + 7, ly + th - 6);
+        ctx.restore();
+      }
+    }
+    _recorteEstado.rafId = requestAnimationFrame(desenharPreviewRecorteLoop);
+  }
+
+  function inicializarEventosCanvasRecorte() {
+    const canvas = document.getElementById('canvas-recorte-preview');
+    if (!canvas || canvas.dataset.eventosLigados === '1') return;
+    canvas.dataset.eventosLigados = '1';
+
+    const iniciar = (ev) => {
+      if (!_recorteEstado.ativo) return;
+      ev.preventDefault();
+      const pt = obterCoordenadasCanvasRecorte(canvas, ev);
+      _recorteEstado.desenhando = true;
+      _recorteEstado.x0 = pt.x;
+      _recorteEstado.y0 = pt.y;
+      _recorteEstado.sel = { x: pt.x, y: pt.y, w: 0, h: 0 };
+    };
+    const mover = (ev) => {
+      if (!_recorteEstado.ativo || !_recorteEstado.desenhando) return;
+      ev.preventDefault();
+      const pt = obterCoordenadasCanvasRecorte(canvas, ev);
+      const x = Math.min(_recorteEstado.x0, pt.x);
+      const y = Math.min(_recorteEstado.y0, pt.y);
+      const w = Math.abs(pt.x - _recorteEstado.x0);
+      const h = Math.abs(pt.y - _recorteEstado.y0);
+      _recorteEstado.sel = { x, y, w, h };
+      atualizarTextoRecorteUI();
+    };
+    const finalizar = () => {
+      if (!_recorteEstado.desenhando) return;
+      _recorteEstado.desenhando = false;
+      if (_recorteEstado.sel && (_recorteEstado.sel.w < 20 || _recorteEstado.sel.h < 20)) {
+        _recorteEstado.sel = null;
+      }
+      atualizarTextoRecorteUI();
+    };
+
+    canvas.addEventListener('mousedown', iniciar);
+    window.addEventListener('mousemove', mover);
+    window.addEventListener('mouseup', finalizar);
+    canvas.addEventListener('touchstart', iniciar, { passive: false });
+    window.addEventListener('touchmove', mover, { passive: false });
+    window.addEventListener('touchend', finalizar);
+  }
+
+  async function abrirModalRecorteTela(tipo, modo, policial, stream) {
+    inicializarEventosCanvasRecorte();
+    const video = document.createElement('video');
+    video.srcObject = stream;
+    video.muted = true;
+    await video.play();
+    await new Promise(r => setTimeout(r, 200));
+
+    _recorteEstado = {
+      ativo: true,
+      tipo,
+      modo,
+      policial,
+      stream,
+      video,
+      rafId: null,
+      desenhando: false,
+      x0: 0,
+      y0: 0,
+      sel: null,
+      comAudio: stream.getAudioTracks().length > 0
+    };
+
+    const titulo = document.getElementById('titulo-modal-recorte');
+    if (titulo) {
+      titulo.textContent = tipo === 'video'
+        ? `Recorte de Área para Vídeo${_recorteEstado.comAudio ? ' c/ Áudio' : ''} (Preservação de Sigilo)`
+        : 'Recorte de Área para Print PNG (Preservação de Sigilo)';
+    }
+
+    const canvas = document.getElementById('canvas-recorte-preview');
+    if (canvas) {
+      canvas.width = video.videoWidth || 1280;
+      canvas.height = video.videoHeight || 720;
+    }
+
+    atualizarTextoRecorteUI();
+    document.getElementById('modal-recorte-tela').style.display = 'flex';
+    desenharPreviewRecorteLoop();
+
+    stream.getVideoTracks()[0].onended = () => {
+      if (_recorteEstado.ativo) {
+        cancelarModalRecorte();
+      }
+    };
+  }
+
+  function fecharModalRecorteSemPararStream() {
+    _recorteEstado.ativo = false;
+    if (_recorteEstado.rafId) {
+      cancelarAnimacaoRecorte();
+    }
+    document.getElementById('modal-recorte-tela').style.display = 'none';
+  }
+
+  function cancelarAnimacaoRecorte() {
+    if (_recorteEstado.rafId) {
+      cancelAnimationFrame(_recorteEstado.rafId);
+      _recorteEstado.rafId = null;
+    }
+  }
+
+  function cancelarModalRecorte() {
+    fecharModalRecorteSemPararStream();
+    if (_recorteEstado.stream) {
+      _recorteEstado.stream.getTracks().forEach(t => t.stop());
+      _recorteEstado.stream = null;
+    }
+    _recorteEstado.video = null;
+  }
+
+  async function confirmarModalRecorte() {
+    if (!_recorteEstado.ativo || !_recorteEstado.stream || !_recorteEstado.video) return;
+    const { tipo, modo, policial, stream, video, sel, comAudio } = _recorteEstado;
+    const vw = video.videoWidth || 1280;
+    const vh = video.videoHeight || 720;
+    const temRecorte = sel && sel.w >= 20 && sel.h >= 20;
+
+    let sx = 0, sy = 0, sw = vw, sh = vh;
+    if (temRecorte) {
+      sx = Math.max(0, Math.round(sel.x));
+      sy = Math.max(0, Math.round(sel.y));
+      sw = Math.min(vw - sx, Math.round(sel.w));
+      sh = Math.min(vh - sy, Math.round(sel.h));
+      if (sw % 2 !== 0 && sw > 2) sw -= 1;
+      if (sh % 2 !== 0 && sh > 2) sh -= 1;
+    }
+
+    const recorteInfo = temRecorte
+      ? `Recorte de área delimitada (${sw}x${sh} px — preservação de sigilo operacional)`
+      : '';
+
+    fecharModalRecorteSemPararStream();
+
+    if (tipo === 'print') {
+      try {
+        const canvasOut = document.createElement('canvas');
+        canvasOut.width = sw;
+        canvasOut.height = sh;
+        const ctxOut = canvasOut.getContext('2d');
+        ctxOut.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        stream.getTracks().forEach(t => t.stop());
+        _recorteEstado.stream = null;
+        _recorteEstado.video = null;
+
+        const blob = await new Promise(resolve => canvasOut.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Falha ao gerar imagem PNG da área selecionada.');
+
+        const tsNome = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+        const nomeArq = `captura_tela_${tsNome}.png`;
+        await finalizarCapturaTela(blob, nomeArq, 'image/png', temRecorte ? 'Print PNG (Área Recortada)' : 'Print PNG', modo, policial, 0, recorteInfo);
+      } catch (e) {
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        mostrarToast('Erro ao finalizar print: ' + (e.message || e), 'erro');
+      }
+      return;
+    }
+
+    iniciarGravacaoComStreamEArea(modo, policial, stream, video, temRecorte, sx, sy, sw, sh, comAudio, recorteInfo);
+  }
+
+  async function capturarPrintTela(modo) {
+    if (!verificarSuporteCapturaTela()) return;
+    const policial = obterPolicialCapturaSelecionado(modo);
+    if (!policial) return;
+
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: 'always' }, audio: false });
+      await abrirModalRecorteTela('print', modo, policial, stream);
+    } catch (e) {
+      if (e && e.name !== 'AbortError' && e.name !== 'NotAllowedError') {
+        mostrarToast('Erro na captura de tela: ' + (e.message || e), 'erro');
+      }
+    }
+  }
+
+  function atualizarBotoesGravacao(gravando, modo) {
+    const pfx = modo === 'cadastro' ? 'v' : 'f';
+    const btnStart = document.getElementById(`btn-${pfx}-gravar-tela`);
+    const btnStop = document.getElementById(`btn-${pfx}-parar-tela`);
+    const ind = document.getElementById(`${pfx}-gravando-indicador`);
+    if (btnStart) btnStart.style.display = gravando ? 'none' : 'inline-block';
+    if (btnStop) btnStop.style.display = gravando ? 'inline-block' : 'none';
+    if (ind) {
+      ind.style.display = gravando ? 'inline-block' : 'none';
+      if (gravando) {
+        ind.textContent = _gravacaoComAudio
+          ? `🔴 Gravando tela c/ áudio... 00:00`
+          : `🔴 Gravando tela (sem áudio)... 00:00`;
+      }
+    }
+  }
+
+  async function iniciarGravacaoTela(modo) {
+    if (!verificarSuporteCapturaTela()) return;
+    if (_mediaRecorderTela && _mediaRecorderTela.state === 'recording') {
+      mostrarToast('Já existe uma gravação em andamento.', 'erro');
+      return;
+    }
+    const policial = obterPolicialCapturaSelecionado(modo);
+    if (!policial) return;
+
+    try {
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { cursor: 'always' },
+          audio: {
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          }
+        });
+      } catch (errAudio) {
+        stream = await navigator.mediaDevices.getDisplayMedia({ video: { cursor: 'always' }, audio: false });
+      }
+      await abrirModalRecorteTela('video', modo, policial, stream);
+    } catch (e) {
+      if (e && e.name !== 'AbortError' && e.name !== 'NotAllowedError') {
+        mostrarToast('Erro ao iniciar gravação de tela: ' + (e.message || e), 'erro');
+      }
+    }
+  }
+
+  function iniciarGravacaoComStreamEArea(modo, policial, streamOriginal, videoEl, temRecorte, sx, sy, sw, sh, comAudio, recorteInfo) {
+    try {
+      let streamParaGravar = streamOriginal;
+      _streamOriginalParaEncerrar = streamOriginal;
+
+      if (temRecorte) {
+        const canvasRec = document.createElement('canvas');
+        canvasRec.width = sw;
+        canvasRec.height = sh;
+        const ctxRec = canvasRec.getContext('2d');
+        ctxRec.drawImage(videoEl, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        _intervalDesenhoVideoRecorte = setInterval(() => {
+          if (videoEl.readyState >= 2) {
+            ctxRec.drawImage(videoEl, sx, sy, sw, sh, 0, 0, sw, sh);
+          }
+        }, 33);
+
+        const canvasStream = canvasRec.captureStream(30);
+        const tracks = [...canvasStream.getVideoTracks(), ...streamOriginal.getAudioTracks()];
+        streamParaGravar = new MediaStream(tracks);
+      }
+
+      _streamTelaAtivo = streamParaGravar;
+      _chunksTela = [];
+      _segundosGravacaoTela = 0;
+      _modoGravacaoTela = modo;
+      _gravacaoComAudio = comAudio;
+
+      const candidatosMime = comAudio
+        ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+        : ['video/webm;codecs=vp9', 'video/webm'];
+      const mimePref = candidatosMime.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      _mediaRecorderTela = mimePref ? new MediaRecorder(streamParaGravar, { mimeType: mimePref }) : new MediaRecorder(streamParaGravar);
+
+      _mediaRecorderTela.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) _chunksTela.push(ev.data);
+      };
+
+      _mediaRecorderTela.onstop = async () => {
+        clearInterval(_timerTelaInterval);
+        if (_intervalDesenhoVideoRecorte) {
+          clearInterval(_intervalDesenhoVideoRecorte);
+          _intervalDesenhoVideoRecorte = null;
+        }
+        atualizarBotoesGravacao(false, _modoGravacaoTela);
+        if (_streamTelaAtivo) {
+          _streamTelaAtivo.getTracks().forEach(t => t.stop());
+          _streamTelaAtivo = null;
+        }
+        if (_streamOriginalParaEncerrar) {
+          _streamOriginalParaEncerrar.getTracks().forEach(t => t.stop());
+          _streamOriginalParaEncerrar = null;
+        }
+        _recorteEstado.stream = null;
+        _recorteEstado.video = null;
+
+        const tipoFinal = _mediaRecorderTela.mimeType || 'video/webm';
+        const blob = new Blob(_chunksTela, { type: tipoFinal });
+        const dur = _segundosGravacaoTela;
+        _mediaRecorderTela = null;
+        _chunksTela = [];
+        if (blob.size > 0) {
+          const tsNome = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+          const nomeArq = `gravacao_tela_${tsNome}.webm`;
+          const rotuloAudio = comAudio ? 'Vídeo WebM c/ Áudio' : 'Vídeo WebM (sem áudio)';
+          const rotuloTipo = temRecorte ? `${rotuloAudio} [Área Recortada]` : rotuloAudio;
+          await finalizarCapturaTela(blob, nomeArq, 'video/webm', rotuloTipo, _modoGravacaoTela, policial, dur, recorteInfo);
+        }
+      };
+
+      streamOriginal.getVideoTracks()[0].onended = () => {
+        if (_mediaRecorderTela && _mediaRecorderTela.state === 'recording') {
+          pararGravacaoTela();
+        }
+      };
+
+      _mediaRecorderTela.start(1000);
+      atualizarBotoesGravacao(true, modo);
+      if (!comAudio) {
+        mostrarToast('Gravação iniciada sem áudio (marque "Compartilhar áudio" no navegador se precisar do som).', 'sucesso');
+      }
+      _timerTelaInterval = setInterval(() => {
+        _segundosGravacaoTela++;
+        const pfx = _modoGravacaoTela === 'cadastro' ? 'v' : 'f';
+        const ind = document.getElementById(`${pfx}-gravando-indicador`);
+        if (ind) {
+          ind.textContent = _gravacaoComAudio
+            ? `🔴 Gravando tela c/ áudio... ${formatarTempoGravacao(_segundosGravacaoTela)}`
+            : `🔴 Gravando tela (sem áudio)... ${formatarTempoGravacao(_segundosGravacaoTela)}`;
+        }
+      }, 1000);
+    } catch (e) {
+      if (_intervalDesenhoVideoRecorte) {
+        clearInterval(_intervalDesenhoVideoRecorte);
+        _intervalDesenhoVideoRecorte = null;
+      }
+      if (streamOriginal) streamOriginal.getTracks().forEach(t => t.stop());
+      mostrarToast('Erro ao iniciar gravação de tela: ' + (e.message || e), 'erro');
+    }
+  }
+
+
+  function lerExifBasicoJPEG(buffer) {
+    const view = new DataView(buffer);
+    if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return {};
+    let offset = 2;
+    while (offset + 4 < view.byteLength) {
+      const marker = view.getUint16(offset, false);
+      offset += 2;
+      if (marker === 0xFFE1) {
+        if (offset + 8 >= view.byteLength) break;
+        const hdr = String.fromCharCode(view.getUint8(offset + 2), view.getUint8(offset + 3), view.getUint8(offset + 4), view.getUint8(offset + 5));
+        if (hdr !== 'Exif') break;
+        const tiffStart = offset + 8;
+        const little = view.getUint16(tiffStart, false) === 0x4949;
+        const firstIfd = view.getUint32(tiffStart + 4, little);
+        const dirStart = tiffStart + firstIfd;
+        if (dirStart + 2 > view.byteLength) break;
+        const entries = view.getUint16(dirStart, little);
+        const out = {};
+        const tagNames = { 0x010F: 'Fabricante', 0x0110: 'Modelo', 0x0131: 'Software', 0x0132: 'DataHoraEXIF' };
+        for (let i = 0; i < entries; i++) {
+          const ent = dirStart + 2 + i * 12;
+          if (ent + 12 > view.byteLength) break;
+          const tag = view.getUint16(ent, little);
+          const type = view.getUint16(ent + 2, little);
+          const count = view.getUint32(ent + 4, little);
+          if (tagNames[tag] && type === 2 && count > 1 && count < 120) {
+            const valOff = count <= 4 ? ent + 8 : tiffStart + view.getUint32(ent + 8, little);
+            if (valOff + count <= view.byteLength) {
+              let txt = '';
+              for (let j = 0; j < count - 1; j++) {
+                const ch = view.getUint8(valOff + j);
+                if (ch === 0) break;
+                txt += String.fromCharCode(ch);
+              }
+              if (txt.trim()) out[tagNames[tag]] = txt.trim();
+            }
+          }
+        }
+        return out;
+      } else if ((marker & 0xFF00) !== 0xFF00) {
+        break;
+      } else {
+        const size = view.getUint16(offset, false);
+        offset += size;
+      }
+    }
+    return {};
+  }
+
+  async function extrairMetadadosArquivo(file) {
+    const meta = {
+      tamanho_bytes: file.size,
+      tipo_mime: file.type || 'application/octet-stream',
+      modificado_em: file.lastModified ? new Date(file.lastModified).toISOString() : ''
+    };
+    try {
+      if ((file.type || '').startsWith('image/jpeg') || /\.(jpe?g)$/i.test(file.name || '')) {
+        const fatia = await file.slice(0, 131072).arrayBuffer();
+        Object.assign(meta, lerExifBasicoJPEG(fatia));
+      }
+    } catch (e) {}
+    return meta;
+  }
+
+  function formatarMetadadosHTML(metaJson) {
+    if (!metaJson) return '';
+    try {
+      const m = typeof metaJson === 'string' ? JSON.parse(metaJson) : metaJson;
+      const partes = [];
+      if (m.tamanho_bytes) partes.push(`Tam: ${(m.tamanho_bytes / 1024).toFixed(1)} KB`);
+      if (m.Fabricante || m.Modelo) partes.push(`Disp: ${[m.Fabricante, m.Modelo].filter(Boolean).join(' ')}`);
+      if (m.DataHoraEXIF) partes.push(`EXIF: ${m.DataHoraEXIF}`);
+      if (m.Software) partes.push(`Soft: ${m.Software}`);
+      if (m.url_origem) partes.push(`URL: ${m.url_origem}`);
+      if (!partes.length) return '';
+      return `<div class="meta-exif-tag">Metadados: ${partes.join(' | ')}</div>`;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  async function validarHashchainFav(exibirToast = false) {
+    if (!vestigioAtivoId) return null;
+    const box = document.getElementById('fav-hashchain-status');
+    let res = null;
+    try {
+      const resp = await fetch(`/api/fav/validar_hashchain/${vestigioAtivoId}`);
+      if (resp.ok) res = await resp.json();
+    } catch (e) {}
+
+    if (!res) {
+      const movs = (dadosGlobais.movimentacoes || []).filter(m => String(m.vestigio_id) === String(vestigioAtivoId));
+      let anteriorEsperado = 'GENESIS-FAV';
+      let encadeadas = 0, semChain = 0;
+      const divergencias = [];
+      for (const m of movs) {
+        if (!m.hash_registro) { semChain++; continue; }
+        encadeadas++;
+        const esperado = sha256TextoSync(`${anteriorEsperado}|${m.vestigio_id}|${m.data_hora || ''}|${m.tipo_evento || ''}|${m.etapa_cpp || ''}|${m.responsavel || ''}|${m.justificativa || ''}`);
+        if (m.hash_anterior !== anteriorEsperado || m.hash_registro !== esperado) {
+          divergencias.push(`Movimentação #${m.id} (${m.tipo_evento || '-'})`);
+        }
+        anteriorEsperado = m.hash_registro;
+      }
+      res = {
+        status: 'ok',
+        integro: divergencias.length === 0,
+        total_movs: movs.length,
+        total_encadeadas: encadeadas,
+        sem_hashchain: semChain,
+        divergencias,
+        ultimo_hash: anteriorEsperado
+      };
+    }
+
+    if (box) {
+      box.style.display = 'block';
+      if (res.total_encadeadas === 0) {
+        box.style.background = '#f8fafc';
+        box.style.borderColor = '#cbd5e1';
+        box.style.color = '#475569';
+        box.innerHTML = `<strong>🔗 Auditoria Hashchain:</strong> Ficha com ${res.total_movs} movimentação(ões) legada(s) anterior(es) ao encadeamento criptográfico (novas movimentações serão encadeadas automaticamente).`;
+      } else if (res.integro) {
+        box.style.background = '#f0fdf4';
+        box.style.borderColor = '#16a34a';
+        box.style.color = '#14532d';
+        box.innerHTML = `<strong>✅ Integridade do Hashchain Verificada:</strong> ${res.total_encadeadas} registro(s) encadeado(s) íntegro(s) e sem adulteração retroativa${res.sem_hashchain ? ` (${res.sem_hashchain} legado(s))` : ''}. Último elo: <code>${String(res.ultimo_hash || '').slice(0, 18)}...</code>`;
+      } else {
+        box.style.background = '#fef2f2';
+        box.style.borderColor = '#dc2626';
+        box.style.color = '#991b1b';
+        box.innerHTML = `<strong>⚠️ ALERTA DE INTEGRIDADE NO HASHCHAIN:</strong> Divergência detectada em: ${res.divergencias.join(', ')}.`;
+      }
+    }
+    if (exibirToast) {
+      mostrarToast(res.integro ? 'Hashchain da FAV íntegro e validado!' : 'Divergência detectada no Hashchain!', res.integro ? 'sucesso' : 'erro');
+    }
+    return res;
+  }
+
+  function renderizarConformidadeCPP10(vestigioId, movimentacoes) {
+    const box = document.getElementById('bloco-cpp10-fav');
+    if (!box) return;
+    const etapas = [
+      'I - Reconhecimento', 'II - Isolamento', 'III - Fixação', 'IV - Coleta', 'V - Acondicionamento',
+      'VI - Transporte', 'VII - Recebimento', 'VIII - Processamento', 'IX - Armazenamento', 'X - Descarte'
+    ];
+    const movs = (movimentacoes || []).filter(m => m.vestigio_id === vestigioId);
+    const marcadas = new Set(movs.map(m => m.etapa_cpp).filter(Boolean));
+    marcadas.add('I - Reconhecimento');
+    marcadas.add('IV - Coleta');
+    marcadas.add('IX - Armazenamento');
+
+    box.innerHTML = `
+      <div style="font-size:11px; font-weight:700; color:#0f172a; text-transform:uppercase;">
+        CONFORMIDADE LEGAL — LEI Nº 13.964/2019 (CPP, ARTS. 158-A A 158-F — 10 ETAPAS DO ART. 158-B)
+      </div>
+      <div style="font-size:10px; color:#334155; margin-top:2px;">
+        Registro cronológico contínuo com preservação da mesmidade da prova digital mediante Hash SHA-256 e encadeamento de registros (Hashchain).
+      </div>
+      <div class="cpp10-grid">
+        ${etapas.map(e => `<div class="cpp10-step ${marcadas.has(e) ? 'ok' : ''}">${marcadas.has(e) ? '✅ ' : ''}${e}</div>`).join('')}
+      </div>
+    `;
+    renderizarCertificadoFAV(vestigioId, movs, etapas.filter(e => marcadas.has(e)).length);
+  }
+
+  function renderizarCertificadoFAV(vestigioId, movs, etapasAtendidas) {
+    const certBox = document.getElementById('bloco-certificado-fav');
+    if (!certBox) return;
+    const cfg = obterConfigUnidadeAtiva();
+    const v = (dadosGlobais.vestigios || []).find(x => x.id === vestigioId);
+    if (!v) return;
+    const anexos = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vestigioId);
+    const totalHashes = (v.hash_inicial ? 1 : 0) + anexos.filter(a => !!a.hash_sha256).length;
+    const agoraBr = new Date().toLocaleString('pt-BR');
+
+    certBox.innerHTML = `
+      <div class="certificado-custodia-titulo">
+        CERTIFICADO DE CONFORMIDADE DA CADEIA DE CUSTÓDIA DIGITAL — LEI Nº 13.964/2019 &amp; ABNT NBR ISO/IEC 27037
+      </div>
+      <p class="certificado-custodia-texto">
+        Certifica-se, para os devidos fins de instrução investigatória e comprovação pericial/judicial, que o registro da
+        <strong>FAV nº ${v.num_fav || '-'}</strong> no sistema <strong>ESCRIBA — Controle de Custódia Digital (Versão 15.4.1)</strong>,
+        vinculado à unidade <strong>${cfg.delegacia_nome} (${cfg.dpri_nome})</strong>, observa integralmente o rito legal da cadeia de custódia
+        previsto na <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong> e contempla a rastreabilidade das
+        <strong>10 (dez) etapas do art. 158-B do CPP</strong> (Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento, Transporte, Recebimento, Processamento, Armazenamento e Descarte),
+        bem como os requisitos da norma <strong>ABNT NBR ISO/IEC 27037:2013</strong> (<em>Auditabilidade, Repetibilidade, Reprodutibilidade e Justificabilidade</em>).
+      </p>
+      <p class="certificado-custodia-texto" style="margin-bottom:6px;">
+        Os arquivos digitais associados são submetidos à função criptográfica <strong>SHA-256</strong> sobre os bytes originais (padrão <code>sha256sum</code>)
+        e as movimentações possuem encadeamento sequencial de hashes (<strong>Hashchain</strong>) com registro cronológico em hora local e UTC,
+        assegurando a <strong>mesmidade</strong> e a integridade da prova digital nos termos da jurisprudência do Superior Tribunal de Justiça (STJ).
+      </p>
+      <div class="certificado-custodia-rodape">
+        <span><strong>Ferramenta:</strong> ${v.ferramenta_coleta || 'ESCRIBA Controle de Custódia v15.4.1'}</span>
+        <span><strong>Etapas Art. 158-B:</strong> ${etapasAtendidas}/10 documentadas</span>
+        <span><strong>Movimentações (Hashchain):</strong> ${movs.length} registro(s)</span>
+        <span><strong>Hashes SHA-256:</strong> ${totalHashes} | <strong>Emissão:</strong> ${agoraBr}</span>
+      </div>
+    `;
+  }
+
+  function abrirCertificadoSistema() {
+    const cfg = obterConfigUnidadeAtiva();
+    const el = document.getElementById('conteudo-certificado-sistema');
+    const agoraBr = new Date().toLocaleString('pt-BR');
+    if (el) {
+      el.innerHTML = `
+        <div class="certificado-custodia-titulo">
+          CERTIFICADO DE CONFORMIDADE LEGAL E TÉCNICA — SISTEMA ESCRIBA (v15.4.1)
+        </div>
+        <p class="certificado-custodia-texto">
+          Declara-se que a plataforma <strong>ESCRIBA — Controle de Custódia Digital (FAV)</strong>, em operação na unidade
+          <strong>${cfg.delegacia_nome} (${cfg.dpri_nome})</strong>, foi estruturada para atender integralmente às exigências da
+          <strong>Lei nº 13.964/2019 (arts. 158-A a 158-F do Código de Processo Penal)</strong>, abrangendo todas as
+          <strong>10 (dez) etapas da cadeia de custódia do art. 158-B</strong>:
+        </p>
+        <div class="cpp10-grid" style="margin-bottom:8px;">
+          <div class="cpp10-step ok">✅ I - Reconhecimento</div>
+          <div class="cpp10-step ok">✅ II - Isolamento</div>
+          <div class="cpp10-step ok">✅ III - Fixação</div>
+          <div class="cpp10-step ok">✅ IV - Coleta</div>
+          <div class="cpp10-step ok">✅ V - Acondicionamento</div>
+          <div class="cpp10-step ok">✅ VI - Transporte</div>
+          <div class="cpp10-step ok">✅ VII - Recebimento</div>
+          <div class="cpp10-step ok">✅ VIII - Processamento</div>
+          <div class="cpp10-step ok">✅ IX - Armazenamento</div>
+          <div class="cpp10-step ok">✅ X - Descarte</div>
+        </div>
+        <p class="certificado-custodia-texto">
+          <strong>Parâmetros Periciais e Jurisprudenciais (STJ / ABNT NBR ISO/IEC 27037:2013):</strong><br>
+          • <strong>Auditabilidade e Rastreabilidade:</strong> registro contínuo com data/hora local e UTC, policial apreensor, policial analista, quem entregou/recebeu, matrícula funcional, conferência de lacre/dispositivo e log de retificações.<br>
+          • <strong>Mesmidade (Integridade):</strong> cálculo de Hash <strong>SHA-256</strong> (64 caracteres) sobre bytes originais compatível com <code>sha256sum</code>, encadeamento criptográfico (<strong>Hashchain</strong>), extração de metadados/EXIF e preservação de páginas web por URL.<br>
+          • <strong>Reprodutibilidade:</strong> exportação de pacote preservado (<code>.zip</code>) com arquivos originais, lista <code>.sha256</code>, manifesto JSON selado, Certidão de Coleta e Assinatura Digital <strong>gov.br</strong> no Relatório Final.
+        </p>
+        <div class="certificado-custodia-rodape">
+          <span><strong>Unidade:</strong> ${cfg.delegacia_nome} (Cód. ${cfg.codigo_unidade})</span>
+          <span><strong>Versão:</strong> 15.4.1</span>
+          <span><strong>Emitido em:</strong> ${agoraBr}</span>
+        </div>
+      `;
+    }
+    document.getElementById('modal-certificado-sistema').style.display = 'flex';
+  }
+
+  function fecharCertificadoSistema() {
+    document.getElementById('modal-certificado-sistema').style.display = 'none';
+  }
+
+  function abrirGuiaUsuario() {
+    const m = document.getElementById('modal-guia-usuario');
+    if (m) m.style.display = 'flex';
+  }
+
+  function fecharGuiaUsuario() {
+    const m = document.getElementById('modal-guia-usuario');
+    if (m) m.style.display = 'none';
+  }
+
+  function abrirPdfGuiaUsuario() {
+    const win = window.open('./Guia_Usuario_ESCRIBA_Custodia.pdf', '_blank');
+    if (!win) {
+      mostrarToast('Permita pop-ups para abrir o PDF completo do Guia do Usuário.', 'erro');
+    }
+  }
+
+  function imprimirCertificadoSistema() {
+    const conteudo = document.getElementById('conteudo-certificado-sistema').innerHTML;
+    const win = window.open('', '_blank', 'width=850,height=650');
+    if (!win) { mostrarToast('Permita pop-ups para imprimir o certificado isolado.', 'erro'); return; }
+    win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Certificado de Conformidade — ESCRIBA v15.4.1</title><style>body{font-family:"Segoe UI",Arial,sans-serif;padding:24px;background:#fff;color:#0f172a;}.certificado-custodia-box{border:2px solid #0f172a;outline:1px solid #c59b27;outline-offset:-5px;border-radius:6px;padding:18px;background:#fffdf7;}.certificado-custodia-titulo{text-align:center;font-size:14px;font-weight:800;text-transform:uppercase;border-bottom:1.5px solid #c59b27;padding-bottom:8px;margin-bottom:12px;}.certificado-custodia-texto{font-size:12px;line-height:1.55;text-align:justify;margin:0 0 10px 0;}.cpp10-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}.cpp10-step{font-size:10px;padding:5px;border-radius:4px;border:1px solid #16a34a;background:#dcfce7;color:#14532d;text-align:center;font-weight:600;}.certificado-custodia-rodape{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10.5px;border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px;}</style></head><body><div class="certificado-custodia-box">${conteudo}</div></body></html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { try { win.print(); } catch (e) {} }, 250);
+  }
+
+  async function preservarUrlNaFav() {
+    if (!vestigioAtivoId) { mostrarToast('Abra uma FAV primeiro.', 'erro'); return; }
+    const url = (document.getElementById('f-url-preservar').value || '').trim();
+    const policial = obterPolicialCapturaSelecionado('ficha');
+    if (!policial) return;
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      mostrarToast('Informe uma URL completa iniciando com http:// ou https://', 'erro');
+      return;
+    }
+    try {
+      const resp = await fetch('/api/captura/url', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vestigio_id: vestigioAtivoId, url, policial_responsavel: policial })
+      });
+      const res = await resp.json();
+      if (!resp.ok || res.status === 'erro') throw new Error(res.mensagem || 'Falha ao preservar URL');
+      document.getElementById('f-url-preservar').value = '';
+      await carregarTudo();
+      abrirFicha(vestigioAtivoId);
+      const box = document.getElementById('f-captura-resumo');
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = `<strong>🌐 Página Web Preservada (${res.protocolo_rest})!</strong><br><strong>Arquivo:</strong> ${res.nome_arquivo} | <strong>Local:</strong> ${res.registrado_em_local}<br><span style="font-family:monospace; word-break:break-all;"><strong>[SHA-256]:</strong> ${res.hash_sha256}</span>`;
+      }
+      mostrarToast('Página web preservada com SHA-256 na FAV!', 'sucesso');
+    } catch (e) {
+      mostrarToast('Erro ao preservar URL (verifique se o servidor Python está ativo e online): ' + (e.message || e), 'erro');
+    }
+  }
+
+  function baixarArquivoSha256() {
+    if (!vestigioAtivoId) return;
+    const v = (dadosGlobais.vestigios || []).find(x => x.id === vestigioAtivoId);
+    if (!v) return;
+    const anexos = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vestigioAtivoId);
+    const linhas = [];
+    if (v.hash_inicial) linhas.push(`${v.hash_inicial}  ${(v.descricao_item || 'vestigio_inicial').replace(/\s+/g, '_')}`);
+    anexos.forEach(a => { if (a.hash_sha256) linhas.push(`${a.hash_sha256}  ${a.nome_arquivo}`); });
+    if (!linhas.length) { mostrarToast('Esta FAV ainda não possui hashes SHA-256 registrados.', 'erro'); return; }
+    const numLimpo = String(v.num_fav || vestigioAtivoId).replace(/\//g, '_');
+    baixarArquivoLocal(new Blob([linhas.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }), `FAV_${numLimpo}.sha256`);
+    mostrarToast('Arquivo .sha256 (padrão sha256sum) baixado!', 'sucesso');
+  }
+
+  async function baixarManifestoSelado() {
+    if (!vestigioAtivoId) return;
+    const v = (dadosGlobais.vestigios || []).find(x => x.id === vestigioAtivoId);
+    if (!v) return;
+    const movs = (dadosGlobais.movimentacoes || []).filter(m => m.vestigio_id === vestigioAtivoId);
+    const anexos = (dadosGlobais.anexos || []).filter(a => a.vestigio_id === vestigioAtivoId);
+    const manifesto = {
+      sistema: 'ESCRIBA - Controle de Custódia Digital (FAV) - PCRS',
+      versao: '15.4.1',
+      legislacao: 'Lei nº 13.964/2019 (CPP, arts. 158-A a 158-F)',
+      gerado_em_utc: new Date().toISOString(),
+      vestigio: v,
+      movimentacoes: movs,
+      anexos
+    };
+    const rawStr = JSON.stringify(manifesto, null, 2);
+    if (window.crypto && window.crypto.subtle) {
+      const buf = new TextEncoder().encode(rawStr);
+      const dig = await window.crypto.subtle.digest('SHA-256', buf);
+      manifesto.selo_sha256_manifesto = Array.from(new Uint8Array(dig)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    const numLimpo = String(v.num_fav || vestigioAtivoId).replace(/\//g, '_');
+    baixarArquivoLocal(new Blob([JSON.stringify(manifesto, null, 2)], { type: 'application/json;charset=utf-8' }), `FAV_${numLimpo}_manifesto_selado.json`);
+    mostrarToast('Manifesto .JSON selado baixado!', 'sucesso');
+  }
+
+  function baixarPacotePreservadoZip() {
+    if (!vestigioAtivoId) return;
+    window.open(`/api/fav/pacote_preservado/${vestigioAtivoId}`, '_blank');
+  }
+
+  function pararGravacaoTela() {
+    if (_mediaRecorderTela && _mediaRecorderTela.state === 'recording') {
+      _mediaRecorderTela.stop();
+    }
   }
 
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {

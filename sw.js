@@ -1,10 +1,11 @@
-const CACHE_NAME = 'custodia-fav-v15-1-3';
+const CACHE_NAME = 'custodia-fav-v15-4-1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './Guia_Usuario_ESCRIBA_Custodia.pdf'
 ];
 
 self.addEventListener('install', (event) => {

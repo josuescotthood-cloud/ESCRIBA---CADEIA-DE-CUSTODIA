@@ -1,5 +1,5 @@
 {
-  "versao": "15.1.3",
+  "versao": "15.4.1",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -8,7 +8,8 @@
     "manifest.json",
     "sw.js",
     "icon-192.png",
-    "icon-512.png"
+    "icon-512.png",
+    "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "Versão 15.1.3 — Logo oficial (ESCRIBA Controle de Custódia) e Bandeira do RS embutidas permanentemente no index.html e ícones PWA atualizados."
+  "notas": "Versão 15.4.1 — Inclusão do botão '📖 Guia do Usuário' na barra superior com manual interativo em modal e acesso direto ao Guia completo em PDF."
 }
