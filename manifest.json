@@ -1,7 +1,7 @@
 {
   "name": "Controle de Custódia Digital (FAV) — Polícia Civil RS",
   "short_name": "Custódia FAV",
-  "version": "15.1.1",
+  "version": "15.1.3",
   "description": "Sistema de Controle de Cadeia de Custódia Digital (FAV) com geração e verificação de Hash SHA-256 — Polícia Civil RS",
   "start_url": "./",
   "scope": "./",
