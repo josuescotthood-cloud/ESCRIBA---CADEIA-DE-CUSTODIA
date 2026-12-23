@@ -18,7 +18,7 @@ from datetime import datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 PORTA = 8083
-VERSAO_ATUAL = "15.4.5"
+VERSAO_ATUAL = "15.4.6"
 GITHUB_REPO = "josuescotthood-cloud/ESCRIBA---CADEIA-DE-CUST-DIA"
 GITHUB_RAW_BASES = (
     f"https://raw.githubusercontent.com/{GITHUB_REPO}/main",

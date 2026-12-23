@@ -1,5 +1,5 @@
 {
-  "versao": "15.4.5",
+  "versao": "15.4.6",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -11,5 +11,5 @@
     "icon-512.png",
     "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "Versão 15.4.5 — Sugestão automática do nome do arquivo PDF igual ao nº da FAV ao imprimir/salvar (gerarPDFCompleto e Ver PDF)."
+  "notas": "Versão 15.4.6 — Identidade visual com 3 imagens fixas integradas: Logo do App ESCRIBA (cabeçalho da tela), Bandeira do RS (cabeçalho e impressão) e Brasão padrão da Polícia Civil RS exclusivo para impressão oficial da FAV e Certificado."
 }
