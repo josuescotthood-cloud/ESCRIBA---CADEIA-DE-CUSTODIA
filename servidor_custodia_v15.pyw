@@ -17,7 +17,21 @@ from datetime import datetime
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-PORTA = 8083
+def _obter_porta(padrao):
+    for i, arg in enumerate(sys.argv[1:], start=1):
+        if arg == "--porta" and i + 1 < len(sys.argv):
+            try:
+                return int(sys.argv[i + 1])
+            except Exception:
+                pass
+        elif arg.isdigit():
+            return int(arg)
+    env_p = os.environ.get("ESCRIBA_PORTA", "").strip()
+    if env_p.isdigit():
+        return int(env_p)
+    return padrao
+
+PORTA = _obter_porta(8083)
 VERSAO_ATUAL = "15.4.6"
 GITHUB_REPO = "josuescotthood-cloud/ESCRIBA---CADEIA-DE-CUST-DIA"
 GITHUB_RAW_BASES = (
@@ -25,9 +39,40 @@ GITHUB_RAW_BASES = (
     f"https://raw.githubusercontent.com/{GITHUB_REPO}/master",
 )
 
-DB_FILE = "controle_custodia_pcrs.db"
-if not os.path.exists(DB_FILE) and os.path.exists("controle_custodia_dpsjn.db"):
-    DB_FILE = "controle_custodia_dpsjn.db"
+def _pasta_gravavel(pasta):
+    try:
+        teste = os.path.join(pasta, f".escriba_write_test_{os.getpid()}")
+        with open(teste, "w", encoding="utf-8") as f:
+            f.write("ok")
+        os.remove(teste)
+        return True
+    except Exception:
+        return False
+
+
+def _resolver_db_file(nome_db, nome_legado=None):
+    pasta_app = os.getcwd()
+    escolhido = nome_db
+    if nome_legado and not os.path.exists(os.path.join(pasta_app, nome_db)) and os.path.exists(os.path.join(pasta_app, nome_legado)):
+        escolhido = nome_legado
+    if _pasta_gravavel(pasta_app):
+        return escolhido
+    data_dir = os.environ.get("ESCRIBA_DATA_DIR", "").strip()
+    if not data_dir:
+        base_local = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+        data_dir = os.path.join(base_local, "ESCRIBA_HUB", "dados", os.path.basename(pasta_app))
+    os.makedirs(data_dir, exist_ok=True)
+    dest_db = os.path.join(data_dir, escolhido)
+    origem_db = os.path.join(pasta_app, escolhido)
+    if not os.path.exists(dest_db) and os.path.exists(origem_db):
+        try:
+            import shutil
+            shutil.copy2(origem_db, dest_db)
+        except Exception:
+            pass
+    return dest_db
+
+DB_FILE = _resolver_db_file("controle_custodia_pcrs.db", "controle_custodia_dpsjn.db")
 
 CONFIG_DEFAULTS = {
     "delegacia_nome": "Delegacia de Polícia (Configurar Unidade)",
