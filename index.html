@@ -1927,6 +1927,7 @@
       return { status: 'ok', proxima_fav: dadosGlobais.proxima_fav };
     });
 
+    enviarPerfilCustodiaParaHub(delegacia_nome, dpri_nome, codigo_unidade);
     fecharConfigDelegacia();
     if (res.via === 'servidor') {
       await carregarTudo();
@@ -5080,13 +5081,17 @@
   }
 
   let _configInicialSolicitada = false;
-  carregarTudo().then(() => {
+  Promise.all([
+    carregarTudo(),
+    sincronizarPerfilHubCustodia(false).catch(() => false)
+  ]).then(() => {
     const cfgAtiva = obterConfigUnidadeAtiva();
     let jaConfigurouLocal = false;
     try { jaConfigurouLocal = !!localStorage.getItem(CONFIG_STORAGE_KEY); } catch (e) {}
-    if (!_configInicialSolicitada && !jaConfigurouLocal && cfgAtiva.codigo_unidade === '000000') {
+    const temNomeHub = cfgAtiva.delegacia_nome && !/configurar unidade/i.test(cfgAtiva.delegacia_nome);
+    if (!_configInicialSolicitada && !jaConfigurouLocal && !temNomeHub && cfgAtiva.codigo_unidade === '000000') {
       _configInicialSolicitada = true;
-      setTimeout(() => abrirConfigDelegacia(), 450);
+      setTimeout(() => abrirConfigDelegacia(), 350);
     }
   });
 
@@ -5151,17 +5156,25 @@
       const pf = j.perfil;
       if (pf.unidade && pf.unidade.delegacia) {
         const cfgAt = obterConfigUnidadeAtiva();
-        if (!cfgAt.delegacia_nome || /configurar unidade/i.test(cfgAt.delegacia_nome)) {
-          const elSub = document.getElementById('topo-subtitulo-unidade');
-          if (elSub) elSub.textContent = pf.unidade.delegacia + (pf.unidade.regiao ? ' - ' + pf.unidade.regiao : '');
+        const novoNome = String(pf.unidade.delegacia || '').trim();
+        const novaDpri = String(pf.unidade.regiao || cfgAt.dpri_nome || 'DPRI').trim();
+        const novoCod = String(pf.unidade.codigo_unidade || cfgAt.codigo_unidade || '000000').trim() || '000000';
+        const cfgNovo = { delegacia_nome: novoNome, dpri_nome: novaDpri, codigo_unidade: novoCod };
+        try { localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfgNovo)); } catch (e) {}
+        dadosGlobais.config_geral = cfgNovo;
+        if (_modoServidorOnline && (cfgAt.delegacia_nome !== novoNome || cfgAt.dpri_nome !== novaDpri || (pf.unidade.codigo_unidade && cfgAt.codigo_unidade !== novoCod))) {
           try {
-            localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify({
-              delegacia_nome: pf.unidade.delegacia,
-              dpri_nome: pf.unidade.regiao || cfgAt.dpri_nome || 'DPRI',
-              codigo_unidade: cfgAt.codigo_unidade || '000000'
-            }));
-          } catch (e) {}
+            await fetch('/api/config/salvar', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(cfgNovo)
+            });
+          } catch (eCfg) {}
         }
+        if (typeof aplicarIdentidadeUnidadeNaTela === 'function') aplicarIdentidadeUnidadeNaTela();
+        const elSub = document.getElementById('topo-subtitulo-unidade');
+        if (elSub) elSub.textContent = novoNome + (novaDpri ? ' - ' + novaDpri : '');
+        fecharConfigDelegacia();
       }
       if (Array.isArray(pf.policiais) && pf.policiais.length) {
         const existentes = new Set((dadosGlobais.analistas || []).map(a => String(a.nome || '').trim().toLowerCase()));
@@ -5195,7 +5208,28 @@
       if (mostrarAviso && typeof toast === 'function') toast('Unidade e policiais sincronizados com o ESCRIBA HUB (:' + hubPort + ')!');
     } catch (e) {}
   }
-  window.addEventListener('DOMContentLoaded', () => { setTimeout(() => sincronizarPerfilHubCustodia(false), 600); });
+  async function enviarPerfilCustodiaParaHub(delegacia_nome, dpri_nome, codigo_unidade) {
+    const host = window.location.hostname || '127.0.0.1';
+    const hubPort = await descobrirHubCustodia(host);
+    if (!hubPort) return false;
+    try {
+      const policiais = (dadosGlobais.analistas || []).map(a => ({
+        nome: a.nome || '',
+        det1: a.cargo || 'Policial Civil',
+        det2: '',
+        det3: delegacia_nome || ''
+      })).filter(p => p.nome);
+      const res = await fetch(`http://${host}:${hubPort}/api/hub/perfil`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          unidade: { delegacia: delegacia_nome, regiao: dpri_nome, codigo_unidade },
+          policiais
+        })
+      });
+      return res.ok;
+    } catch (e) { return false; }
+  }
 
 </script>
 </body>
