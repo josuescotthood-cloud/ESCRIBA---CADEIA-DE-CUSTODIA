@@ -1,5 +1,5 @@
 {
-  "versao": "15.4.7",
+  "versao": "15.4.9",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -11,5 +11,5 @@
     "icon-512.png",
     "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "Integracao automatica com o perfil unico (unidade e lista de policiais) do ESCRIBA HUB."
+  "notas": "SQLite timeout=15s para concorrencia na rede LAN."
 }

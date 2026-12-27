@@ -276,7 +276,7 @@ def selecionar_html_inicial():
 
 
 def init_db():
-    conn = sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(DB_FILE, timeout=15.0)
     c = conn.cursor()
     c.execute('''CREATE TABLE IF NOT EXISTS vestigios (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -446,7 +446,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             })
 
         elif rota == "/api/tudo":
-            conn = sqlite3.connect(DB_FILE)
+            conn = sqlite3.connect(DB_FILE, timeout=15.0)
             conn.row_factory = sqlite3.Row
             c = conn.cursor()
             c.execute("SELECT * FROM vestigios ORDER BY id DESC")
@@ -495,7 +495,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         elif rota.startswith("/api/fav/validar_hashchain/"):
             vid = rota.split("/").pop()
-            conn = sqlite3.connect(DB_FILE)
+            conn = sqlite3.connect(DB_FILE, timeout=15.0)
             conn.row_factory = sqlite3.Row
             c = conn.cursor()
             c.execute("SELECT * FROM movimentacoes WHERE vestigio_id=? ORDER BY id ASC", (vid,))
@@ -536,7 +536,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         elif rota.startswith("/api/anexos_completos/"):
             vid = rota.split("/").pop()
-            conn = sqlite3.connect(DB_FILE)
+            conn = sqlite3.connect(DB_FILE, timeout=15.0)
             conn.row_factory = sqlite3.Row
             c = conn.cursor()
             c.execute("SELECT * FROM anexos WHERE vestigio_id=? ORDER BY id ASC", (vid,))
@@ -546,7 +546,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
         elif rota.startswith("/api/fav/pacote_preservado/"):
             vid = rota.split("/").pop()
-            conn = sqlite3.connect(DB_FILE)
+            conn = sqlite3.connect(DB_FILE, timeout=15.0)
             conn.row_factory = sqlite3.Row
             c = conn.cursor()
             c.execute("SELECT * FROM vestigios WHERE id=?", (vid,))
@@ -679,7 +679,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.responder_json({"status": "erro", "mensagem": str(exc)}, status=400)
             return
 
-        conn = sqlite3.connect(DB_FILE)
+        conn = sqlite3.connect(DB_FILE, timeout=15.0)
         c = conn.cursor()
         resposta_extra = {}
 
