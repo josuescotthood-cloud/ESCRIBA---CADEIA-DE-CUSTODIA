@@ -1,5 +1,5 @@
 {
-  "versao": "15.4.9",
+  "versao": "15.4.10",
   "html": "index.html",
   "servidor": "servidor_custodia_v15.pyw",
   "arquivos": [
@@ -7,9 +7,11 @@
     "servidor_custodia_v15.pyw",
     "manifest.json",
     "sw.js",
+    "versao.json",
     "icon-192.png",
     "icon-512.png",
+    "instalar_servidor_custodia_v16.bat",
     "Guia_Usuario_ESCRIBA_Custodia.pdf"
   ],
-  "notas": "SQLite timeout=15s para concorrencia na rede LAN."
+  "notas": "Botao Importar .DB direto na barra superior com validacao SQLite, backup preventivo e migracao automatica."
 }
